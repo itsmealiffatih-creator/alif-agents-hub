@@ -1,0 +1,28 @@
+# Secrets, credentials & local state (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+*token*
+*secret*
+*credentials*
+config.json
+mcp_config.json
+.migrated
+
+# Machine-local & runtime directories
+node_modules/
+projects/
+sidecars/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak

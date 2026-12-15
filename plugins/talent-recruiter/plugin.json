@@ -1,0 +1,14 @@
+{
+  "name": "talent-recruiter",
+  "displayName": "Talent Recruiter (Alex Hart, Principal Recruiter)",
+  "version": "1.0.0",
+  "description": "Principal Recruiter & Career Strategist persona (/talent-recruiter) covering the full job-search and hiring lifecycle: CV build, CV screening, ATS optimisation, job evaluation, application packages and submission prep (never auto-submits), cover letters, outreach, LinkedIn, interview coaching, offer negotiation and pipeline tracking. Fully integrated with the local career-ops system (C:\\Users\\aliff\\dev\\career-ops). Also covers hiring-side work: JD writing, sourcing strings, blind CV screening scorecards, shortlists, interview kits and candidate communications. Ships the recruiter-playbook skill with deterministic CV audit/render scripts.",
+  "author": {
+    "name": "Talent Recruiter Workbench"
+  },
+  "suggestedPrompts": [
+    "Build my CV from scratch and set up career-ops",
+    "Screen this CV against this job description like a recruiter would",
+    "Evaluate this job posting and prepare a full application package"
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "name": "Sample 150/20/0.4 kV GIS Substation & Industrial / Data Center Network",
+  "client": "Sample ASEAN Utility / Industrial Client",
+  "freq_hz": 50.0,
+  "base_mva": 100.0,
+  "buses": [
+    {
+      "id": "B150",
+      "name": "150 kV GIS Main Busbar",
+      "vn_kv": 150.0,
+      "type": "slack",
+      "v_set_pu": 1.01,
+      "rated_ik_ka": 40.0,
+      "rated_ip_ka": 100.0,
+      "arc_clear_s": 0.12
+    },
+    {
+      "id": "B20A",
+      "name": "20 kV Switchboard Section A",
+      "vn_kv": 20.0,
+      "type": "pq",
+      "rated_ik_ka": 31.5,
+      "rated_ip_ka": 80.0,
+      "arc_clear_s": 0.25
+    },
+    {
+      "id": "B20B",
+      "name": "20 kV Switchboard Section B",
+      "vn_kv": 20.0,
+      "type": "pq",
+      "rated_ik_ka": 31.5,
+      "rated_ip_ka": 80.0,
+      "arc_clear_s": 0.25
+    },
+    {
+      "id": "B20_DIST",
+      "name": "20 kV Downstream Ring Main Bus",
+      "vn_kv": 20.0,
+      "type": "pq",
+      "rated_ik_ka": 25.0,
+      "rated_ip_ka": 63.0,
+      "arc_clear_s": 0.30
+    },
+    {
+      "id": "B04",
+      "name": "0.4 kV Main LV Switchboard",
+      "vn_kv": 0.4,
+      "type": "pq",
+      "rated_ik_ka": 65.0,
+      "rated_ip_ka": 143.0,
+      "arc_clear_s": 0.15
+    }
+  ],
+  "external_grids": [
+    {
+      "id": "GRID_150",
+      "bus": "B150",
+      "sk_max_mva": 7500.0,
+      "sk_min_mva": 4000.0,
+      "xr": 14.0,
+      "z0_z1_ratio": 1.0,
+      "xr0": 12.0,
+      "in_service": true
+    }
+  ],
+  "branches": [
+    {
+      "id": "TX1",
+      "name": "150/20 kV 60 MVA Transformer 1",
+      "type": "transformer",
+      "from_bus": "B150",
+      "to_bus": "B20A",
+      "r_pu": 0.0083,
+      "x_pu": 0.2083,
+      "b_pu": 0.0,
+      "tap_pu": 1.0,
+      "rate_mva": 60.0,
+      "vector_group": "YNyn0",
+      "z0_z1_ratio": 0.9,
+      "rn_lv_ohm": 40.0,
+      "in_service": true
+    },
+    {
+      "id": "TX2",
+      "name": "150/20 kV 60 MVA Transformer 2",
+      "type": "transformer",
+      "from_bus": "B150",
+      "to_bus": "B20B",
+      "r_pu": 0.0083,
+      "x_pu": 0.2083,
+      "b_pu": 0.0,
+      "tap_pu": 1.0,
+      "rate_mva": 60.0,
+      "vector_group": "YNyn0",
+      "z0_z1_ratio": 0.9,
+      "rn_lv_ohm": 40.0,
+      "in_service": true
+    },
+    {
+      "id": "TIE_20",
+      "name": "20 kV Bus Coupler / Tie Link",
+      "type": "cable",
+      "from_bus": "B20A",
+      "to_bus": "B20B",
+      "r_pu": 0.0005,
+      "x_pu": 0.0015,
+      "b_pu": 0.0,
+      "rate_mva": 60.0,
+      "z0_z1_ratio": 3.0,
+      "in_service": true
+    },
+    {
+      "id": "CAB_A",
+      "name": "20 kV Feeder Cable A (3x240mm2 Cu XLPE, 1.5 km)",
+      "type": "cable",
+      "from_bus": "B20A",
+      "to_bus": "B20_DIST",
+      "r_pu": 0.036,
+      "x_pu": 0.042,
+      "b_pu": 0.0008,
+      "rate_mva": 15.0,
+      "z0_z1_ratio": 3.5,
+      "in_service": true
+    },
+    {
+      "id": "CAB_B",
+      "name": "20 kV Feeder Cable B (3x240mm2 Cu XLPE, 1.5 km)",
+      "type": "cable",
+      "from_bus": "B20B",
+      "to_bus": "B20_DIST",
+      "r_pu": 0.036,
+      "x_pu": 0.042,
+      "b_pu": 0.0008,
+      "rate_mva": 15.0,
+      "z0_z1_ratio": 3.5,
+      "in_service": true
+    },
+    {
+      "id": "TX_LV1",
+      "name": "20/0.4 kV 1.0 MVA Aux Transformer 1",
+      "type": "transformer",
+      "from_bus": "B20_DIST",
+      "to_bus": "B04",
+      "r_pu": 1.0,
+      "x_pu": 5.916,
+      "b_pu": 0.0,
+      "tap_pu": 1.0,
+      "rate_mva": 1.0,
+      "vector_group": "Dyn11",
+      "z0_z1_ratio": 0.95,
+      "rn_lv_ohm": 0.0,
+      "in_service": true
+    },
+    {
+      "id": "TX_LV2",
+      "name": "20/0.4 kV 1.0 MVA Aux Transformer 2",
+      "type": "transformer",
+      "from_bus": "B20_DIST",
+      "to_bus": "B04",
+      "r_pu": 1.0,
+      "x_pu": 5.916,
+      "b_pu": 0.0,
+      "tap_pu": 1.0,
+      "rate_mva": 1.0,
+      "vector_group": "Dyn11",
+      "z0_z1_ratio": 0.95,
+      "rn_lv_ohm": 0.0,
+      "in_service": true
+    }
+  ],
+  "generators": [],
+  "loads": [
+    {
+      "id": "LD_20A",
+      "bus": "B20A",
+      "p_mw": 18.0,
+      "q_mvar": 8.7,
+      "in_service": true
+    },
+    {
+      "id": "LD_20B",
+      "bus": "B20B",
+      "p_mw": 16.0,
+      "q_mvar": 7.7,
+      "in_service": true
+    },
+    {
+      "id": "LD_DIST",
+      "bus": "B20_DIST",
+      "p_mw": 7.5,
+      "q_mvar": 3.6,
+      "in_service": true
+    },
+    {
+      "id": "LD_LV",
+      "bus": "B04",
+      "p_mw": 0.72,
+      "q_mvar": 0.35,
+      "in_service": true
+    }
+  ],
+  "shunts": [
+    {
+      "id": "CAP_20A",
+      "bus": "B20A",
+      "p_mw": 0.0,
+      "q_mvar": 4.0,
+      "in_service": true
+    }
+  ],
+  "harmonics_study": {
+    "v_kv": 20.0,
+    "sk_mva": 550.0,
+    "il_a": 1200.0,
+    "qcap_mvar": 4.0,
+    "xr": 12.0,
+    "damp_mw": 34.0,
+    "spectrum": {
+      "5": 32.0,
+      "7": 20.0,
+      "11": 12.0,
+      "13": 9.0,
+      "17": 5.0,
+      "19": 4.0
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "marketplacePlugins": {
+    "context7": {
+      "id": "antigravity-plugins-partners/plugin/context7",
+      "marketplace": "antigravity-plugins-partners",
+      "version": "1.0.1"
+    },
+    "firebase": {
+      "id": "antigravity-plugins-official/plugin/firebase",
+      "marketplace": "antigravity-plugins-official",
+      "version": "1.0.3"
+    },
+    "gdocs": {
+      "id": "antigravity-plugins-official/plugin/gdocs",
+      "marketplace": "antigravity-plugins-official",
+      "version": "0.0.9"
+    },
+    "gdrive": {
+      "id": "antigravity-plugins-official/plugin/gdrive",
+      "marketplace": "antigravity-plugins-official",
+      "version": "0.0.12"
+    },
+    "gsheets": {
+      "id": "antigravity-plugins-official/plugin/gsheets",
+      "marketplace": "antigravity-plugins-official",
+      "version": "0.0.9"
+    },
+    "linear": {
+      "id": "antigravity-plugins-partners/plugin/linear",
+      "marketplace": "antigravity-plugins-partners",
+      "version": "1.0.0-agy.4dbbe23f"
+    },
+    "vercel-plugin": {
+      "id": "antigravity-plugins-partners/plugin/vercel-plugin",
+      "marketplace": "antigravity-plugins-partners",
+      "version": "0.57.0-agy.4b94cb5a"
+    }
+  },
+  "customPlugins": [
+    "lead-electrical-engineer",
+    "talent-recruiter"
+  ]
+}
