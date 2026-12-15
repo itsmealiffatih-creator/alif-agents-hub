@@ -24,7 +24,7 @@ From inside `alif-agents-hub`:
 
 ```powershell
 # Create a PRIVATE repo on GitHub named alif-agents-hub first, then:
-git remote add origin https://github.com/<your-username>/alif-agents-hub.git
+git remote add origin https://github.com/itsmealiffatih-creator/alif-agents-hub.git
 git branch -M main
 git push -u origin main
 ```
@@ -37,14 +37,14 @@ git push -u origin main
 
 ### Windows (PowerShell — no Admin rights required)
 ```powershell
-git clone https://github.com/<your-username>/alif-agents-hub.git "$env:USERPROFILE\alif-agents-hub"
+git clone https://github.com/itsmealiffatih-creator/alif-agents-hub.git "$env:USERPROFILE\alif-agents-hub"
 cd "$env:USERPROFILE\alif-agents-hub"
 .\install.ps1 -AllPlatforms
 ```
 
 ### macOS / Linux / WSL
 ```bash
-git clone https://github.com/<your-username>/alif-agents-hub.git ~/alif-agents-hub
+git clone https://github.com/itsmealiffatih-creator/alif-agents-hub.git ~/alif-agents-hub
 cd ~/alif-agents-hub
 chmod +x install.sh
 ./install.sh --all-platforms
