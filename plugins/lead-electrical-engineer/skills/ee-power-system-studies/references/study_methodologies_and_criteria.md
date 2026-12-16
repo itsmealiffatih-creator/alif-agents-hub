@@ -51,3 +51,15 @@
   - **Frequency Response**: Continuous operation `49.5–50.5 Hz` (wider transient bands `47.5–52.0 Hz`), governor droop `3–5%`, deadband `±0.02–0.05 Hz`.
 - **EMT / Switching Transients & SSR (PSCAD / EMTP-RV)**:
   - Required for: Transformer energization inrush & sympathetic inrush, capacitor bank back-to-back switching & TRV, GIS VFTO (Very Fast Transients), shunt reactor current chopping, long EHV cable energization / temporary overvoltages, and **Sub-Synchronous Resonance (SSR / SSTI)** near series-compensated transmission lines or HVDC links!
+
+---
+
+## 6. Singapore EMA Transmission Code & SPPG Mandatory Study Suite (Senoko 230 kV GIS / CCPP Benchmark)
+
+For Singapore 230 kV power plant & GIS substation connections (`SNKCCP8-00-GE-REP-0003` Sec 2.8.3 & 8.1.12–8.1.14), the EPC Contractor must deliver **18 coordinated electrical studies** plus formal PSO dynamic models:
+- **Mandatory 18-Study Package**: (1) Load Flow (confirm GSUT full MW/MVAR across full OLTC range); (2) IEC 60909 Short-Circuit (3-ph sym/asym, L-L, L-L-E, 1-ph-E — **PE/LEW certified** for EMA/PSO Generation Facility Registration `GRF`); (3) Static & Dynamic Motor Starting (incl. islanded mode & `80% V` DOL check); (4) Transient & Frequency Simulations; (5) Transient Stability & Islanding (incl. **black-start remote cable charging MVAR** & PSS tuning); (6) Insulation Coordination (PE-endorsed); (7) Transformer Energization Inrush; (8) Harmonic Currents Injected to 230 kV (`THD <= 1.5%`, odd `<= 1.0%`, even `<= 0.5%`, `NPS < 1.0%`, plus **`IEC 61000-2-4 Class 2`** Power Quality Report covering normal AND BSDG GT run-up `0–3000 rpm`); (9) Earthing & Lightning Calcs; (10) Relay Settings & Protection Coordination (`>= 3 months` pre-T&C, PE-endorsed); (11) **Full EMT Study** (nonlinear GSUT saturation curve + Point-on-Wave switching or Generator/AVR soft-start to keep 230 kV voltage dip `<= 3%` + GIS SA sizing); (12) Earthing/Bonding & Lightning; (13) 230 kV & Aux Cable Ampacity / Temp Rise; (14) Arc Flash Hazard (with boundary labels & PPE); (15) Step & Touch Potential (**3D contours**, `<= 55 V` touch); (16) Battery & Charger Sizing (`IEEE 485`); (17) Indoor/Outdoor Earthing; (18) RAM Studies.
+- **Hard Singapore Grid Code Criteria & Model Deadlines**:
+  - **230 kV Voltage**: `94–106%` normal (`> 105% <= 15 min`), `90–110%` min/max, `<= 1%` repetitive step / `<= 3%` non-step.
+  - **Frequency**: `49.5–50.5 Hz` normal (`49.95–50.05` setpoint), `47.0–52.0 Hz` disturbed, **`47.5–47.0 Hz >= 20 s`** ride-through; governor deadband `±0.05 Hz`; GT droop `> 3%` / ST droop `> 5%` with damping `< 0.04`; AVR droop `3–6%`.
+  - **Protection & Reserves**: Primary FCT **`<= 100 ms`** (+ `<= 20 ms` remote intertrip), CBF **`<= 200 ms`**; `SCR >= 0.5`; `0.85 lag – 0.95 lead` PF; **Primary Reserve** in **`9 s`** sustained `9 min 51 s` (`9%` MSL–75%, `5%` at 90%); **Contingency Reserve** in **`10 min`** for `>= 30 min`.
+  - **PSO Model Gate**: Submit validated **MATLAB & PSS®E** dynamic/frequency-response models **`12 months` before start of hot commissioning**!

@@ -59,13 +59,17 @@
   - Strict TNB **P&C Standard Schemes** (dedicated Main-1/Main-2, busbar protection, breaker fail, IEC 61850 Ed2 SAS, TNB RTU/RCC telecontrol gateway, revenue metering class `0.2S`).
   - Data center large-load interconnections (Johor/Klang Valley): strict harmonic limits (TNB Grid Code / IEC 61000-3-6), voltage flicker, power factor (`>= 0.85` or `>= 0.90` lagging per supply agreement), and N-1 firm capacity.
 
-### 2.3 Singapore — EMA Transmission Code & SP PowerGrid
+### 2.3 Singapore — EMA Transmission Code, SP PowerGrid (SPPG) & Statutory Framework
 - **Nominal / Highest Voltages ($U_n / U_m$)**:
   - EHV: `400 kV / 420 kV` (BIL `1425 kV`, SIWV `1050 kV`, `63 kA / 3 s` — GIS indoor urban substations!).
-  - HV: `230 kV / 245 kV` (BIL `1050 kV`, `63 kA / 3 s`), `66 kV / 72.5 kV` (BIL `325 kV`, `40 kA / 3 s`).
-  - MV: `22 kV / 24 kV` (BIL `125 kV`, `25 kA / 3 s` — solid or low-resistance earthed via NER), `6.6 kV`.
-- **Frequency**: `50 Hz`.
-- **Key EMA / SP PowerGrid Checkpoints**:
-  - Predominantly **compact indoor GIS** and underground XLPE HV/EHV cable networks (cross-bonded, sheath voltage limiters, DTS/PD online monitoring).
-  - Very high fault levels (`63 kA` at 400/230 kV) — verify DC time constant (`>= 60–120 ms` near major CCPP units!) and busbar/CT saturation!
-  - Strict **EMA Transmission Code** requirements for generator interconnection: reactive capability (`0.85 lag` to `0.95 lead`), primary/secondary frequency response, fault ride-through (FRT/LVRT), PSS (Power System Stabilizer), and compliance witness testing.
+  - HV: `230 kV / 245 kV` (BIL `1050 kV`, SIWV `850 kV`, PF `460 kV`, `63 kA` `1 s` or `3 s` — verify SPPG GCA!, `ip = 157.5 kAp`, solidly earthed, `4000 A` busbar / `2000 A` feeder), `66 kV / 72.5 kV` (BIL `325 kV`, `40 kA / 3 s`).
+  - MV: `22 kV / 24 kV` (BIL `125 kV`, `25 kA / 3 s` — solid or low-resistance NER), `6.6 kV / 7.2 kV` (power plant aux, NGR earthed, `3 s` SC withstand).
+- **EMA Transmission Code 230 kV Grid Envelope (Verified from Senoko CCP8/CCP9 Spec)**:
+  - **Frequency (`50 Hz`)**: Setpoint `49.95–50.05 Hz`; normal `49.50–50.50 Hz`; disturbed steady-state `47.0–52.0 Hz`; under-frequency ride-through **`47.5–47.0 Hz >= 20 s`**; governor deadband `±0.05 Hz`.
+  - **Voltage (`230 kV`)**: Normal **`94%–106%`** (`216.2–243.8 kV`); min/max **`90%–110%`** (`207–253 kV`); `> 105%` max duration **`15 min`**; earth fault factor up to **`140%`**; repetitive voltage step **`<= 1%`**, non-step excursion **`<= 3%`** (mandates POW switching or AVR soft-start for GSUT energization!).
+  - **Waveform Quality (`230 kV`)**: **`THD <= 1.5%`**, individual odd **`<= 1.0%`**, individual even **`<= 0.5%`**, Negative Phase Sequence (**NPS**) **`< 1.0%`**.
+  - **Fault Clearing Times (`230 kV`)**: Primary protection FCT **`<= 100 ms`** (+ `<= 20 ms` remote intertrip); Circuit Breaker Fail (**CBF / `50BF`**) **`<= 200 ms`**!
+  - **Generator / Reserve Requirements**: PF **`0.85 lag – 0.95 lead`**, **`SCR >= 0.5`**, PSS mandatory, **Primary Reserve** achieved within **`9 s`** & sustained **`9 min 51 s`** (`9%` MSL–75% / `5%` at 90%), **Contingency Reserve** within **`10 min`** for **`>= 30 min`**, PSO AGC `1 s` data / `< 1.5 s` update (`Transmission Code App. H`), **MATLAB/PSS®E models submitted `12 months` before hot commissioning**.
+- **Singapore Statutory & Local Standards Precedence**:
+  - Local statutory codes prevail when stricter than IEC/IEEE: **`SS 638`** (electrical installations), **`SS 551`** (earthing), **`SS 531`** (lighting), **`SS CP4 / CP11 / CP65 / CP73`** (foundations/demolition/RC), **EMA Metering Code** (`0.2S` CT / `0.2` VT, separate Main & Check panels), **CSA Cybersecurity Act 2018 & CCoP Rev 2** (`Transmission Code App. K`, data diode, IDS/IPS, 18-mo SIEM logs, accredited VAPT), **MHA/CPS Security-by-Design (SBD)** (`TVRA, BEA, SRS, SPP`), **SCDF QRA & Fire Code** (+ FM Global), **BCA Green Mark Gold & QP/PE**, **MOM Design-for-Safety (DfS)**, and **LEW / LCDW** (`CS1` energization & pre-excavation cable detection).
+  - See detailed Senoko 230 kV GIS & Power Plant reference: [singapore_230kv_senoko_gis_substation.md](./singapore_230kv_senoko_gis_substation.md) and [singapore_230kv_8dq1_gis_epc.md](./singapore_230kv_8dq1_gis_epc.md).

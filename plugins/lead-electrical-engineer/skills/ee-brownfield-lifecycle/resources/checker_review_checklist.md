@@ -49,8 +49,10 @@ Use this checklist during **🔍 SELF-CHECK** and whenever executing **`/review 
 
 ## 6. Review Comment Sheet (RCS) Output Format
 
-| Item | Section / Ref | Severity (`🔴 HOLD` / `🟠 MAJOR` / `🟡 MINOR` / `🟢 REC`) | Checker Comment | Recommended Resolution |
+> **PDF Deliverable Rule:** When the document under review is a `.pdf`, load **`ee-pdf-review-markup`** (and **`ee-sld-drawing-review`** when a 3-tab corporate Excel CRS is required) and place every numbered item (`C-01`, `C-02`, ...) directly onto `<original_stem>_REVIEWED.pdf` as native, severity-colored PDF markups (arrows, callout textboxes, revision clouds, highlights, and Page-1 disposition stamp) so the engineer can read every comment in place without switching between documents.
+
+| Item | Page / Ref | Severity (`🔴 HOLD` / `🟠 MAJOR` / `🟡 MINOR` / `🟢 REC`) | Checker Comment | Recommended Resolution |
 |---|---|---|---|---|
-| `1` | `...` | `...` | `...` | `...` |
+| `C-01` | `...` | `...` | `...` | `...` |
 
 **Overall Review Disposition:** `☐ Approved` | `☐ Approved with Comments` | `☐ Revise & Resubmit` | `☐ Rejected — HOLD`

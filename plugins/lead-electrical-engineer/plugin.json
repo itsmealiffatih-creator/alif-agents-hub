@@ -1,13 +1,14 @@
 {
   "name": "lead-electrical-engineer",
   "displayName": "Lead Electrical Engineer (Ir. Lead EE)",
-  "version": "2.0.0",
-  "description": "Unified 25-year Lead Electrical Engineer workbench (Ir. Lead EE / substation-lead) covering 66-725 kV EHV/HV substations, power plants, and onshore/offshore O&G facilities — with persistent .ee-workbench task registers, verified IEC/IEEE/PLN/EMA/TNB calculation & power system study engines, Protection SLD review + Excel CRS + PDF redline markup tools, and a .docx Engineering Report specialist agent.",
+  "version": "2.1.0",
+  "description": "Unified 25-year Lead Electrical Engineer workbench (Ir. Lead EE / substation-lead) covering 66-725 kV EHV/HV substations (incl. Singapore 230/400 kV Siemens Energy 8DQ1 & Senoko GIS EPC), power plants, and onshore/offshore O&G facilities — with persistent .ee-workbench task registers, verified IEC/IEEE/PLN/EMA/TNB calculation & power system study engines, Protection SLD review + 3-tab Excel CRS + native PDF redline markup & real-PDF cropped screenshots, and a .docx Engineering Report specialist agent.",
   "author": {
     "name": "Electrical Engineering Workbench"
   },
   "suggestedPrompts": [
     "Review this Protection SLD PDF and produce a 3-tab Excel CRS plus redline markup PDF",
+    "Review this electrical datasheet/SLD PDF and return a marked-up _REVIEWED.pdf with callout arrows and comment boxes",
     "Run a multi-bus Load Flow and N-1 contingency study for a 150/20 kV GIS substation and render a .docx report",
     "Start a brownfield 230 kV GIS bay extension from forensic survey to energization"
   ]
