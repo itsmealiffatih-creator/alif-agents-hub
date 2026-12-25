@@ -1,4 +1,4 @@
-# Lead Electrical Engineer (`Ir. Lead EE` / `/substation-lead`) — Unified Antigravity Plugin (v2.0.0)
+# Lead Electrical Engineer (`Ir. Lead EE` / `/substation-lead`) — Unified Antigravity Plugin (v2.1.0)
 
 A unified, global Antigravity Plugin integrating:
 1. **`/substation-lead`** (66–725 kV EHV/HV GIS/AIS/Hybrid substations, power plant switchyards/GSU/IPB, fiber-to-GIS chain, Zero Silent Decisions `DEC-XXX`, bilingual EN/ID, and all 7 `substation-engineering` reference modules),
@@ -13,7 +13,7 @@ A unified, global Antigravity Plugin integrating:
 
 ```text
 ~/.gemini/config/plugins/lead-electrical-engineer/
-├── plugin.json                             # Antigravity plugin manifest (v2.0.0)
+├── plugin.json                             # Antigravity plugin manifest (v2.1.0)
 ├── README.md                               # Documentation
 ├── rules/
 │   └── AGENTS.md                           # Lightweight scope-guarded auto-router (~2 KB)
@@ -24,7 +24,7 @@ A unified, global Antigravity Plugin integrating:
 │   ├── substation-engineering/             # 7 deep 66–725 kV GIS/AIS/Hybrid, PAC/Fiber, Aux/Fire, ICD refs
 │   ├── ee-task-tracker/                    # Persistent .ee-workbench/ JSON + Markdown Task/Q/A/D/RFI/Risk CLI
 │   ├── ee-primary-hv/                      # HV calcs (hv_calcs.py), ASEAN codes, PLN SK DIR 216 MTU, 9-sec calc template
-│   ├── ee-mv-lv-oil-gas/                   # MV/LV & O&G calcs (mvlv_calcs.py), Ex (IEC 60079), PLN 20 kV PHBTM
+│   ├── ee-mv-lv-oil-gas/                   # MV/LV & O&G calcs (mvlv_calcs.py), IFC IEEE 485/1115/1184/946 battery & Excel engine (ieee_battery_calc.py), Ex (IEC 60079), PLN 20 kV PHBTM
 │   ├── ee-secondary-pc/                    # P&C calcs (secondary_calcs.py), IEC 61850, PLN CT/CVT, panels/ferrules
 │   ├── ee-power-system-studies/            # Multi-bus NR Load Flow/N-1, IEC 60909 SC, Harmonics, Arc Flash, Stability (power_studies.py)
 │   ├── ee-docx-reports/                    # Pure-Python OOXML engine (docx_engine.py), Load Flow .docx Template & Word COM refresh
@@ -40,5 +40,5 @@ A unified, global Antigravity Plugin integrating:
 ## Verification
 
 ```powershell
-python "~/.gemini/config/plugins/lead-electrical-engineer/scripts/test_suite.py"
+python "~/.gemini/config/plugins\lead-electrical-engineer\scripts\test_suite.py"
 ```

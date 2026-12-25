@@ -33,22 +33,27 @@ Reference for `/substation-lead` and `substation-engineering`. Covers everything
   - Normally-open interlocked tie breaker (used ONLY during battery maintenance, with alarm to SCADA when closed!).
 - **DC System Grounding:** **Unearthed (IT / Floating)** system with continuous **Insulation Monitoring Device (IMD) / DC Earth Fault Locator** (triggers alarm on first earth fault; allows locating faulted branch without tripping protection, preventing double earth-fault false trips!).
 
-### 2.2 Battery Chemistry & IEEE 485 Sizing (**DECISION GATES**)
+### 2.2 Battery Chemistry & IFC-Grade IEEE 485 / 1115 / 1184 / 946 Sizing (**DECISION GATES**)
 - **Chemistry Selection (DECISION GATE):**
-  - **Vented Nickel-Cadmium (Ni-Cd — IEC 60623, Pocket/Sintered Plate):** 20–25 yr life, immune to sudden death, high-rate CB tripping performance, tolerant of tropical heat (40°C). Higher CapEx, requires ventilation & electrolyte maintenance. Preferred by many EHV utilities (including PLN 500 kV / critical plants).
-  - **Vented Flooded Lead-Acid (Planté / Tubular OPzS — IEC 60896-11):** 15–20 yr life, lower cost, requires dedicated acid-proof battery room, eyewash/shower, and H₂ exhaust ventilation (EN 50272-2 / IEC 62485-2).
-  - **VRLA (AGM/Gel OPzV — IEC 60896-21/-22):** 8–12 yr life, compact, lower ventilation, sensitive to high ambient temperature (strict 20–25°C HVAC required; life halves per +8–10°C above 25°C!).
-- **IEEE 485 / IEEE 1115 Sizing Protocol (Never Guess Capacity):**
-  1. Build complete **DC Duty Cycle Profile**:
-     - Continuous load (relays, BCU, switches, alarms, lamps) for autonomy period (typically **8 hr or 10 hr** per IEC/SPLN; verify with user — **DECISION GATE**).
-     - Non-continuous / Emergency loads (emergency lighting, transformer cooling/OLTC if DC, spring charging motors).
-     - Momentary peak loads (1st minute & final minute of discharge: simultaneous **Breaker Failure / Busbar Trip** of all CBs + emergency closing!).
-  2. Apply mandatory derating factors:
-     - **Design Margin (`Dm`):** `1.10–1.15` (10–15% future brownfield bay growth).
-     - **Temperature Correction (`Kt`):** Per cell manufacturer at min room temperature.
-     - **Aging Factor (`Ka`):** `1.25` (end-of-life = 80% rated capacity).
-  3. Verify **End-of-Discharge Voltage (EODV)** at the furthest CB trip coil (typically `≥ 85% Un` at relay/coil terminals, accounting for cable voltage drop `≤ 2–3%`!).
-  4. Size **Battery Charger** to supply 100% continuous DC load PLUS recharge a fully discharged battery to 80–90% within **8–10 hours** (`I_ch = I_cont + (C_ah × 1.15) / t_recharge`), with voltage ripple `≤ 1–2% rms` (battery disconnected) and drop-diode / silicon-dropper regulation if boost voltage exceeds `110% Un` relay limit.
+  - **Vented Nickel-Cadmium (Ni-Cd — IEC 60623 / IEEE 1115, Pocket/Sintered Plate L/M/H):** 20–25 yr life, immune to sudden death, high-rate CB tripping performance, tolerant of tropical heat (40°C). Choose **KPL (Low-rate)** for long autonomy, **KPM (Medium-rate)** for mixed HV/EHV substations, or **KPH (High-rate)** for heavy momentary/UPS bursts. Preferred by many EHV utilities (including PLN 500 kV / critical plants).
+  - **Vented Flooded Lead-Acid (Planté / Tubular OPzS — IEC 60896-11 / IEEE 485):** 15–20 yr life, lower cost, requires dedicated acid-proof battery room, eyewash/shower, and H₂ exhaust ventilation (IEC 62485-2 / IEEE 1635).
+  - **VRLA (AGM/Gel OPzV — IEC 60896-21/-22 / IEEE 485 / IEEE 1184):** 8–12 yr life, compact, lower gassing, sensitive to high ambient temperature (strict 20–25°C HVAC required; life halves per +8–10°C above 25°C!).
+- **Mandatory Full Multi-Section Sizing Protocol (Execute `ee-mv-lv-oil-gas/scripts/ieee_battery_calc.py` — Never Sum Raw Ah!):**
+  1. **Build Sequential DC Duty Cycle (`P = 1..N`) + Random Loads:**
+     - Continuous load (relays, BCU, switches, alarms, lamps) for autonomy period (typically **8 hr or 10 hr** per IEC/SPLN — **DECISION GATE**).
+     - Non-continuous / Emergency loads (emergency lighting, DC pumps, spring charging motors).
+     - Momentary peak loads (`<= 1 min` sized as **1.0 min** per IEEE 485 Cl. 5.2): evaluate simultaneous **87B / 50BF Busbar Trip** BOTH at $t = 0$ AND at the **END of the autonomy period** (end-of-autonomy peaks routinely govern by 30–80%!), plus any **random load** (Cl. 6.2.2).
+  2. **Execute Exact Standard Matrix (Do NOT Mix IEEE 485 & IEEE 1115!):**
+     - **IEEE 485-2020 (Lead-Acid):** Evaluate all sections $S = 1 \dots N$ using OEM $R_T$ (A/pos plate), $K_T$ (Ah/A), or candidate cell curves with negative-step credit rules; add random load to $\max(F_S)$; multiply by exact **IEEE 485 Table 1 $T_f$** (no capacity credit above 25°C!) × **Design Margin** (`1.10–1.15`) × **Aging** (`1.25` for 80% EOL).
+     - **IEEE 1115-2014 (Ni-Cd):** Apply per-period temperature derating divisor **$T_t(T_{\min}, T_{P,S})$** inside EVERY section step (confirm OEM reference temp: `20°C / C5` IEC 60623 vs `25°C` IEEE), then multiply by Design Margin × Aging.
+     - **IEEE 1184 (UPS Constant-Power):** Convert AC kVA/kW through inverter efficiency ($\eta_{\text{inv}}$) → compute required **Watts per cell ($W_{\text{cell,req}}$)** and **maximum EOD DC current** ($I_{\text{EOD}} = P_{\text{DC}} / (N_{\text{cells}} V_{\text{EOD}})$) for cable/breaker sizing; keep parallel strings $\le 3\text{–}4$.
+  3. **Verify Cell Window, Cable Drop & Dropper Diodes (IEEE 946 / IEC 62271-100):**
+     - Include DC feeder voltage drop (`ee-secondary-pc/scripts/secondary_calcs.py dc-trip`) in minimum cell count (`V_bank_EOD - dV_cable >= 85% Un` bus / `>= 70% Un` trip coil). Flag silicon voltage-dropping diodes whenever `N_cells × V_boost > 110% Un`.
+  4. **Size Charger (IEEE 946), H₂ Ventilation (IEC 62485-2 & IEEE 1635) & DC Fault / Arc Flash (IEEE 946 / NFPA 70E D.5):**
+     - Charger: `I_ch = (I_cont + Keff × C_ah / t_recharge) × 1.10` (`Keff = 1.10` LA, `1.20` Ni-Cd; ripple `<= 1–2% rms`).
+     - Ventilation: compute BOTH `IEC 62485-2` (`Q = 0.05 · n · I_gas · C_rt · 10^-3`, Float & Boost + natural louver area `>= 28 Q cm²`) and `IEEE 1635 / ASHRAE 21` (`0.000269 CFM/cell/A` to `<= 1% H₂`); size ceiling-level exhaust to the governing value.
+     - DC Short-Circuit & Arc Flash: evaluate analytical `V_oc / (N·R_cell + R_ext)` (or IEEE 946 `10 × I_1min` screening) + charger contribution, plus NFPA 70E Annex D.5 open-air & 3× box incident energy screening (verify final DC fuse/MCCB TCCs in ETAP/SKM/EasyPower).
+     - *Deep formulas, IEEE 485 Table 1, and OEM JSON spec workflow:* load `ee-mv-lv-oil-gas/references/ieee_battery_dc_sizing_reference.md` and export live-formula 5-tab Excel deliverables via `ieee_battery_calc.py --export-xlsx`.
 
 ---
 

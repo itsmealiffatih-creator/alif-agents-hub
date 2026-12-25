@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Automated Verification Suite for the unified `lead-electrical-engineer` Antigravity Plugin (v2.0.0).
+Automated Verification Suite for the unified `lead-electrical-engineer` Antigravity Plugin (v2.1.0).
 
 Validates:
 1. Plugin manifest (plugin.json) JSON syntax, name, and version.
 2. Both bundled agents (`substation-lead.md` and `docx-engineering-report.md`) YAML frontmatter.
 3. All 9 SKILL.md YAML frontmatter blocks, internal relative links, and zero stale laptop paths.
 4. ee_tracker.py full project/task/log lifecycle & session_start.py helper in an isolated temp workspace.
-5. hv_calcs.py, mvlv_calcs.py, secondary_calcs.py, power_studies.py, docx_engine.py, and sld_review_tools.py.
+5. hv_calcs.py, mvlv_calcs.py, ieee_battery_calc.py (IEEE 485/1115/1184/946 + Vent + DC SC + live-formula Excel), secondary_calcs.py, power_studies.py, docx_engine.py, and sld_review_tools.py.
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ def _run(cmd: list, cwd: Path = None, stdin_text: str = None) -> subprocess.Comp
 def test_manifests_and_agents() -> None:
     plugin_json = json.loads((PLUGIN_ROOT / "plugin.json").read_text(encoding="utf-8"))
     assert plugin_json.get("name") == "lead-electrical-engineer"
-    assert plugin_json.get("version") == "2.0.0"
+    assert plugin_json.get("version") == "2.1.0"
 
     for agent_name in ("substation-lead", "docx-engineering-report"):
         agent_file = PLUGIN_ROOT / "agents" / f"{agent_name}.md"
@@ -162,7 +162,123 @@ def test_mvlv_calcs() -> None:
     d = json.loads(_run([sys.executable, str(sc), "--json", "is-loop", "--uo", "28", "--io", "93", "--po", "0.65", "--co", "0.083", "--lo", "4.2", "--ui", "30", "--ii", "100", "--pi", "0.75", "--ci", "0.005", "--li", "0.05", "--length-m", "100", "--c-per-km", "0.15", "--l-per-km", "0.8"]).stdout)
     assert any("50% rule active!" in r["limit"] for r in d["results"])
     assert d["results"][-1]["status"] == "PASS"
-    print("[PASS] mvlv_calcs.py all 5 modules & analytical assertions verified")
+    print("[PASS] mvlv_calcs.py all 6 modules (incl. upgraded battery & ups-battery) verified")
+
+
+def test_ieee_battery_engine() -> None:
+    import openpyxl
+
+    sc = SKILLS_DIR / "ee-mv-lv-oil-gas" / "scripts" / "ieee_battery_calc.py"
+    spec_dc = SKILLS_DIR / "ee-mv-lv-oil-gas" / "resources" / "sample_ieee485_battery_spec.json"
+    spec_ups = SKILLS_DIR / "ee-mv-lv-oil-gas" / "resources" / "sample_ieee1184_ups_spec.json"
+    assert sc.exists() and spec_dc.exists() and spec_ups.exists()
+
+    with tempfile.TemporaryDirectory(prefix="ee_batt_test_") as tmp:
+        tmp_p = Path(tmp)
+
+        # 1. IEEE 485-2020 full multi-section matrix + exact Table 1 Tf + Excel export
+        xlsx_dc = tmp_p / "IEEE485_Battery_Calc.xlsx"
+        d_dc = json.loads(_run([sys.executable, str(sc), "--json", "--export-xlsx", str(xlsx_dc), "dc", "--spec", str(spec_dc)]).stdout)
+        assert d_dc["mode"] == "ieee485"
+        # Exact IEEE 485 Table 1 interpolation at 15.0 C between 12.8 C (1.15) and 15.6 C (1.11)
+        expected_tf_15 = 1.15 + ((15.0 - 12.8) / (15.6 - 12.8)) * (1.11 - 1.15)
+        assert math.isclose(d_dc["temp_factor_ieee485"], expected_tf_15, abs_tol=1e-3)
+        # End-of-autonomy 110 A 1-min spike MUST make Section 4 the controlling section!
+        assert d_dc["matrix"]["controlling_section"] == 4
+        # Negative-step verification inside Section 4 (P2: 38 - 95 = -57 A, P4: 110 - 22 = +88 A)
+        s4_rows = d_dc["matrix"]["sections"][3]["rows"]
+        assert math.isclose(s4_rows[1]["delta_a"], -57.0, abs_tol=1e-3) and s4_rows[1]["contribution"] < 0
+        assert math.isclose(s4_rows[3]["delta_a"], 88.0, abs_tol=1e-3) and math.isclose(s4_rows[3]["contribution"], 88.0 * 0.66, rel_tol=1e-3)
+        # Charger continuous load must pick longest continuous period (22 A), NOT final 1-min trip spike (110 A)!
+        assert math.isclose(d_dc["charger"]["i_cont_a"], 22.0, abs_tol=1e-3)
+        # Analytical IEC 62485-2 boost ventilation check: 0.05 * n_total * 20 * Ah_sel * 1e-3
+        vent = d_dc["ventilation"]
+        expected_q_iec = 0.05 * vent["n_total_cells"] * 20.0 * d_dc["selected"]["ah_selected_per_string"] * 1e-3
+        assert math.isclose(vent["q_iec_boost_m3h"], expected_q_iec, rel_tol=1e-2)
+        # Analytical NFPA 70E Annex D.5 DC arc flash check: IE_box = 3 * IE_open
+        dsc = d_dc["dc_short_circuit"]
+        expected_ie_open = 0.01 * dsc["v_oc_bank_v"] * (dsc["i_arc_ka"] * 1000.0) * dsc["t_clear_s"] / (dsc["working_dist_cm"] ** 2)
+        assert math.isclose(dsc["ie_open_cal_cm2"], expected_ie_open, rel_tol=1e-2)
+        assert math.isclose(dsc["ie_box_cal_cm2"], 3.0 * dsc["ie_open_cal_cm2"], rel_tol=1e-2)
+        # Verify Excel workbook tabs and live formulas (zero hardcoded totals)
+        wb = openpyxl.load_workbook(str(xlsx_dc), data_only=False)
+        assert wb.sheetnames == ["Summary & Basis", "Duty Cycle & Profile", "IEEE Sizing Matrix", "Charger, Vent & DC SC", "OEM & Reference Tables"]
+        assert str(wb["Summary & Basis"]["B8"].value).startswith("='IEEE Sizing Matrix'!")
+        assert str(wb["Duty Cycle & Profile"]["G9"].value).startswith("=SUM(")
+        wb.close()
+
+        # 2. IEEE 485 Positive-Plate (rt_amps_per_plate) + High-Temp (>25 C) no-credit rule + <1 min momentary clamp
+        rt_spec = tmp_p / "rt_spec.json"
+        rt_spec.write_text(json.dumps({
+            "chem": "lead_acid_vla_plante",
+            "vn": 125.0,
+            "temp_c": 35.0,
+            "design_margin": 1.10,
+            "aging": 1.25,
+            "periods": [
+                {"duration_min": 0.5, "amps": 150.0, "label": "0.5-min Momentary Trip"},
+                {"duration_min": 179.0, "amps": 30.0, "label": "3-hr Continuous"}
+            ],
+            "oem_curve": {
+                "type": "rt_amps_per_plate",
+                "eodv": 1.75,
+                "ah_per_pos_plate": 100.0,
+                "source": "Test Plante OEM",
+                "points": {"1": 90.0, "60": 45.0, "180": 24.0}
+            }
+        }), encoding="utf-8")
+        d_rt = json.loads(_run([sys.executable, str(sc), "--json", "dc", "--spec", str(rt_spec)]).stdout)
+        assert math.isclose(d_rt["temp_factor_ieee485"], 1.0, abs_tol=1e-6)  # No credit above 25 C!
+        assert d_rt["periods"][0]["duration_min"] == 1.0  # < 1 min clamped to 1.0 min!
+        assert d_rt["selected"]["pos_plates_selected"] >= 3
+        assert any("no capacity credit" in n.lower() for n in d_rt["notes"])
+
+        # 3. IEEE 1115-2014 Ni-Cd per-period T_t derating at 0 C + OEM cell_amps auto-selection
+        nicd_spec = tmp_p / "nicd_spec.json"
+        nicd_spec.write_text(json.dumps({
+            "chem": "nicd_med",
+            "vn": 110.0,
+            "temp_c": 0.0,
+            "ref_temp_c": 20.0,
+            "design_margin": 1.15,
+            "aging": 1.25,
+            "periods": [
+                {"duration_min": 479.0, "amps": 18.0, "label": "8h Continuous"},
+                {"duration_min": 1.0, "amps": 98.0, "label": "End 1-min Trip"}
+            ],
+            "oem_curve": {
+                "type": "cell_amps",
+                "eodv": 1.05,
+                "source": "Test Ni-Cd KPM Catalog",
+                "models": [
+                    {"model": "KPM-150", "rated_ah": 150, "r_int_mohm": 1.1, "points": {"1": 380, "60": 120, "480": 19.0}},
+                    {"model": "KPM-250", "rated_ah": 250, "r_int_mohm": 0.7, "points": {"1": 640, "60": 200, "480": 32.0}},
+                    {"model": "KPM-350", "rated_ah": 350, "r_int_mohm": 0.5, "points": {"1": 900, "60": 280, "480": 45.0}}
+                ]
+            }
+        }), encoding="utf-8")
+        d_ni = json.loads(_run([sys.executable, str(sc), "--json", "dc", "--spec", str(nicd_spec)]).stdout)
+        assert d_ni["mode"] == "ieee1115"
+        s2_ni = d_ni["matrix"]["sections"][1]["rows"]
+        # Per-period IEEE 1115 proof: 1-min cold derating divisor T_t MUST be stricter (<) than 480-min T_t!
+        assert s2_ni[1]["tt_divisor"] < s2_ni[0]["tt_divisor"] < 1.0
+        assert d_ni["selected"]["model"] in ("KPM-250", "KPM-350")
+        assert d_ni["oem_evaluations"][0]["status"] == "FAIL"  # KPM-150 too small
+
+        # 4. IEEE 1184 UPS Constant-Power (Watts/cell) + OEM cell_watts matching + Excel export
+        xlsx_ups = tmp_p / "IEEE1184_UPS_Calc.xlsx"
+        d_ups = json.loads(_run([sys.executable, str(sc), "--json", "--export-xlsx", str(xlsx_ups), "ups", "--spec", str(spec_ups)]).stdout)
+        assert d_ups["mode"] == "ieee1184"
+        uc = d_ups["ups_calc"]
+        assert math.isclose(uc["p_dc_uncorr_w"], (90000.0 / 0.94) * 1.01, rel_tol=1e-3)
+        assert math.isclose(uc["i_eod_uncorr_a"], uc["p_dc_uncorr_w"] / (240.0 * 1.67), rel_tol=1e-3)
+        assert uc["selected_model"] == "HR-500"
+        wb_u = openpyxl.load_workbook(str(xlsx_ups), data_only=False)
+        assert wb_u.sheetnames == ["Summary & Basis", "IEEE 1184 UPS Sizing", "Ventilation & DC SC", "OEM & Reference Tables"]
+        assert str(wb_u["IEEE 1184 UPS Sizing"]["C16"].value).startswith("=C12/")
+        wb_u.close()
+
+    print("[PASS] ieee_battery_calc.py (IEEE 485/1115/1184/946 + IEC 62485-2/IEEE 1635 + NFPA 70E D.5 + live-formula Excel) verified")
 
 
 def test_secondary_calcs() -> None:
@@ -315,7 +431,52 @@ def test_sld_drawing_review() -> None:
         mdoc.close()
         assert (prev_dir / "markup_page_01.png").exists()
 
-    print("[PASS] ee-sld-drawing-review (inspect, audit-ct, build-crs, annotate-pdf) verified cleanly")
+        # 6. Verify pure-Python DXF-first -> Publish-PDF SLD Engine with Official AutoCAD 2026 Insert Ribbon Blocks + Rev 9 Standards
+        sys.path.insert(0, str(SKILLS_DIR / "ee-sld-drawing-review" / "scripts"))
+        from sld_dxf_engine import AUTOCAD_BLOCKS_JSON, DXFDocument, LW_BUSBAR, publish_dxf_to_pdf
+
+        assert AUTOCAD_BLOCKS_JSON.exists(), "Missing official AutoCAD 2026 block library JSON"
+        dxf_path = tmp_p / "senoko_test.dxf"
+        pdf_path = tmp_p / "senoko_test.pdf"
+        dxf = DXFDocument(no_bold=True)
+        reg_blocks = dxf.register_autocad_insert_blocks(scale=0.0056)
+        for req in ("1. Circuit Breaker", "2. Disconnecting Switch", "3. ISOLATED EARTHING SWITCH", "4. NON-ISOLATED EARTHING SWITCH", "5. HIGH-SPEED EARTHING SWITCH", "6. CVT", "7. CVT (2 OUTGOING)", "8. CT (5C)", "8. R-CT (5C)"):
+            assert req in reg_blocks, f"Missing official AutoCAD block: {req}"
+        for comp in ("SYM_GIS_CABLE_Z1", "SYM_GIS_OHL_Z1", "SYM_ARRESTER_R", "SYM_GAS_BARRIER_H", "SYM_GAS_BARRIER_V", "SYM_PD_U", "SYM_PD_R"):
+            assert comp in dxf.blocks, f"Missing companion GIS block: {comp}"
+        # Verify -Q81 High-Speed Earthing Switch includes primary black tap node dot at (0, 0)
+        assert any(e["type"] == "SOLID" and abs(e["pts"][0][0]) < 1e-6 and abs(e["pts"][0][1]) < 1e-6 for e in dxf.blocks["5. HIGH-SPEED EARTHING SWITCH"]), "Missing black node dot on -Q81"
+        dxf.draw_senoko_template_frame(
+            meta={"project": "TEST 150KV GIS", "drawing_title": "KEY SLD", "drawing_no": "TST-001", "revision": "9", "sheet": "1 of 1", "scale": "NTS"},
+            ref_drawings=[("TST-BOD-001", "Basis of Design")],
+            notes=["1. Test DXF->PDF official AutoCAD 2026 blocks, gas barriers, PD sensors, exact lineweights & Arial Regular only."],
+            revisions=[("9", "Approved Baseline", "LEE", "26.12.26", "HOLD", "TBC", "HOLD", "TBC")],
+            include_sidebar_legends=False,
+        )
+        dxf.add_line(20.0, 260.0, 340.0, 260.0, layer="BUSBAR", lw=LW_BUSBAR)
+        dxf.add_insert("SYM_GAS_BARRIER_V", 80.0, 260.0)
+        dxf.add_insert("SYM_PD_U", 100.0, 260.0)
+        dxf.add_insert("2. Disconnecting Switch", 100.0, 240.0)
+        dxf.add_insert("3. ISOLATED EARTHING SWITCH", 100.0, 222.0)
+        dxf.add_insert("SYM_GAS_BARRIER_H", 100.0, 215.0)
+        dxf.add_insert("1. Circuit Breaker", 100.0, 210.0)
+        dxf.add_insert("SYM_PD_R", 100.0, 198.0)
+        dxf.add_insert("8. R-CT (5C)", 100.0, 184.0)
+        dxf.add_insert("5. HIGH-SPEED EARTHING SWITCH", 100.0, 150.0)
+        dxf.add_insert("6. CVT (L)", 100.0, 136.0)
+        dxf.add_insert("SYM_ARRESTER_R", 100.0, 124.0)
+        dxf.add_insert("SYM_GIS_CABLE_Z1", 100.0, 114.0)
+        dxf.draw_flat_table(20.0, 60.0, [40.0, 60.0], "ANSI SYMBOL", ["ANSI\nNUMBER", "PROTECTION\nDESCRIPTION"], [["21/21N", "DISTANCE\nPROTECTION"]])
+        dxf.save_dxf(dxf_path)
+        info = publish_dxf_to_pdf(dxf_path, pdf_path, no_bold=True)
+        assert dxf_path.exists() and pdf_path.exists()
+        assert info["fonts"] == ["Arial Regular"], f"Expected strictly Arial Regular (no bold), got {info['fonts']}"
+        pdoc = pymupdf.open(str(pdf_path))
+        pwidths = sorted(set(round(d["width"] or 0, 4) for d in pdoc[0].get_drawings() if d.get("width")))
+        pdoc.close()
+        assert 0.15 in pwidths and 0.4252 in pwidths and 0.7087 in pwidths, f"Expected 0.00/0.15/0.25mm PDF widths, got {pwidths}"
+
+    print("[PASS] ee-sld-drawing-review (DXF->PDF AutoCAD 2026 Insert Blocks + inspect, audit-ct, build-crs, annotate-pdf) verified cleanly")
 
 
 def main() -> int:
@@ -324,6 +485,7 @@ def main() -> int:
     test_tracker_and_session_helper()
     test_hv_calcs()
     test_mvlv_calcs()
+    test_ieee_battery_engine()
     test_secondary_calcs()
     test_power_system_studies()
     test_docx_reports()

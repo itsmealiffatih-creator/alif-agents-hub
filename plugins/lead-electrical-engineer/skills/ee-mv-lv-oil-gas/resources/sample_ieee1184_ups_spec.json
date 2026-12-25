@@ -1,0 +1,34 @@
+{
+  "mode": "ieee1184",
+  "project": {
+    "name": "Process Plant / Data-Center Critical AC UPS Battery Bank",
+    "doc_no": "PLT-E-CAL-UPS-001",
+    "revision": "Rev A (IFR)"
+  },
+  "chem": "lead_acid_vrla",
+  "load_kva": 100.0,
+  "pf": 0.90,
+  "inv_eff": 0.94,
+  "dc_loss_factor": 1.01,
+  "duration_min": 30.0,
+  "vn": 480.0,
+  "n_cells": 240,
+  "n_strings": 2,
+  "v_eod": 1.67,
+  "temp_c": 20.0,
+  "design_margin": 1.10,
+  "aging": 1.25,
+  "recharge_h": 10.0,
+  "room_volume_m3": 60.0,
+  "dc_t_clear_s": 0.05,
+  "oem_curve": {
+    "type": "cell_watts",
+    "eodv": 1.67,
+    "source": "SAMPLE High-Rate VRLA Constant-Power Catalog @ 1.67 Vpc (Replace with project OEM datasheet!)",
+    "models": [
+      {"model": "HR-200", "rated_ah": 55,  "r_int_mohm": 4.2, "points": {"5": 350, "15": 210, "30": 125, "60": 72}},
+      {"model": "HR-350", "rated_ah": 95,  "r_int_mohm": 2.6, "points": {"5": 580, "15": 360, "30": 220, "60": 128}},
+      {"model": "HR-500", "rated_ah": 140, "r_int_mohm": 1.9, "points": {"5": 840, "15": 520, "30": 325, "60": 190}}
+    ]
+  }
+}

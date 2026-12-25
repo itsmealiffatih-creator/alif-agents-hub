@@ -1,0 +1,50 @@
+{
+  "project": {
+    "name": "150/20 kV GIS Substation — Dual 110 V DC System (Battery Bank 1)",
+    "doc_no": "SUB-E-CAL-AUX-001",
+    "revision": "Rev A (IFR)"
+  },
+  "chem": "lead_acid_vla",
+  "vn": 110.0,
+  "v_eod": 1.80,
+  "temp_c": 15.0,
+  "design_margin": 1.15,
+  "aging": 1.25,
+  "n_strings": 1,
+  "n_banks_in_room": 2,
+  "recharge_h": 8.0,
+  "vmin_pct": 85.0,
+  "vmax_pct": 110.0,
+  "dc_cable_drop_v": 3.0,
+  "room_volume_m3": 45.0,
+  "r_cell_mohm": 0.95,
+  "r_ext_mohm": 2.5,
+  "dc_t_clear_s": 0.10,
+  "working_dist_cm": 45.5,
+  "periods": [
+    {"duration_min": 1.0,   "amps": 95.0,  "label": "Initial 87B/50BF Simultaneous CB Trip + Relays", "category": "momentary"},
+    {"duration_min": 59.0,  "amps": 38.0,  "label": "Emergency Lighting + Spring Recharge + Relays",  "category": "non_continuous"},
+    {"duration_min": 419.0, "amps": 22.0,  "label": "Continuous PAC / SCADA / BCU / Alarms",          "category": "continuous"},
+    {"duration_min": 1.0,   "amps": 110.0, "label": "End-of-Autonomy Simultaneous CB Trip & Close",   "category": "momentary"}
+  ],
+  "random_load_a": 25.0,
+  "random_load_min": 1.0,
+  "random_load_label": "Random Auxiliary CB Close / Emergency Oil Pump",
+  "oem_curve": {
+    "type": "kt_factor",
+    "eodv": 1.80,
+    "rated_basis": "C10",
+    "source": "SAMPLE OEM OPzS C10 Curve @ 1.80 Vpc (Replace with project OEM datasheet!)",
+    "points": {
+      "1": 0.66,
+      "5": 0.79,
+      "15": 1.04,
+      "30": 1.38,
+      "60": 1.98,
+      "180": 3.98,
+      "300": 5.85,
+      "480": 8.38,
+      "600": 10.00
+    }
+  }
+}

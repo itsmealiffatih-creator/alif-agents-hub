@@ -28,7 +28,7 @@ This skill pairs with the **`docx-engineering-report`** agent and connects all `
 Invoke `docx_engine.py` from any workspace (adjust plugin path if using a subfolder workspace):
 
 ```powershell
-$ENGINE = "~/.gemini/config/plugins/lead-electrical-engineer/skills/ee-docx-reports/scripts/docx_engine.py"
+$ENGINE = "~/.gemini/config/plugins\lead-electrical-engineer\skills\ee-docx-reports\scripts\docx_engine.py"
 ```
 
 ### 1. Inspect an Existing `.docx` Report

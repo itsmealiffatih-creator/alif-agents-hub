@@ -5,9 +5,10 @@ MV/LV Distribution & Oil & Gas Facility Calculation Engine (Ir. Lead EE).
 Covers:
 1. MV/LV Cable Sizing (IEC 60364-5-52 / IEC 60502 / IEC 60287 / IEC 60949)
 2. Motor Starting Voltage Dip & Torque Derating (IEC 60034 / IEEE 399)
-3. DC Battery & Charger Sizing (IEEE 485 Lead-Acid / IEEE 1115 Ni-Cd / IEEE 946)
-4. Load List Demand & UPS/Transformer/DG Sizing (O&G Continuous/Intermittent/Standby)
-5. Intrinsic Safety (IS) Loop Entity Check (IEC 60079-14)
+3. DC Battery, Charger, Ventilation & DC Fault Sizing (IEEE 485 / IEEE 1115 / IEEE 946 / IEC 62485-2 / IEEE 1635 / NFPA 70E D.5)
+4. UPS Constant-Power Battery Sizing (IEEE 1184)
+5. Load List Demand & UPS/Transformer/DG Sizing (O&G Continuous/Intermittent/Standby)
+6. Intrinsic Safety (IS) Loop Entity Check (IEC 60079-14)
 """
 
 from __future__ import annotations
@@ -16,7 +17,15 @@ import argparse
 import json
 import math
 import sys
+from pathlib import Path
 from typing import Any
+
+# Ensure sibling scripts (ieee_battery_calc.py) are importable regardless of cwd
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
+import ieee_battery_calc as ibc  # noqa: E402
 
 SQRT3 = math.sqrt(3.0)
 
@@ -330,119 +339,84 @@ def calc_motor_start(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
-# --- 3. DC Battery & Charger Sizing (IEEE 485 / IEEE 1115 / IEEE 946) ---------
+# --- 3. DC Battery, Charger, Ventilation & DC Fault Sizing (IEEE 485/1115/946) --
 
-CHEM_PROPS = {
-    # label, v_cell_nom, v_float, v_boost, v_eod_min, keff_charger, default_aging
-    "lead_acid_vla": ("Lead-Acid VLA (Plante/Tubular)", 2.0, 2.23, 2.35, 1.80, 1.10, 1.25),
-    "lead_acid_vrla": ("Lead-Acid VRLA (AGM/Gel)", 2.0, 2.27, 2.35, 1.80, 1.10, 1.25),
-    "nicd": ("Nickel-Cadmium (Ni-Cd Pocket Plate)", 1.2, 1.42, 1.55, 1.05, 1.20, 1.25),
-}
-
-
-def _parse_periods(raw: str) -> list[tuple[float, float]]:
-    out = []
-    for part in raw.split(","):
-        part = part.strip()
-        if not part:
-            continue
-        dur_s, amp_s = part.split(":")
-        out.append((float(dur_s), float(amp_s)))
-    if not out:
-        raise ValueError("Provide at least one period as 'minutes:amps', e.g. '1:85,59:35,420:20'.")
-    return out
-
-
-def _temp_factor(chem: str, temp_c: float) -> float:
-    """IEEE 485 / IEEE 1115 representative temperature derating factor KT (baseline 25 C)."""
-    if temp_c >= 25.0:
-        return 1.0
-    if chem.startswith("lead_acid"):
-        # ~1% loss per deg C below 25 C -> KT approx 1 / (1 - 0.009*(25-T))
-        return round(1.0 / max(0.5, 1.0 - 0.009 * (25.0 - temp_c)), 3)
-    # Ni-Cd performs much better at cold temps (~0.4% per deg C below 20 C)
-    if temp_c >= 20.0:
-        return 1.0
-    return round(1.0 / max(0.6, 1.0 - 0.005 * (20.0 - temp_c)), 3)
+CHEM_PROPS = ibc.CHEM_DB
 
 
 def calc_battery(args: argparse.Namespace) -> dict[str, Any]:
-    periods = _parse_periods(args.periods)
-    label, v_nom_c, v_flt_c, v_bst_c, v_eod_c, keff, _ = CHEM_PROPS[args.chem]
+    if getattr(args, "spec", ""):
+        spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+        if spec.get("mode") == "ieee1184":
+            data = ibc.run_ieee1184_ups_sizing(spec)
+        else:
+            data = ibc.run_ieee_dc_sizing(spec)
+    else:
+        if not args.periods:
+            raise ValueError("Provide --periods (e.g. '1:85,59:35,420:20') or --spec <file.json>.")
+        spec = {
+            "chem": args.chem,
+            "vn": args.vn,
+            "periods": args.periods,
+            "cont_load_a": args.cont_load_a,
+            "temp_c": args.temp_c,
+            "kt_override": args.kt_override,
+            "design_margin": args.design_margin,
+            "aging": args.aging,
+            "recharge_h": args.recharge_h,
+            "vmin_pct": args.vmin_pct,
+            "vmax_pct": args.vmax_pct,
+            "v_eod": args.v_eod,
+            "dc_cable_drop_v": args.dc_cable_drop_v,
+            "random_load_a": args.random_load_a,
+            "random_load_min": args.random_load_min,
+            "n_strings": args.n_strings,
+            "n_banks_in_room": args.n_banks_in_room,
+            "room_volume_m3": args.room_volume_m3,
+            "r_cell_mohm": args.r_cell_mohm,
+            "r_ext_mohm": args.r_ext_mohm,
+            "dc_t_clear_s": args.dc_t_clear_s,
+            "working_dist_cm": args.working_dist_cm,
+        }
+        if args.ref_temp_c > 0:
+            spec["ref_temp_c"] = args.ref_temp_c
+        data = ibc.run_ieee_dc_sizing(spec)
 
-    total_min = sum(d for d, _ in periods)
-    total_ah_raw = sum((d / 60.0) * a for d, a in periods)
-    peak_a = max(a for _, a in periods)
-    # Continuous steady load assumed as longest / final period current unless overridden
-    i_cont = args.cont_load_a if args.cont_load_a > 0 else periods[-1][1]
+    if getattr(args, "export_xlsx", ""):
+        xlsx_path = ibc.export_excel_workbook(data, args.export_xlsx)
+        data["exported_xlsx"] = str(xlsx_path.resolve())
+    return data
 
-    kt = args.kt_override if args.kt_override > 0 else _temp_factor(args.chem, args.temp_c)
-    # Discharge rate screening factor when OEM Kt/Rt curve is not yet supplied
-    rate_factor = args.rate_factor
-    ah_uncorr = total_ah_raw * rate_factor
-    ah_req = ah_uncorr * kt * args.design_margin * args.aging
 
-    std_ah = [20, 30, 40, 50, 65, 80, 100, 125, 150, 180, 200, 250, 300, 350, 400, 500, 600, 800, 1000, 1200, 1500, 2000]
-    ah_sel = next((c for c in std_ah if c >= ah_req), math.ceil(ah_req / 100.0) * 100)
-
-    # Cell count & voltage window check (typical DC window: 85% - 110% Vn)
-    v_min_sys = args.vn * (args.vmin_pct / 100.0)
-    v_max_sys = args.vn * (args.vmax_pct / 100.0)
-    n_cells_min = math.ceil(v_min_sys / v_eod_c)
-    n_cells_max_flt = math.floor(v_max_sys / v_flt_c)
-    n_cells_rec = min(max(n_cells_min, round(args.vn / v_nom_c)), n_cells_max_flt) if n_cells_max_flt >= n_cells_min else n_cells_min
-    v_eod_bank = n_cells_rec * v_eod_c
-    v_flt_bank = n_cells_rec * v_flt_c
-    v_bst_bank = n_cells_rec * v_bst_c
-    need_dropper = v_bst_bank > v_max_sys
-
-    # Charger sizing (IEEE 946)
-    i_chg_req = i_cont + (keff * ah_sel) / args.recharge_h
-    # Include 10% charger margin
-    i_chg_design = i_chg_req * 1.10
-    std_chg = [10, 15, 20, 25, 30, 40, 50, 60, 80, 100, 125, 150, 200, 250, 300]
-    i_chg_sel = next((c for c in std_chg if c >= i_chg_design), math.ceil(i_chg_design / 50.0) * 50)
-
-    results = [
-        {"item": "Duty Cycle Total Autonomy / Raw Ah", "value": f"{total_min / 60.0:.2f} h / {total_ah_raw:.1f} Ah (Peak: {peak_a:.1f} A)", "limit": f"{len(periods)} load periods", "status": "INFO"},
-        {"item": "Sizing Multipliers (Rate * KT * DM * Aging)", "value": f"{rate_factor:.2f} * {kt:.3f} * {args.design_margin:.2f} * {args.aging:.2f} = {rate_factor * kt * args.design_margin * args.aging:.3f}", "limit": f"Min Temp = {args.temp_c} C", "status": "INFO"},
-        {"item": "Required Battery Capacity (C_req)", "value": f"{ah_req:.1f} Ah -> Select >= {ah_sel} Ah", "limit": f"{label}", "status": "INFO"},
-        {
-            "item": "Recommended Cell Count & Voltage Window",
-            "value": f"{n_cells_rec} cells (EOD={v_eod_bank:.1f}V, Float={v_flt_bank:.1f}V, Boost={v_bst_bank:.1f}V)",
-            "limit": f"System window: {v_min_sys:.1f} V to {v_max_sys:.1f} V",
-            "status": "WARN: DROPPER DIODES NEEDED ON BOOST" if need_dropper else "PASS",
-        },
-        {
-            "item": f"Required Battery Charger Output ({args.recharge_h:.0f} h recharge)",
-            "value": f"{i_chg_req:.1f} A (+10% = {i_chg_design:.1f} A -> Select >= {i_chg_sel} A)",
-            "limit": f"I_cont={i_cont:.1f} A, Keff={keff:.2f}",
-            "status": "INFO",
-        },
-    ]
-
-    notes = [
-        "[Standard requirement] Final cell selection MUST run the exact IEEE 485 (Lead-Acid Kt) or IEEE 1115 (Ni-Cd Rt) multi-section table using the OEM manufacturer's cell discharge curves — especially if a high 1-minute CB tripping/inrush load occurs at the END of the autonomy period!",
-        "⚠️ [Safety] Battery rooms require forced/natural hydrogen ventilation sizing per IEC 62485-2, eye-wash/safety shower, acid/alkali resistant flooring, and explosion-proof lighting/exhaust where applicable.",
-    ]
-    if need_dropper:
-        notes.append(
-            f"[Industry practice] Boost voltage ({v_bst_bank:.1f} V) exceeds max load bus limit ({v_max_sys:.1f} V) — specify automatic silicon voltage-dropping diodes or float-only charging per IEC/utility spec."
-        )
-
-    return {
-        "title": f"DC Battery & Charger Sizing ({label})",
-        "standards": ["IEEE Std 485-2020", "IEEE Std 1115-2014", "IEEE Std 946", "IEC 62485-2"],
-        "inputs": {
-            "Chemistry / Nominal DC Voltage": (f"{label} / {args.vn:.0f} V DC", "-"),
-            "Duty Cycle Periods (min:A)": (args.periods, "-"),
-            "Minimum Electrolyte Temp": (f"{args.temp_c:.1f}", "deg C"),
-            "Design Margin / Aging / Rate Factor": (f"{args.design_margin} / {args.aging} / {rate_factor}", "-"),
-            "Recharge Time": (f"{args.recharge_h:.1f}", "h"),
-        },
-        "results": results,
-        "notes": notes,
-    }
+def calc_ups_battery(args: argparse.Namespace) -> dict[str, Any]:
+    if getattr(args, "spec", ""):
+        spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    else:
+        spec = {
+            "chem": args.chem,
+            "load_kva": args.load_kva,
+            "pf": args.pf,
+            "load_kw": args.load_kw,
+            "inv_eff": args.inv_eff,
+            "dc_loss_factor": args.dc_loss_factor,
+            "duration_min": args.duration_min,
+            "vn": args.vn,
+            "n_cells": args.n_cells,
+            "n_strings": args.n_strings,
+            "v_eod": args.v_eod,
+            "temp_c": args.temp_c,
+            "design_margin": args.design_margin,
+            "aging": args.aging,
+            "recharge_h": args.recharge_h,
+            "room_volume_m3": args.room_volume_m3,
+            "r_cell_mohm": args.r_cell_mohm,
+            "dc_t_clear_s": args.dc_t_clear_s,
+        }
+    data = ibc.run_ieee1184_ups_sizing(spec)
+    if getattr(args, "export_xlsx", ""):
+        xlsx_path = ibc.export_excel_workbook(data, args.export_xlsx)
+        data["exported_xlsx"] = str(xlsx_path.resolve())
+    return data
 
 
 # --- 4. Load List Demand & UPS / Transformer / DG Sizing ----------------------
@@ -617,19 +591,56 @@ def build_parser() -> argparse.ArgumentParser:
     sp.set_defaults(func=calc_motor_start)
 
     sp = sub.add_parser("battery")
+    sp.add_argument("--spec", default="", help="Optional JSON spec with OEM discharge curves & full project metadata")
     sp.add_argument("--chem", default="nicd", choices=list(CHEM_PROPS))
     sp.add_argument("--vn", type=float, default=110.0)
-    sp.add_argument("--periods", required=True, help="Comma-separated 'minutes:amps', e.g. '1:85,59:35,420:20'")
+    sp.add_argument("--periods", default="", help="Comma-separated 'minutes:amps[:label]', e.g. '1:85,59:35,420:20'")
+    sp.add_argument("--random-load-a", type=float, default=0.0)
+    sp.add_argument("--random-load-min", type=float, default=1.0)
     sp.add_argument("--cont-load-a", type=float, default=0.0)
     sp.add_argument("--temp-c", type=float, default=25.0)
+    sp.add_argument("--ref-temp-c", type=float, default=0.0)
+    sp.add_argument("--v-eod", type=float, default=0.0)
     sp.add_argument("--kt-override", type=float, default=0.0)
-    sp.add_argument("--rate-factor", type=float, default=1.10, help="Screening factor for discharge rate (verify vendor Kt/Rt)")
+    sp.add_argument("--rate-factor", type=float, default=1.10, help="Deprecated (full IEEE 485/1115 multi-section matrix is now used)")
     sp.add_argument("--design-margin", type=float, default=1.15)
     sp.add_argument("--aging", type=float, default=1.25)
+    sp.add_argument("--n-strings", type=int, default=1)
+    sp.add_argument("--n-banks-in-room", type=int, default=1)
     sp.add_argument("--recharge-h", type=float, default=8.0)
     sp.add_argument("--vmin-pct", type=float, default=85.0)
     sp.add_argument("--vmax-pct", type=float, default=110.0)
+    sp.add_argument("--dc-cable-drop-v", type=float, default=0.0)
+    sp.add_argument("--room-volume-m3", type=float, default=0.0)
+    sp.add_argument("--r-cell-mohm", type=float, default=0.0)
+    sp.add_argument("--r-ext-mohm", type=float, default=2.0)
+    sp.add_argument("--dc-t-clear-s", type=float, default=0.10)
+    sp.add_argument("--working-dist-cm", type=float, default=45.5)
+    sp.add_argument("--export-xlsx", default="", help="Export live-formula Excel calculation workbook (.xlsx)")
     sp.set_defaults(func=calc_battery)
+
+    sp = sub.add_parser("ups-battery")
+    sp.add_argument("--spec", default="", help="Optional JSON spec with OEM cell_watts catalog")
+    sp.add_argument("--chem", default="lead_acid_vrla", choices=list(CHEM_PROPS))
+    sp.add_argument("--load-kva", type=float, default=0.0)
+    sp.add_argument("--pf", type=float, default=0.90)
+    sp.add_argument("--load-kw", type=float, default=0.0)
+    sp.add_argument("--inv-eff", type=float, default=0.94)
+    sp.add_argument("--dc-loss-factor", type=float, default=1.00)
+    sp.add_argument("--duration-min", type=float, default=15.0)
+    sp.add_argument("--vn", type=float, default=480.0)
+    sp.add_argument("--n-cells", type=int, default=0)
+    sp.add_argument("--n-strings", type=int, default=1)
+    sp.add_argument("--v-eod", type=float, default=0.0)
+    sp.add_argument("--temp-c", type=float, default=25.0)
+    sp.add_argument("--design-margin", type=float, default=1.10)
+    sp.add_argument("--aging", type=float, default=1.25)
+    sp.add_argument("--recharge-h", type=float, default=10.0)
+    sp.add_argument("--room-volume-m3", type=float, default=0.0)
+    sp.add_argument("--r-cell-mohm", type=float, default=0.0)
+    sp.add_argument("--dc-t-clear-s", type=float, default=0.05)
+    sp.add_argument("--export-xlsx", default="", help="Export live-formula Excel calculation workbook (.xlsx)")
+    sp.set_defaults(func=calc_ups_battery)
 
     sp = sub.add_parser("load-list")
     sp.add_argument("--cont-kw", type=float, required=True)
@@ -669,7 +680,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         data = args.func(args)
-        _print_result(data, args.json)
+        if not args.json and args.cmd in ("battery", "ups-battery"):
+            ibc.print_markdown_report(data)
+            if data.get("exported_xlsx"):
+                print(f"\n**Excel Calculation Workbook Exported:** `{data['exported_xlsx']}`")
+        else:
+            _print_result(data, args.json)
         return 0
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
