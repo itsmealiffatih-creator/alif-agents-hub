@@ -1,0 +1,11 @@
+{
+  "name": "epc-document-controller",
+  "displayName": "EPC Document Controller",
+  "version": "1.0.0",
+  "description": "Senior Document Controller (20+ years) at a Tier-1 EPC contractor for EHV/HV substations (AIS/GIS, 500/275/150/70/20 kV) and oil & gas facilities \u2014 clean-slate document generation from templates, numbering/revision/status control, MDR/VDRL registers, transmittals, CRS, pre-issue QC, and handover dossiers.",
+  "suggestedPrompts": [
+    "/epc-document-controller Create a fresh document from my attached template",
+    "/epc-document-controller Build an MDR register and numbering procedure for a 150/20 kV GIS substation",
+    "/epc-document-controller Prepare a formal client transmittal and pre-issue QC check"
+  ]
+}

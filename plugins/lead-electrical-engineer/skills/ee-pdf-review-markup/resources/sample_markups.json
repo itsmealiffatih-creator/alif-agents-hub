@@ -1,0 +1,80 @@
+{
+  "reviewer": "Ir. Lead EE",
+  "review_date": "2026-12-09",
+  "doc_ref": "JKT03-E-SLD-0001 Rev A",
+  "disposition": "REVISE & RESUBMIT",
+  "coords": "pt",
+  "default_fontsize": 8.5,
+  "default_box_width": 220,
+  "stamp": {
+    "enabled": true,
+    "page": 1,
+    "position": "top-right",
+    "disposition": "REVISE & RESUBMIT",
+    "note": "HOLD item C-01 must be resolved before IFA/IFC issue."
+  },
+  "markups": [
+    {
+      "id": "C-01",
+      "type": "callout",
+      "page": 1,
+      "severity": "HOLD",
+      "anchor_text": "BIL 650 kV",
+      "target_cloud": true,
+      "title": "Insufficient 150 kV BIL",
+      "comment": "Specified BIL 650 kV is below IEC 60071-1 Table 2 / PLN SPLN minimum 750 kV for Um = 170 kV.",
+      "ref": "IEC 60071-1 Table 2; PLN SK DIR 216",
+      "action": "Revise 150 kV switchgear/bushing BIL to 750 kV (325 kV PF).",
+      "box_side": "right"
+    },
+    {
+      "id": "C-02",
+      "type": "highlight",
+      "page": 1,
+      "severity": "MAJOR",
+      "anchor_text": "5P20 15VA",
+      "with_callout": true,
+      "title": "Verify CT Knee-Point & Burden",
+      "comment": "5P20 15 VA core may saturate at 40 kA (X/R=14) with 120 m secondary lead.",
+      "ref": "IEC 61869-2 Cl. 5.6",
+      "action": "Submit CT sizing calc verifying ALF' and Class PX Vk >= 600 V for 87L/87B.",
+      "box_side": "right"
+    },
+    {
+      "id": "C-03",
+      "type": "cloud",
+      "page": 1,
+      "severity": "MINOR",
+      "coords": "pct",
+      "target_rect": [8, 56, 44, 66],
+      "title": "Confirm NER Time Rating",
+      "comment": "20 kV 300 A NER shown without fault duration rating (10 s vs 30 s).",
+      "ref": "IEC 60076 / Project Spec",
+      "action": "Add 300 A / 10 s thermal rating and dedicated 51N backup CT on SLD.",
+      "box_side": "right"
+    },
+    {
+      "id": "C-04",
+      "type": "arrow",
+      "page": 1,
+      "severity": "REC",
+      "coords": "pct",
+      "start": [54, 78],
+      "end": [42, 74],
+      "title": "Add Maintenance Earth Switch Interlock Note",
+      "comment": "Indicate mechanical + electrical interlock between Busbar ES and Line DS.",
+      "action": "Add interlock key note to SLD legend."
+    },
+    {
+      "id": "C-05",
+      "type": "textbox",
+      "page": 1,
+      "severity": "INFO",
+      "coords": "pct",
+      "origin": [6, 86],
+      "box_width": 260,
+      "title": "General Title Block Note",
+      "comment": "Update revision block to Rev B and add licensed PE verification signature before IFC."
+    }
+  ]
+}

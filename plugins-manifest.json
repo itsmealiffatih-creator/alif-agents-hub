@@ -10,6 +10,11 @@
       "marketplace": "antigravity-plugins-official",
       "version": "1.0.3"
     },
+    "gcalendar": {
+      "id": "antigravity-plugins-official/plugin/gcalendar",
+      "marketplace": "antigravity-plugins-official",
+      "version": "0.0.9"
+    },
     "gdocs": {
       "id": "antigravity-plugins-official/plugin/gdocs",
       "marketplace": "antigravity-plugins-official",
@@ -38,6 +43,7 @@
   },
   "customPlugins": [
     "lead-electrical-engineer",
+    "epc-document-controller",
     "talent-recruiter"
   ]
 }

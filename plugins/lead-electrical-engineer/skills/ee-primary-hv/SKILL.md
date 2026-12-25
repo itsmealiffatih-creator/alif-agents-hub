@@ -6,9 +6,13 @@ description: >-
   insulation coordination and surge arresters, IEC 60909 short-circuit and IEC 60865
   busbar mechanical/thermal duty, IEC 60076 power transformers and NER/NGR, generator
   step-up / GCB / IPB, IEEE 80 earthing grids, IEEE 998 / IEC 62305 lightning rolling
-  sphere, HV cables (IEC 60840/62067/60287), power system studies, and ASEAN utility
-  grid codes (PLN SPLN, PLN SK DIR 216.K/DIR/2013 MTU specs, TNB, EMA). Activate for
-  any HV primary equipment calculation, TPG/datasheet, substation or power plant design,
+  sphere, HV cables (IEC 60840/62067/60287), power system studies, Siemens Energy
+  8DQ1 230/400 kV GIS Singapore EPC deliverables (gas compartment SLD, UHF PDM,
+  cable sealing end/ECC, civil interfaces), Senoko 230 kV GIS / CCPP Singapore codes
+  (EMA Transmission Code, IEC 62271-209 TPD-15, POW/soft-start energization, SBD/QRA/FM,
+  earthing/CP), and ASEAN utility grid codes (PLN SPLN, PLN SK DIR 216.K/DIR/2013 MTU
+  specs, TNB, EMA/SPPG). Activate for any HV primary equipment calculation, 8DQ1 or
+  Singapore 230/400 kV GIS engineering, TPG/datasheet, substation or power plant design,
   or HV specification task.
 ---
 
@@ -61,6 +65,8 @@ Pass `--json` to any subcommand to emit machine-readable JSON for Excel/CSV post
 ## Reference Documentation (Read On Demand)
 
 - [HV Standards & ASEAN Grid Codes (PLN SPLN, TNB, EMA)](./references/hv_standards_and_asean_codes.md) — IEC/IEEE standard catalog, regional Indonesia/Malaysia/Singapore utility voltage levels, BIL, fault levels, creepage, and Grid Code compliance checkpoints.
+- [Singapore 230 kV / 400 kV Siemens Energy 8DQ1 GIS EPC Reference](./references/singapore_230kv_8dq1_gis_epc.md) — Complete primary & EPC interface guide for Singapore SPPG/EMA 8DQ1 GIS projects: gas compartment SLD, mechanical key interlocks, UHF PDM, civil/building services & embedded plate/opening interfaces, 230 kV cable sealing ends (IEC 62271-209) & sheath bonding/ECC, power transformer/DGA/AVR/NGR, and Singapore LEW power-up gates.
+- [Singapore Codes & Senoko 230 kV GIS / Power Plant Primary Reference](./references/singapore_230kv_senoko_gis_substation.md) — Complete Singapore statutory hierarchy (EMA/SPPG/PSO/MHA SBD/SCDF QRA/BCA/MOM DfS/CSA CCoP), 8-diameter 1½-CB 230 kV GIS ratings (`4000 A / 63 kA / 1050 kVp`), IEC 62271-209:2019 Fig. 4 (`TPD-15`) GIS-to-EHV cable demarcation, GSUT/GCB/IPBD/UT/ST/UAT/BSDG specs, Point-on-Wave vs Generator/AVR soft-start energization, IEEE 80/SS 551/CP/LPS, and GIS building civil/fire/FM coating criteria.
 - [PLN MTU Technical Specifications — SK DIR No. 216.K/DIR/2013](./references/pln_mtu_skdir216_hv_equipment.md) — Complete PT PLN (Persero) Technical Particular Guarantee (TPG) tables, selection criteria, and procurement syntax rules for 70/150/275/500 kV AIS Circuit Breakers (PMT), Disconnectors (PMS), Current Transformers (CT), Capacitive Voltage Transformers (CVT), and Lightning Arresters (LA).
 - [HV Primary Design Formulas, Clearances & Checks](./references/hv_formulas_and_design_checks.md) — IEC 61936-1 air clearances, busbar scheme selection matrix, AIS vs GIS vs Hybrid comparison, power plant GSU/GCB/IPB/generator earthing, HV cable bonding & SVL, OHL interface, and "what could go wrong on site" checks.
 - [9-Section Calculation Sheet Template](./resources/calculation_sheet_template.md) — Mandatory deliverable template for every calculation.

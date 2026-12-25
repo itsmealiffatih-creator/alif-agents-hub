@@ -5,9 +5,9 @@ Automated Verification Suite for the unified `lead-electrical-engineer` Antigrav
 Validates:
 1. Plugin manifest (plugin.json) JSON syntax, name, and version.
 2. Both bundled agents (`substation-lead.md` and `docx-engineering-report.md`) YAML frontmatter.
-3. All 9 SKILL.md YAML frontmatter blocks, internal relative links, and zero stale laptop paths.
+3. All 10 SKILL.md YAML frontmatter blocks, internal relative links, and zero stale laptop paths.
 4. ee_tracker.py full project/task/log lifecycle & session_start.py helper in an isolated temp workspace.
-5. hv_calcs.py, mvlv_calcs.py, ieee_battery_calc.py (IEEE 485/1115/1184/946 + Vent + DC SC + live-formula Excel), secondary_calcs.py, power_studies.py, docx_engine.py, and sld_review_tools.py.
+5. hv_calcs.py, mvlv_calcs.py, ieee_battery_calc.py (IEEE 485/1115/1184/946 + Vent + DC SC + live-formula Excel), secondary_calcs.py, power_studies.py, docx_engine.py, sld_dxf_engine.py, sld_review_tools.py, and pdf_markup_engine.py.
 """
 
 from __future__ import annotations
@@ -73,6 +73,7 @@ def test_skills_and_links() -> None:
         "ee-docx-reports",
         "ee-brownfield-lifecycle",
         "ee-sld-drawing-review",
+        "ee-pdf-review-markup",
     }
     found = {p.name for p in SKILLS_DIR.iterdir() if p.is_dir()}
     assert expected == found, f"Mismatch skills: expected {expected}, found {found}"
@@ -345,7 +346,43 @@ def test_docx_reports() -> None:
 
     val = json.loads(_run([sys.executable, str(sc), "validate", str(tpl), "--forbid", "Nella|Pertamina|PHR|Bangko|SWNA|Riau|PGNT-TDONSWNA", "--json"]).stdout)
     assert val["status"] == "PASS"
-    print("[PASS] ee-docx-reports engine & master template verified")
+
+    # End-to-end populate + render-study bridge from power_studies.py
+    ps_sc = SKILLS_DIR / "ee-power-system-studies" / "scripts" / "power_studies.py"
+    net = SKILLS_DIR / "ee-power-system-studies" / "resources" / "sample_network.json"
+    with tempfile.TemporaryDirectory(prefix="ee_docx_test_") as tmp:
+        tmp_p = Path(tmp)
+        lf_json = tmp_p / "lf.json"
+        lf_out = _run([sys.executable, str(ps_sc), "--json", "load-flow", "--network", str(net), "--n-minus-1"]).stdout
+        lf_json.write_text(lf_out, encoding="utf-8")
+
+        meta_json = tmp_p / "meta.json"
+        meta_json.write_text(
+            json.dumps({
+                "fields": {
+                    "CLIENT_NAME": "PT PLN (Persero)",
+                    "SUBSTATION_NAME": "GI 150/20 kV Test Substation",
+                    "PROJECT_CODE": "TST01",
+                    "DOC_NUMBER": "TST01-E-STU-0001",
+                    "REPORT_YEAR": "2026",
+                }
+            }),
+            encoding="utf-8",
+        )
+        rendered = tmp_p / "Rendered_LF.docx"
+        _run([
+            sys.executable, str(sc), "render-study",
+            "--template", str(tpl),
+            "--study-json", str(lf_json),
+            "--meta", str(meta_json),
+            "--output", str(rendered),
+        ])
+        val_r = json.loads(_run([sys.executable, str(sc), "validate", str(rendered), "--json"]).stdout)
+        assert val_r["status"] == "PASS", f"Rendered docx failed validation: {val_r}"
+        insp_r = json.loads(_run([sys.executable, str(sc), "inspect", str(rendered), "--json"]).stdout)
+        assert "CLIENT_NAME" not in insp_r["placeholders"]
+        assert "SUBSTATION_NAME" not in insp_r["placeholders"]
+    print("[PASS] ee-docx-reports engine, master template, leakage scan & power_studies->docx bridge verified")
 
 
 def test_sld_drawing_review() -> None:
@@ -479,6 +516,64 @@ def test_sld_drawing_review() -> None:
     print("[PASS] ee-sld-drawing-review (DXF->PDF AutoCAD 2026 Insert Blocks + inspect, audit-ct, build-crs, annotate-pdf) verified cleanly")
 
 
+def test_pdf_review_markup() -> None:
+    import pymupdf
+
+    sc = SKILLS_DIR / "ee-pdf-review-markup" / "scripts" / "pdf_markup_engine.py"
+    sample_spec = SKILLS_DIR / "ee-pdf-review-markup" / "resources" / "sample_markups.json"
+    assert sc.exists(), f"Missing pdf_markup_engine.py: {sc}"
+    assert sample_spec.exists(), f"Missing sample_markups.json: {sample_spec}"
+
+    with tempfile.TemporaryDirectory(prefix="ee_pdf_test_") as tmp:
+        tmp_p = Path(tmp)
+        src_pdf = tmp_p / "JKT03_SLD_RevA.pdf"
+        out_pdf = tmp_p / "JKT03_SLD_RevA_REVIEWED.pdf"
+        grid_dir = tmp_p / "grid"
+        qa_dir = tmp_p / "qa"
+
+        doc = pymupdf.open()
+        page = doc.new_page(width=595, height=842)
+        page.insert_text((36, 56), "JKT03 150/20 kV GIS SUBSTATION - SINGLE LINE DIAGRAM", fontsize=11, fontname="hebo")
+        page.insert_text((36, 175), "150 kV Busbar Rating: 2500 A, 40 kA 1s, BIL 650 kV", fontsize=10)
+        page.insert_text((36, 295), "Feeder CT Core 1: 2000/1 A, 5P20 15VA (Main-1 87L)", fontsize=10)
+        page.draw_rect(pymupdf.Rect(48, 470, 260, 555), color=(0, 0, 0), width=1.0)
+        page.insert_text((56, 505), "20 kV NER: 300 A (Duration TBC)", fontsize=10)
+        page.insert_text((56, 620), "Busbar Earth Switch ES-150-01 / Line DS-150-01", fontsize=10)
+        doc.save(str(src_pdf))
+        doc.close()
+
+        insp = json.loads(_run([sys.executable, str(sc), "inspect", str(src_pdf), "--render-grid", str(grid_dir), "--dpi", "100", "--json"]).stdout)
+        assert insp["page_count"] == 1
+        assert Path(insp["pages"][0]["grid_png"]).exists()
+
+        ft = json.loads(_run([sys.executable, str(sc), "find-text", str(src_pdf), "--query", "BIL 650 kV", "--json"]).stdout)
+        assert ft["match_count"] == 1
+
+        ann = json.loads(_run([sys.executable, str(sc), "annotate", "--input", str(src_pdf), "--spec", str(sample_spec), "--output", str(out_pdf), "--append-rcs", "--json"]).stdout)
+        assert ann["status"] == "OK"
+        assert ann["severity_counts"]["HOLD"] == 1
+        assert ann["severity_counts"]["MAJOR"] == 1
+        assert out_pdf.exists()
+
+        ver = json.loads(_run([sys.executable, str(sc), "verify", str(out_pdf), "--json"]).stdout)
+        assert ver["status"] in ("PASS", "WARN"), f"PDF verify failed: {ver}"
+        assert ver["total_annotations"] >= 8
+        assert not ver["out_of_bounds"], f"Out-of-bounds annots: {ver['out_of_bounds']}"
+
+        qa = json.loads(_run([sys.executable, str(sc), "render-qa", str(out_pdf), "--out-dir", str(qa_dir), "--dpi", "100", "--json"]).stdout)
+        assert qa["rendered_count"] >= 1 and Path(qa["pages"][0]["png"]).exists()
+
+        crop_png = tmp_p / "crop_bil.png"
+        cc = json.loads(_run([sys.executable, str(sc), "crop-comment", "--input", str(src_pdf), "--page", "1", "--anchor-text", "BIL 650 kV", "--spec", str(sample_spec), "--output", str(crop_png), "--dpi", "150", "--json"]).stdout)
+        assert cc["status"] == "OK" and crop_png.exists() and cc["image_px"][0] > 100 and cc["annotations_rendered"] >= 8
+
+        ext = json.loads(_run([sys.executable, str(sc), "extract-comments", str(out_pdf), "--json"]).stdout)
+        assert ext["count"] == ver["total_annotations"]
+        assert any("[C-01]" in a["subject"] for a in ext["annotations"])
+
+    print("[PASS] ee-pdf-review-markup (inspect/grid, find-text, annotate, verify, render-qa, crop-comment, extract-comments) verified")
+
+
 def main() -> int:
     test_manifests_and_agents()
     test_skills_and_links()
@@ -490,6 +585,7 @@ def main() -> int:
     test_power_system_studies()
     test_docx_reports()
     test_sld_drawing_review()
+    test_pdf_review_markup()
     print("\nALL UNIFIED PLUGIN VERIFICATION TESTS PASSED!")
     return 0
 
