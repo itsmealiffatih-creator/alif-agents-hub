@@ -468,7 +468,7 @@ def test_sld_drawing_review() -> None:
         mdoc.close()
         assert (prev_dir / "markup_page_01.png").exists()
 
-        # 6. Verify pure-Python DXF-first -> Publish-PDF SLD Engine with Official AutoCAD 2026 Insert Ribbon Blocks + Rev 9 Standards
+        # 6. Verify pure-Python DXF-first -> Publish-PDF SLD Engine with Official AutoCAD 2026 Insert Ribbon Blocks + Rev 16 Standards
         sys.path.insert(0, str(SKILLS_DIR / "ee-sld-drawing-review" / "scripts"))
         from sld_dxf_engine import AUTOCAD_BLOCKS_JSON, DXFDocument, LW_BUSBAR, publish_dxf_to_pdf
 
@@ -479,15 +479,34 @@ def test_sld_drawing_review() -> None:
         reg_blocks = dxf.register_autocad_insert_blocks(scale=0.0056)
         for req in ("1. Circuit Breaker", "2. Disconnecting Switch", "3. ISOLATED EARTHING SWITCH", "4. NON-ISOLATED EARTHING SWITCH", "5. HIGH-SPEED EARTHING SWITCH", "6. CVT", "7. CVT (2 OUTGOING)", "8. CT (5C)", "8. R-CT (5C)"):
             assert req in reg_blocks, f"Missing official AutoCAD block: {req}"
-        for comp in ("SYM_GIS_CABLE_Z1", "SYM_GIS_OHL_Z1", "SYM_ARRESTER_R", "SYM_GAS_BARRIER_H", "SYM_GAS_BARRIER_V", "SYM_PD_U", "SYM_PD_R"):
-            assert comp in dxf.blocks, f"Missing companion GIS block: {comp}"
+        for comp in (
+            "8. R-CT (1C)",
+            "8. R-CT (1C) (L)",
+            "SYM_NGR",
+            "SYM_TX_2W_YNyn0d",
+            "SYM_TX_3W_Dyn1yn1",
+            "SYM_GIS_CABLE_Z1",
+            "SYM_GIS_OHL_Z1",
+            "SYM_ARRESTER_R",
+            "SYM_GAS_BARRIER_H",
+            "SYM_GAS_BARRIER_V",
+            "SYM_PD_U",
+            "SYM_PD_R",
+        ):
+            assert comp in dxf.blocks, f"Missing companion GIS/Trafo/NGR block: {comp}"
         # Verify -Q81 High-Speed Earthing Switch includes primary black tap node dot at (0, 0)
         assert any(e["type"] == "SOLID" and abs(e["pts"][0][0]) < 1e-6 and abs(e["pts"][0][1]) < 1e-6 for e in dxf.blocks["5. HIGH-SPEED EARTHING SWITCH"]), "Missing black node dot on -Q81"
+        # Verify 2W YNyn0+d has 3 overlapping winding circles (HV, LV, +d) and 3W Dyn1yn1 has straight vertical LV exits
+        tx2_circles = [e for e in dxf.blocks["SYM_TX_2W_YNyn0d"] if e["type"] == "CIRCLE"]
+        assert len(tx2_circles) == 3, f"Expected 3 circles (HV, LV, +d) in SYM_TX_2W_YNyn0d, got {len(tx2_circles)}"
+        tx3_lines = [e for e in dxf.blocks["SYM_TX_3W_Dyn1yn1"] if e["type"] == "LINE"]
+        assert any(abs(e["x1"] + 3.45) < 1e-6 and abs(e["x2"] + 3.45) < 1e-6 and abs(e["y2"] + 20.5) < 1e-6 for e in tx3_lines), "Expected straight vertical LV1 exit in SYM_TX_3W_Dyn1yn1"
+        assert any(abs(e["x1"] - 3.45) < 1e-6 and abs(e["x2"] - 3.45) < 1e-6 and abs(e["y2"] + 20.5) < 1e-6 for e in tx3_lines), "Expected straight vertical LV2 exit in SYM_TX_3W_Dyn1yn1"
         dxf.draw_senoko_template_frame(
-            meta={"project": "TEST 150KV GIS", "drawing_title": "KEY SLD", "drawing_no": "TST-001", "revision": "9", "sheet": "1 of 1", "scale": "NTS"},
+            meta={"project": "TEST 150KV GIS", "drawing_title": "KEY SLD", "drawing_no": "TST-001", "revision": "16", "sheet": "1 of 1", "scale": "NTS"},
             ref_drawings=[("TST-BOD-001", "Basis of Design")],
-            notes=["1. Test DXF->PDF official AutoCAD 2026 blocks, gas barriers, PD sensors, exact lineweights & Arial Regular only."],
-            revisions=[("9", "Approved Baseline", "LEE", "26.12.26", "HOLD", "TBC", "HOLD", "TBC")],
+            notes=["1. Test DXF->PDF official AutoCAD 2026 blocks, 2W/3W trafos, NGR+1C CTs, gas barriers, PD sensors, exact lineweights & Arial Regular only."],
+            revisions=[("16", "Rev16 Approved Baseline", "LEE", "26.12.26", "HOLD", "TBC", "HOLD", "TBC")],
             include_sidebar_legends=False,
         )
         dxf.add_line(20.0, 260.0, 340.0, 260.0, layer="BUSBAR", lw=LW_BUSBAR)
@@ -503,6 +522,11 @@ def test_sld_drawing_review() -> None:
         dxf.add_insert("6. CVT (L)", 100.0, 136.0)
         dxf.add_insert("SYM_ARRESTER_R", 100.0, 124.0)
         dxf.add_insert("SYM_GIS_CABLE_Z1", 100.0, 114.0)
+        dxf.add_insert("SYM_TX_2W_YNyn0d", 100.0, 102.0)
+        dxf.add_insert("8. R-CT (1C)", 115.0, 94.0, sx=0.78, sy=0.78)
+        dxf.add_insert("SYM_NGR", 115.0, 88.0)
+        dxf.add_insert("SYM_TX_3W_Dyn1yn1", 160.0, 102.0)
+        dxf.add_insert("8. R-CT (1C) (L)", 142.0, 88.0, sx=0.76, sy=0.76)
         dxf.draw_flat_table(20.0, 60.0, [40.0, 60.0], "ANSI SYMBOL", ["ANSI\nNUMBER", "PROTECTION\nDESCRIPTION"], [["21/21N", "DISTANCE\nPROTECTION"]])
         dxf.save_dxf(dxf_path)
         info = publish_dxf_to_pdf(dxf_path, pdf_path, no_bold=True)

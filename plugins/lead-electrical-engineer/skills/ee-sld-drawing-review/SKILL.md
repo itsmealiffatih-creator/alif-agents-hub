@@ -6,12 +6,15 @@ description: >-
   workflow via pure-Python sld_dxf_engine.py (never using AutoCAD MCP), strictly following
   the Senoko ISO A3 CAD Drawing Template (420x297mm, 1-8 / H-A zone grid, right-hand white
   flat title block), official AutoCAD 2026 Insert Ribbon DXF BLOCK equipment symbols + exact
-  reference GIS Gas-Tight Bushing, UHF PD ('PD' on top), horizontal LA (-F1), and twin-flange
-  inverted-trapezoid Cable Sealing End (-Z1) blocks, left-facing equipment (LA right), left-side
-  DS node with exact-middle jumper barrier, full left-side ratings / right-side CT CORE lines /
-  VT core-edge labels, compact enlarged reference 3-table bottom strip (ANSI SYMBOL, SYMBOL/
-  DESIGNATION/DESCRIPTION, DESCRIPTION), exact AutoCAD lineweights (0.00mm general/symbols/tables,
-  0.15mm busbars, 0.25mm outer title block), 100% white flat tables, and 100% Arial Regular (no bold).
+  reference GIS Gas-Tight Bushing, UHF PD ('PD' on top), horizontal LA (-F1), twin-flange
+  inverted-trapezoid Cable Sealing End (-Z1), enlarged 2W (YNyn0+d w/ overlapping +d circle) &
+  3W (Dyn1yn1 w/ straight LV exits) Power Transformers, official 1-core Neutral CTs (8. R-CT (1C))
+  + NGR chains (Y-apex tapped, earth-limit aligned), enlarged ~80% fill motor 'M', left-facing
+  equipment (LA right), left-side DS node with exact-middle jumper barrier, full left-side ratings /
+  right-side CT CORE lines / VT core-edge labels, compact 49mm reference 3-table bottom strip (ANSI
+  SYMBOL, 11-row SYMBOL/DESIGNATION/DESCRIPTION incl. -T1/-T2, DESCRIPTION), exact AutoCAD lineweights
+  (0.00mm general/symbols/tables, 0.15mm busbars, 0.25mm outer title block), 100% white flat tables,
+  and 100% Arial Regular (no bold).
   For SLD REVIEW, combines PyMuPDF coordinate extraction, bay-by-bay CT loading audits, 12-category
   IEC/EPC QC, 3-tab Excel CRS, and native PDF redline markup. Activate whenever creating, drafting,
   reviewing, auditing, or marking up any Key SLD, Protection SLD, GIS SLD, or electrical schematic DXF/PDF.
@@ -35,15 +38,15 @@ Whenever creating or regenerating any Single-Line Diagram (Key SLD, Protection &
    - `3. ISOLATED EARTHING SWITCH` (`-Q1.1/-Q61.1`, with black tap node dot) & `4. NON-ISOLATED EARTHING SWITCH` (`-Q15`, facing LEFT)
    - `5. HIGH-SPEED EARTHING SWITCH` (`-Q81`, **MUST include black primary tap node dot** just like `-Q1.1`/`-Q61.1`)
    - `6. CVT` / `6. CVT (L)` (3-winding clover with internal `Y` wye symbols + isolator) & `7. CVT (2 OUTGOING)`
-   - `8. CT (2C..5C)` (`P2` top) & `8. R-CT (2C..5C)` (`P1` top) + `ATS`
-   - Exact reference companion blocks: `SYM_GIS_CABLE_Z1` (twin-flange + hollow inverted trapezoid Cable Sealing End), `SYM_GIS_OHL_Z1`, `SYM_ARRESTER_R` (horizontal hollow rect + solid filled triangle pointing to 3-bar earth, facing RIGHT), `SYM_GAS_BARRIER_H`/`V` (single crisp solid bar), and `SYM_PD_U`/`R` (conductor dot + gap + plate + stem + dot + **`PD` on top**).
+   - `8. CT (2C..5C)` (`P2` top), `8. R-CT (2C..5C)` (`P1` top), **`8. R-CT (1C)` / `8. R-CT (1C) (L)`** (official 1-core neutral CT for transformer NGR chains), + `ATS`; all motor `'M'` letters enlarged (`1.45 × R`, ~80% circle fill, zero overlap).
+   - Exact reference companion blocks: `SYM_GIS_CABLE_Z1` (twin-flange + hollow inverted trapezoid Cable Sealing End), `SYM_GIS_OHL_Z1`, `SYM_ARRESTER_R` (horizontal hollow rect + solid filled triangle pointing to 3-bar earth, facing RIGHT), `SYM_GAS_BARRIER_H`/`V` (single crisp solid bar), `SYM_PD_U`/`R` (conductor dot + gap + plate + stem + dot + **`PD` on top**), **`SYM_TX_2W_YNyn0d`** (enlarged 2W trafo with overlapping `+d` tertiary circle & Y-apex horizontal neutral taps), **`SYM_TX_3W_Dyn1yn1`** (enlarged 3W trafo with Y-apex neutral taps & straight vertical LV outgoing leads), and **`SYM_NGR`**.
 5. **Equipment Orientation, Left-Side DS Node, Full Ratings & GIS Gas/PD Sectionizing (Mandatory):**
    - **Orientation:** ALL equipment faces **LEFT**, except Surge Arrester (`-F1`) facing **RIGHT**.
    - **Left-Side DS Node:** Main vertical bay shaft drops directly under the left-side DS (`-Q1`) with a junction node dot on the `-Q1` vertical trunk so the `-Q1`/`-Q2` **vertical gas-tight bushing sits in the exact middle** of the horizontal jumper.
-   - **Ratings & Placement:** Every bay line has voltage-level designation (`=E01`..`=E08`) + description. All equipment designations & ratings go on the **LEFT** (CB/DS: designation + `Ir` + `Ik/tk`; ES/HSES: designation + `Ik/tk`), EXCEPT: **CT** (`-CT1`/`-CT2` on LEFT, core ratings on RIGHT strictly as `CORE [N]: [ratio].[class] ([purpose])`) and **Feeder VT** (designation & ratio on **BOTTOM**, core classes `W1`/`W2`/`W3` beside outer edge of each core; Busbar VT designation/ratio on **LEFT** + core classes beside core edges).
+   - **Ratings & Placement:** Every bay line has voltage-level designation (`=E01`..`=E08`) + description. All equipment designations & ratings go on the **LEFT** (CB/DS: designation + `Ir` + `Ik/tk`; ES/HSES: designation + `Ik/tk`; Power Transformers: 6-line stack — designation, voltage level, MVA, cooling, vector group, `Uk%`), EXCEPT: **CT** (`-CT1`/`-CT2` on LEFT, core ratings on RIGHT strictly as `CORE [N]: [ratio].[class] ([purpose])`) and **Feeder VT** (designation & ratio on **BOTTOM**, core classes `W1`/`W2`/`W3` beside outer edge of each core; Busbar VT designation/ratio on **LEFT** + core classes beside core edges). Transformer neutral NGR chains extend horizontally from the exact `Y`/`y` star apex through official `8. R-CT (1C)` (`64REF`) → `SYM_NGR` → `8. R-CT (1C)` (`51N`) → 3-bar Earth, positioned clear of straight outgoing MV switchgear lines/labels with the earth bottom aligned cleanly near the MV label baseline.
    - **GIS Gas-Tight Sectionizing & UHF PD:** Vertical busbar gas-tight bushings between every bay & end module; horizontal bushings above `-Q1` & `-Q2`, vertical bushing at exact midpoint of `-Q1`/`-Q2` jumper; horizontal bushings above CB `-Q01`, below `-Q61.1` (above `-CT1`), and below `-Q81` HSES; vertical bushings isolating every VT & LA; Coupler U-return leg horizontal bushing at CB upper-barrier height. UHF PD sensors (`PD` on top) per busbar bay module (BB1 & BB2), every CB compartment, and every feeder termination.
-6. **Compact Enlarged Reference 3-Table Bottom Strip, White Flat Tables & 100% Arial Regular (ZERO Bold):**
-   - Pure flat white (`#FFFFFF`) tables (`0.00 mm` thin black grid lines, zero colored fills) following the exact 3-table reference bottom layout: **Left `ANSI SYMBOL`** (4-col paired protection codes), **Center `SYMBOL | DESIGNATION | DESCRIPTION`** (live CAD blocks in Col 1), **Right `DESCRIPTION`** (12-row GIS technical parameters), sized large & readable (`~70 mm` tall when compact SLD leaves space).
+6. **Compact Reference 3-Table Bottom Strip (`H = 49.0 mm`), White Flat Tables & 100% Arial Regular (ZERO Bold):**
+   - Pure flat white (`#FFFFFF`) tables (`0.00 mm` thin black grid lines, zero colored fills) following the exact 3-table reference bottom layout with tightened column widths (`115 / 62 / 52 mm`) and row heights (`H = 49.0 mm`, `y = 58.0..9.0 mm`): **Left `ANSI SYMBOL`** (4-col paired protection codes), **Center `SYMBOL | DESIGNATION | DESCRIPTION`** (11 rows incl. `-T1, -T2` Power Transformer, live CAD blocks in Col 1), **Right `DESCRIPTION`** (12-row GIS technical parameters).
    - **100% embedded TrueType Arial Regular ONLY (`['Arial Regular']` — NO BOLD TEXT anywhere on the drawing page).** Always inspect published PDF high-DPI PNG crops via `read_file`.
 
 See full geometry specification in [Senoko Reference Template & Equipment Symbol Standard](./references/senoko_sld_template_and_symbols.md).
@@ -63,7 +66,7 @@ Proven multi-sheet checker review workflow (battle-tested on 230 kV GIS 1.5-CB D
 Run directly via Python (`pymupdf` + `openpyxl`):
 
 ```powershell
-$SLD_TOOL = "~/.gemini/config/plugins\lead-electrical-engineer\skills\ee-sld-drawing-review\scripts\sld_review_tools.py"
+$SLD_TOOL = "~/.gemini/config\plugins\lead-electrical-engineer\skills\ee-sld-drawing-review\scripts\sld_review_tools.py"
 ```
 
 ### Stage 1 — Extract Coordinates, Text Blocks & High-DPI Visual Crops

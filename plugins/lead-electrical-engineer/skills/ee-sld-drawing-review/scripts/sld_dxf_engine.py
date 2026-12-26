@@ -318,9 +318,9 @@ class DXFDocument:
                 elif t == "TEXT":
                     txt_s = e["text"]
                     h_mm = max(0.85, e["height"] * abs(sy))
-                    # Keep motor 'M' centered inside its circle; P1/P2 aligned cleanly beside polarity dots
+                    # Keep motor 'M' big, crisp & centered inside its circle (~80% fill, zero overlap with circle!)
                     if txt_s.strip() == "M":
-                        self.add_text(e["x"] * sx, e["y"] * sy, "M", height_mm=h_mm * 0.95, halign="center", valign="middle", layer="TEXT", block=bname)
+                        self.add_text(e["x"] * sx, e["y"] * sy, "M", height_mm=h_mm * 1.45, halign="center", valign="middle", layer="TEXT", block=bname)
                     else:
                         al = "right" if sx > 0 else "left"
                         self.add_text(e["x"] * sx, e["y"] * sy, txt_s, height_mm=h_mm * 1.15, halign=al, valign="middle", layer="TEXT", block=bname)
@@ -342,7 +342,22 @@ class DXFDocument:
             _emit_json_block("6. CVT (L)", data["blocks"]["6. CVT"]["entities"], -scale, scale)
             registered.append("6. CVT (L)")
 
-        # Companion GIS termination & surge arrester blocks (Senoko -Z1 flange/cone, OHL bushing, ZnO arrester)
+        # Official 1-Core CT Blocks matching exact AutoCAD 2026 '8. R-CT' geometry (for Neutral / NGR / REF CTs!):
+        # P1 top (winding side) / P2 bottom (NGR/earth side), span 0 -> -1000 native units, circle r=250 at (0,-500)
+        ct1_r_ents = [
+            {"type": "LINE", "x1": 0.0, "y1": 0.0, "x2": 0.0, "y2": -1000.0},
+            {"type": "CIRCLE", "cx": 0.0, "cy": -500.0, "r": 250.0},
+            {"type": "LINE", "x1": 250.0, "y1": -500.0, "x2": 550.0, "y2": -500.0},
+            {"type": "DOT", "cx": 0.0, "cy": -187.5, "r": 62.5},
+            {"type": "DOT", "cx": 0.0, "cy": -812.5, "r": 62.5},
+            {"type": "TEXT", "x": -340.0, "y": -200.0, "text": "P1", "height": 135.0},
+            {"type": "TEXT", "x": -340.0, "y": -820.0, "text": "P2", "height": 135.0},
+        ]
+        _emit_json_block("8. R-CT (1C)", ct1_r_ents, scale, scale)
+        _emit_json_block("8. R-CT (1C) (L)", ct1_r_ents, -scale, scale)
+        registered.extend(["8. R-CT (1C)", "8. R-CT (1C) (L)"])
+
+        # Companion GIS termination, surge arrester, gas barrier, PD, NGR & Power Transformer blocks
         self._register_companion_gis_blocks()
         return registered
 
@@ -413,6 +428,67 @@ class DXFDocument:
         self.add_line(0.95, 0.0, 2.35, 0.0, layer="EQUIPMENT", block=b)
         self.add_dot(2.50, 0.0, r=0.45, layer="EQUIPMENT", block=b)
         self.add_text(1.65, 1.75, "PD", height_mm=0.95, halign="center", valign="middle", layer="TEXT", block=b)
+
+        # IEC 60617 Neutral Grounding Resistor (NGR) block — top terminal (0,0), bottom terminal (0,-4.0)
+        b = "SYM_NGR"
+        self.add_rect(-0.90, -4.0, 0.90, 0.0, layer="EQUIPMENT", block=b)
+
+        # BIG Two-Winding Power Transformer (YNyn0+d, IEC 60617) — HV tap (0,0), LV exit (0,-19.8)
+        # Neutral horizontal taps extend ALL THE WAY to the exact star apex (cx, cy) of both Y windings!
+        # Stabilizing tertiary delta (+d) is enclosed in its own circle overlapping BOTH HV & LV winding circles!
+        # External HV NGR + official 8. R-CT (1C) blocks attach cleanly at HV neutral exit (+4.2, -6.2).
+        b = "SYM_TX_2W_YNyn0d"
+        self.add_line(0.0, 0.0, 0.0, -2.0, layer="EQUIPMENT", block=b)
+        # HV circle (center 0, -6.2, r=4.2) + internal Y + OLTC diagonal arrow (clear of +d circle!)
+        self.add_circle(0.0, -6.2, 4.2, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -6.2, 0.0, -4.3, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -6.2, -1.65, -7.15, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -6.2, 1.65, -7.15, layer="EQUIPMENT", block=b)
+        # HV neutral horizontal line extending ALL THE WAY from Y star apex (0, -6.2) out to circle edge (+4.2, -6.2)!
+        self.add_line(0.0, -6.2, 4.2, -6.2, layer="EQUIPMENT", block=b)
+        self.add_line(-4.4, -6.5, 4.4, -3.3, layer="EQUIPMENT", block=b)
+        self.add_solid_tri((4.78, -3.16), (3.55, -3.14), (3.92, -4.10), layer="EQUIPMENT", block=b)
+        # LV circle (center 0, -13.2, r=4.2) + internal y + neutral earth line ALL THE WAY from y star apex (0, -13.2)!
+        self.add_circle(0.0, -13.2, 4.2, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -13.2, 0.0, -11.3, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -13.2, -1.65, -14.15, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -13.2, 1.65, -14.15, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -13.2, -6.2, -13.2, layer="EQUIPMENT", block=b)
+        self.add_line(-6.2, -13.2, -6.2, -15.6, layer="EQUIPMENT", block=b)
+        self.add_line(-7.25, -15.6, -5.15, -15.6, layer="EQUIPMENT", block=b)
+        self.add_line(-6.88, -16.10, -5.52, -16.10, layer="EQUIPMENT", block=b)
+        self.add_line(-6.52, -16.60, -5.88, -16.60, layer="EQUIPMENT", block=b)
+        # Buried stabilizing tertiary delta (+d) circle overlapping BOTH HV & LV winding circles!
+        # Center (-4.55, -9.7), r=2.85 -> dist to HV & LV centers = 5.74 < 4.2+2.85 = 7.05 (1.31 mm symmetric overlap!)
+        self.add_circle(-4.55, -9.7, 2.85, layer="EQUIPMENT", block=b)
+        self.add_polyline([(-4.95, -8.73), (-6.00, -10.55), (-3.90, -10.55)], closed=True, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -17.4, 0.0, -19.8, layer="EQUIPMENT", block=b)
+
+        # BIG Three-Winding Power Transformer (Dyn1yn1, IEC 60617) — HV tap (0,0), LV1 (-4.4,-20.5), LV2 (+4.4,-20.5)
+        # LV1 & LV2 neutral horizontal lines extend ALL THE WAY to the exact star apex of each y winding!
+        # External LV1/LV2 NGR + official 8. R-CT (1C) blocks attach cleanly at (-7.25, -12.7) and (+7.25, -12.7).
+        b = "SYM_TX_3W_Dyn1yn1"
+        self.add_line(0.0, 0.0, 0.0, -2.0, layer="EQUIPMENT", block=b)
+        # HV circle (center 0, -6.2, r=4.2) + internal Delta (D) + OLTC diagonal arrow
+        self.add_circle(0.0, -6.2, 4.2, layer="EQUIPMENT", block=b)
+        self.add_polyline([(0.0, -4.3), (-1.75, -7.3), (1.75, -7.3)], closed=True, layer="EQUIPMENT", block=b)
+        self.add_line(-4.6, -8.8, 4.3, -3.5, layer="EQUIPMENT", block=b)
+        self.add_solid_tri((4.65, -3.28), (3.45, -3.45), (4.00, -4.35), layer="EQUIPMENT", block=b)
+        # LV1 circle (bottom-left -3.45, -12.7, r=3.8) + internal y + neutral line ALL THE WAY from (-3.45, -12.7) left!
+        self.add_circle(-3.45, -12.7, 3.8, layer="EQUIPMENT", block=b)
+        self.add_line(-3.45, -12.7, -3.45, -11.0, layer="EQUIPMENT", block=b)
+        self.add_line(-3.45, -12.7, -4.92, -13.55, layer="EQUIPMENT", block=b)
+        self.add_line(-3.45, -12.7, -1.98, -13.55, layer="EQUIPMENT", block=b)
+        self.add_line(-3.45, -12.7, -7.25, -12.7, layer="EQUIPMENT", block=b)
+        # LV2 circle (bottom-right +3.45, -12.7, r=3.8) + internal y + neutral line ALL THE WAY from (+3.45, -12.7) right!
+        self.add_circle(3.45, -12.7, 3.8, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -12.7, 3.45, -11.0, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -12.7, 1.98, -13.55, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -12.7, 4.92, -13.55, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -12.7, 7.25, -12.7, layer="EQUIPMENT", block=b)
+        # Straight vertical twin LV outgoing leads at x = -3.45 and x = +3.45 down to y = -20.5 (zero jogs!)
+        self.add_line(-3.45, -16.5, -3.45, -20.5, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -16.5, 3.45, -20.5, layer="EQUIPMENT", block=b)
 
     def register_senoko_symbol_blocks(self) -> None:
         """
@@ -609,6 +685,67 @@ class DXFDocument:
         self.add_line(0.95, 0.0, 2.35, 0.0, layer="EQUIPMENT", block=b)
         self.add_dot(2.50, 0.0, r=0.45, layer="EQUIPMENT", block=b)
         self.add_text(1.65, 1.75, "PD", height_mm=0.95, halign="center", valign="middle", layer="TEXT", block=b)
+
+        # IEC 60617 Neutral Grounding Resistor (NGR) block — top terminal (0,0), bottom terminal (0,-4.0)
+        b = "SYM_NGR"
+        self.add_rect(-0.90, -4.0, 0.90, 0.0, layer="EQUIPMENT", block=b)
+
+        # BIG Two-Winding Power Transformer (YNyn0+d, IEC 60617) — HV tap (0,0), LV exit (0,-19.8)
+        # Neutral horizontal taps extend ALL THE WAY to the exact star apex (cx, cy) of both Y windings!
+        # Stabilizing tertiary delta (+d) is enclosed in its own circle overlapping BOTH HV & LV winding circles!
+        # External HV NGR + official 8. R-CT (1C) blocks attach cleanly at HV neutral exit (+4.2, -6.2).
+        b = "SYM_TX_2W_YNyn0d"
+        self.add_line(0.0, 0.0, 0.0, -2.0, layer="EQUIPMENT", block=b)
+        # HV circle (center 0, -6.2, r=4.2) + internal Y + OLTC diagonal arrow (clear of +d circle!)
+        self.add_circle(0.0, -6.2, 4.2, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -6.2, 0.0, -4.3, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -6.2, -1.65, -7.15, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -6.2, 1.65, -7.15, layer="EQUIPMENT", block=b)
+        # HV neutral horizontal line extending ALL THE WAY from Y star apex (0, -6.2) out to circle edge (+4.2, -6.2)!
+        self.add_line(0.0, -6.2, 4.2, -6.2, layer="EQUIPMENT", block=b)
+        self.add_line(-4.4, -6.5, 4.4, -3.3, layer="EQUIPMENT", block=b)
+        self.add_solid_tri((4.78, -3.16), (3.55, -3.14), (3.92, -4.10), layer="EQUIPMENT", block=b)
+        # LV circle (center 0, -13.2, r=4.2) + internal y + neutral earth line ALL THE WAY from y star apex (0, -13.2)!
+        self.add_circle(0.0, -13.2, 4.2, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -13.2, 0.0, -11.3, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -13.2, -1.65, -14.15, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -13.2, 1.65, -14.15, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -13.2, -6.2, -13.2, layer="EQUIPMENT", block=b)
+        self.add_line(-6.2, -13.2, -6.2, -15.6, layer="EQUIPMENT", block=b)
+        self.add_line(-7.25, -15.6, -5.15, -15.6, layer="EQUIPMENT", block=b)
+        self.add_line(-6.88, -16.10, -5.52, -16.10, layer="EQUIPMENT", block=b)
+        self.add_line(-6.52, -16.60, -5.88, -16.60, layer="EQUIPMENT", block=b)
+        # Buried stabilizing tertiary delta (+d) circle overlapping BOTH HV & LV winding circles!
+        # Center (-4.55, -9.7), r=2.85 -> dist to HV & LV centers = 5.74 < 4.2+2.85 = 7.05 (1.31 mm symmetric overlap!)
+        self.add_circle(-4.55, -9.7, 2.85, layer="EQUIPMENT", block=b)
+        self.add_polyline([(-4.95, -8.73), (-6.00, -10.55), (-3.90, -10.55)], closed=True, layer="EQUIPMENT", block=b)
+        self.add_line(0.0, -17.4, 0.0, -19.8, layer="EQUIPMENT", block=b)
+
+        # BIG Three-Winding Power Transformer (Dyn1yn1, IEC 60617) — HV tap (0,0), LV1 (-4.4,-20.5), LV2 (+4.4,-20.5)
+        # LV1 & LV2 neutral horizontal lines extend ALL THE WAY to the exact star apex of each y winding!
+        # External LV1/LV2 NGR + official 8. R-CT (1C) blocks attach cleanly at (-7.25, -12.7) and (+7.25, -12.7).
+        b = "SYM_TX_3W_Dyn1yn1"
+        self.add_line(0.0, 0.0, 0.0, -2.0, layer="EQUIPMENT", block=b)
+        # HV circle (center 0, -6.2, r=4.2) + internal Delta (D) + OLTC diagonal arrow
+        self.add_circle(0.0, -6.2, 4.2, layer="EQUIPMENT", block=b)
+        self.add_polyline([(0.0, -4.3), (-1.75, -7.3), (1.75, -7.3)], closed=True, layer="EQUIPMENT", block=b)
+        self.add_line(-4.6, -8.8, 4.3, -3.5, layer="EQUIPMENT", block=b)
+        self.add_solid_tri((4.65, -3.28), (3.45, -3.45), (4.00, -4.35), layer="EQUIPMENT", block=b)
+        # LV1 circle (bottom-left -3.45, -12.7, r=3.8) + internal y + neutral line ALL THE WAY from (-3.45, -12.7) left!
+        self.add_circle(-3.45, -12.7, 3.8, layer="EQUIPMENT", block=b)
+        self.add_line(-3.45, -12.7, -3.45, -11.0, layer="EQUIPMENT", block=b)
+        self.add_line(-3.45, -12.7, -4.92, -13.55, layer="EQUIPMENT", block=b)
+        self.add_line(-3.45, -12.7, -1.98, -13.55, layer="EQUIPMENT", block=b)
+        self.add_line(-3.45, -12.7, -7.25, -12.7, layer="EQUIPMENT", block=b)
+        # LV2 circle (bottom-right +3.45, -12.7, r=3.8) + internal y + neutral line ALL THE WAY from (+3.45, -12.7) right!
+        self.add_circle(3.45, -12.7, 3.8, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -12.7, 3.45, -11.0, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -12.7, 1.98, -13.55, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -12.7, 4.92, -13.55, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -12.7, 7.25, -12.7, layer="EQUIPMENT", block=b)
+        # Straight vertical twin LV outgoing leads at x = -3.45 and x = +3.45 down to y = -20.5 (zero jogs!)
+        self.add_line(-3.45, -16.5, -3.45, -20.5, layer="EQUIPMENT", block=b)
+        self.add_line(3.45, -16.5, 3.45, -20.5, layer="EQUIPMENT", block=b)
 
     # ------------------------------------------------------------------
     # High-level SLD Helpers (CT Stack, Bay Box, White Flat Tables, Senoko Frame)
