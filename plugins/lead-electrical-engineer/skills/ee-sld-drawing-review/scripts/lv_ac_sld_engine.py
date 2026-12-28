@@ -483,8 +483,55 @@ def draw_bus_coupler(
 
 
 # ---------------------------------------------------------------------------
-# Outgoing Feeders Drawer (Single-Row or Automatic Dual-Row)
+# Outgoing Feeders Drawer (Siemens Energy Reference Standard: Cable Spec +
+# Dual Aux Rails + MCB/NC 21-22 Contact + Terminal Circle -X1.x (L1,N))
 # ---------------------------------------------------------------------------
+def _default_lv_ac_cable(poles: str, rating: str) -> Tuple[str, str, str, str]:
+    """Return (cable_l1, cable_l2, cable_l3, phase_tag) matching rating & poles."""
+    p = poles.upper().strip()
+    try:
+        amps = int("".join(ch for ch in rating if ch.isdigit()) or "16")
+    except ValueError:
+        amps = 16
+    if amps <= 10:
+        sz = "2.5mm2"
+    elif amps <= 20:
+        sz = "4mm2"
+    elif amps <= 32:
+        sz = "6mm2"
+    elif amps <= 63:
+        sz = "16mm2"
+    elif amps <= 125:
+        sz = "35mm2"
+    else:
+        sz = "120mm2"
+
+    if "4P" in p:
+        return ("1Rx4(L1,L2,L3,N)", f"1Cx{sz}", "PVC Insulation", "(L1,L2,L3,N)")
+    if "3P" in p:
+        return ("1Rx3(L1,L2,L3)", f"1Cx{sz}", "PVC Insulation", "(L1,L2,L3)")
+    return ("1Rx2(L1,N)", f"1Cx{sz}", "PVC Insulation", "(L1,N)")
+
+
+def _draw_cable_tick_and_spec(
+    doc: DXFDocument,
+    x: float,
+    y_mid: float,
+    l1: str,
+    l2: str,
+    l3: str,
+    h_mm: float = 0.78,
+    step_mm: float = 1.15,
+) -> None:
+    """Draw the crisp horizontal/diagonal conductor tick + 3-line cable spec on right."""
+    doc.add_line(x - 0.55, y_mid, x + 0.55, y_mid, layer="PRIMARY", lw=LW_HAIRLINE)
+    doc.add_line(x - 0.30, y_mid - 0.30, x + 0.30, y_mid + 0.30, layer="PRIMARY", lw=LW_HAIRLINE)
+    tx = x + 0.90
+    doc.add_text(tx, y_mid + step_mm, l1, height_mm=h_mm, halign="left", valign="middle")
+    doc.add_text(tx, y_mid, l2, height_mm=h_mm, halign="left", valign="middle")
+    doc.add_text(tx, y_mid - step_mm, l3, height_mm=h_mm, halign="left", valign="middle")
+
+
 def draw_outgoing_feeders(
     doc: DXFDocument,
     x_start: float,
@@ -494,57 +541,114 @@ def draw_outgoing_feeders(
     max_per_row: int = 18,
 ) -> float:
     """
-    Draw evenly spaced outgoing MCB/MCCB feeders below a main 400/230V busbar.
+    Draw evenly spaced Siemens Energy standard outgoing DB feeders below a busbar:
+      - Busbar tap dot + upper internal cable tick & 3-line cable spec
+      - Continuous top & bottom horizontal auxiliary signaling rails across the row
+      - MCB + mechanically linked NC auxiliary contact (21-22) with left-side 4-line spec
+        (Tag / Rating / AT-2P or AT-4P / 15kA)
+      - Lower cable tick & 3-line cable spec
+      - Outgoing terminal circle (-X1.x  O  (L1,N)) + centered load description below
     Returns lowest Y coordinate used by feeder labels.
     """
     if not feeders:
         return y_bus - 10.0
 
-    # Split into row 1 and optional row 2 if > max_per_row
     row1 = list(feeders[:max_per_row])
     row2 = list(feeders[max_per_row:])
 
     def _draw_row(row_items: List[Dict[str, Any]], rx0: float, rx1: float, y_row_bus: float) -> float:
         n = len(row_items)
-        pitch = (rx1 - rx0) / max(1, n - 1) if n > 1 else 0.0
-        max_lbl_w = max(9.5, (pitch - 2.0) if n > 1 else 18.0)
-        s_mcb = 0.88
-        y_mcb_top = y_row_bus - 5.2
-        y_mcb_bot = y_mcb_top - 9.60 * s_mcb
-        lowest_y = y_mcb_bot
+        pitch = (rx1 - rx0) / max(1, n - 1) if n > 1 else 18.0
+        max_lbl_w = max(8.5, (pitch - 4.2) if n > 1 else 18.0)
+
+        # Compact vertical stack fitting cleanly inside 35 mm below busbar
+        y_aux_top = y_row_bus - 6.8
+        s_mcb = 0.92
+        y_aux_bot = y_aux_top - 8.0 * s_mcb     # y_row_bus - 14.16
+        y_term = y_aux_bot - 7.8                # y_row_bus - 21.96
+        term_r = 0.68
+        lowest_y = y_term - term_r
+
+        # Continuous top & bottom horizontal auxiliary signaling rails across all feeders
+        rail_l = rx0 - 5.2
+        rail_r = (rx0 + (n - 1) * pitch if n > 1 else rx0) + 5.6
+        doc.add_line(rail_l, y_aux_top, rail_r, y_aux_top, layer="PRIMARY", lw=LW_HAIRLINE)
+        doc.add_line(rail_l, y_aux_bot, rail_r, y_aux_bot, layer="PRIMARY", lw=LW_HAIRLINE)
+
+        # Adaptive font sizing so adjacent feeders NEVER collide
+        cable_h = 0.72 if pitch < 17.0 else 0.78
+        cable_step = 1.08 if pitch < 17.0 else 1.14
+        spec_h = 0.88 if pitch < 17.0 else 0.94
+        spec_step = 1.32
+        x_spec_off = 5.0 if pitch < 17.0 else 5.4
 
         for idx, f in enumerate(row_items):
             xf = rx0 + idx * pitch
-            # Busbar tap dot + vertical drop to MCB
-            doc.add_dot(xf, y_row_bus, r=0.40, layer="EQUIPMENT")
-            doc.add_line(xf, y_row_bus, xf, y_mcb_top, layer="PRIMARY", lw=LW_HAIRLINE)
+            tag = f["tag"]
+            poles = f.get("poles", "4P")
+            rating = f.get("rating", "32A")
+            ka_str = f.get("ka", "15kA")
+            at_str = f.get("trip_type", f"AT-{poles}")
 
-            # Breaker symbol
+            c_l1, c_l2, c_l3, phase_tag = _default_lv_ac_cable(poles, rating)
+            c_l1 = f.get("cable_line1", c_l1)
+            c_l2 = f.get("cable_line2", c_l2)
+            c_l3 = f.get("cable_line3", c_l3)
+            phase_tag = f.get("phase_tag", phase_tag)
+
+            # Derive terminal tag (-X1.5 from Q1.5)
+            term_tag = f.get("terminal")
+            if not term_tag:
+                suffix = tag.lstrip("-Q").lstrip("Q")
+                term_tag = f"-X{suffix}"
+
+            # 1. Busbar tap dot + upper vertical wire to top aux rail + cable tick & spec
+            doc.add_dot(xf, y_row_bus, r=0.38, layer="EQUIPMENT")
+            doc.add_line(xf, y_row_bus, xf, y_aux_top, layer="PRIMARY", lw=LW_HAIRLINE)
+            _draw_cable_tick_and_spec(
+                doc, xf, (y_row_bus + y_aux_top) / 2.0,
+                c_l1, c_l2, c_l3, h_mm=cable_h, step_mm=cable_step,
+            )
+
+            # 2. MCB + NC Aux Contact (21/22) block between top & bottom aux rails
             f_blk = f.get("symbol", "LV_MCB_AUX")
-            doc.add_insert(f_blk, xf, y_mcb_top, sx=s_mcb, sy=s_mcb)
+            doc.add_insert(f_blk, xf, y_aux_top, sx=s_mcb, sy=s_mcb)
 
-            # Tag / Poles / Rating on right of top stem (crisp, clear of adjacent feeder)
-            tx = xf + 1.05
-            doc.add_text(tx, y_row_bus - 1.75, f["tag"], height_mm=1.22, halign="left", valign="middle")
-            doc.add_text(tx, y_row_bus - 3.35, f.get("poles", "4P"), height_mm=1.18, halign="left", valign="middle")
-            doc.add_text(tx, y_row_bus - 4.95, f.get("rating", "32A"), height_mm=1.18, halign="left", valign="middle")
+            # Left-side 4-line breaker spec (Q1.5 / 4A / AT-2P / 15kA) left-aligned
+            y_sp0 = y_aux_top - 1.70
+            sx_l = xf - x_spec_off
+            doc.add_text(sx_l, y_sp0, tag, height_mm=spec_h, halign="left", valign="middle")
+            doc.add_text(sx_l, y_sp0 - spec_step, rating, height_mm=spec_h, halign="left", valign="middle")
+            doc.add_text(sx_l, y_sp0 - 2 * spec_step, at_str, height_mm=spec_h, halign="left", valign="middle")
+            doc.add_text(sx_l, y_sp0 - 3 * spec_step, ka_str, height_mm=spec_h, halign="left", valign="middle")
 
-            # Centered multi-line load description below exit arrow
-            desc_h = 1.16
-            desc_lines = wrap_text_lines(doc, f.get("desc", "SPARE"), max_lbl_w, desc_h, max_lines=6)
-            y_d0 = y_mcb_bot - 1.9
-            step_d = 1.70
+            # 3. Lower vertical wire from bottom aux rail to terminal circle top + cable tick & spec
+            doc.add_line(xf, y_aux_bot, xf, y_term + term_r, layer="PRIMARY", lw=LW_HAIRLINE)
+            _draw_cable_tick_and_spec(
+                doc, xf, (y_aux_bot + y_term + term_r) / 2.0,
+                c_l1, c_l2, c_l3, h_mm=cable_h, step_mm=cable_step,
+            )
+
+            # 4. Outgoing Terminal Circle (-X1.x  O  (L1,N))
+            doc.add_circle(xf, y_term, term_r, layer="EQUIPMENT")
+            doc.add_text(xf - term_r - 0.50, y_term, term_tag, height_mm=0.82, halign="right", valign="middle")
+            doc.add_text(xf + term_r + 0.45, y_term, phase_tag, height_mm=0.74, halign="left", valign="middle")
+
+            # 5. Centered multi-line load description cleanly below terminal circle
+            desc_h = 0.96
+            desc_lines = wrap_text_lines(doc, f.get("desc", "SPARE"), max_lbl_w, desc_h, max_lines=5)
+            y_d0 = y_term - 2.15
+            step_d = 1.42
             for li, dl in enumerate(desc_lines):
                 yl = y_d0 - li * step_d
                 doc.add_text(xf, yl, dl, height_mm=desc_h, halign="center", valign="middle")
-                lowest_y = min(lowest_y, yl - 1.0)
+                lowest_y = min(lowest_y, yl - 0.9)
         return lowest_y
 
     y_low = _draw_row(row1, x_start, x_end, y_bus)
 
     if row2:
-        # Sub-busbar extension right-aligned beneath row 1 (matching DCI-603 / H2-125!)
-        y_sub_bus = y_low - 4.2
+        y_sub_bus = y_low - 3.8
         sub_x0 = x_start + (x_end - x_start) * 0.45
         sub_x1 = x_end
         doc.add_line(x_end, y_bus, x_end, y_sub_bus, layer="PRIMARY", lw=LW_HAIRLINE)
@@ -565,46 +669,53 @@ def draw_bottom_legends_and_tables(
 ) -> None:
     """
     Draw the authentic Siemens Energy bottom strip:
-      - Left: Flat white LEGENDS table with LIVE inserted CAD symbols
+      - Left: Compact flat white LEGENDS table with LIVE inserted CAD symbols
       - Center-Left: Note 1 + TABLE-1 BREAKER INCOMING TRAFO OPERATION + TABLE-2 BREAKER INCOMING GENSET OPERATION
-      - Center-Right: Note 2 (SAS) + Note 3 + SUPPLY VOLTAGE + CABLE COLOR CODE
+      - Center-Right: Note 2 (SAS) + Note 3 + SUPPLY VOLTAGE + CABLE COLOR CODE (tight vertical spacing)
     """
-    # --- 1. LEGENDS TABLE (x = x_left .. x_left + 78.0 mm) ---
-    col_sym_w = 19.0
-    col_txt_w = 59.0
-    tw = col_sym_w + col_txt_w
-    hdr_h = 5.2
+    # --- 1. COMPACT LEGENDS TABLE (zero excessive column width!) ---
+    col_sym_w = 15.0
+    col_txt_w = 27.5
+    tw = col_sym_w + col_txt_w      # 42.5 mm (tight fit to longest label!)
+    hdr_h = 5.0
     row_h = 4.9
 
     legend_rows: List[Tuple[str, float, float, float, str]] = [
         # (block_name, scale, dx, dy, label)
         ("LV_MCCB_MOTORIZED", 0.36, 0.9, 1.87, "MCCB WITH MOTORIZE"),
-        ("LV_MCB_AUX", 0.38, -0.3, 1.82, "MCB WITH AUX CONTACT"),
-        ("LV_FUSE_SWITCH", 0.90, -2.9, -0.35, "FUSE"),
+        ("LV_MCB_AUX", 0.44, -0.5, 1.76, "MCB WITH AUX CONTACT"),
+        ("LV_FUSE_SWITCH", 0.85, -2.7, -0.35, "FUSE"),
         ("LV_KWH_METER", 0.62, 0.0, 0.0, "kWh METER"),
         ("LV_AMMETER", 0.92, 0.0, 0.0, "AMPERE METER"),
         ("LV_VOLTMETER", 0.92, 0.0, 0.0, "VOLTMETER"),
         ("LV_IND_LAMP", 1.05, 0.0, 0.0, "INDICATOR LAMP"),
         ("LV_SELECTOR_VSS", 1.15, 0.0, 0.0, "VOLTAGE SELECTOR SWITCH"),
         ("LV_ELEC_INTERLOCK", 0.95, 0.0, 0.25, "ELECTRICAL INTERLOCKING"),
-        ("LV_SPD_LEGEND", 0.92, -4.0, 0.0, "SURGE PROTECTION DEVICE"),
+        ("LV_SPD_LEGEND", 0.86, -3.8, 0.0, "SURGE PROTECTION DEVICE"),
     ]
 
     # Header cell
     doc.add_rect(x_left, y_top - hdr_h, x_left + tw, y_top, layer="TABLES")
-    doc.add_text(x_left + tw / 2.0, y_top - hdr_h / 2.0, "LEGENDS", height_mm=2.15, halign="center", valign="middle")
+    doc.add_text(x_left + tw / 2.0, y_top - hdr_h / 2.0, "LEGENDS", height_mm=2.05, halign="center", valign="middle")
 
     y_cur = y_top - hdr_h
     for bname, sc, dx, dy, lbl in legend_rows:
         doc.add_rect(x_left, y_cur - row_h, x_left + tw, y_cur, layer="TABLES")
         doc.add_line(x_left + col_sym_w, y_cur, x_left + col_sym_w, y_cur - row_h, layer="TABLES")
         ym = y_cur - row_h / 2.0
-        doc.add_insert(bname, x_left + col_sym_w / 2.0 + dx, ym + dy, sx=sc, sy=sc)
-        doc.add_text(x_left + col_sym_w + 2.2, ym, lbl, height_mm=1.48, halign="left", valign="middle")
+        sym_cx = x_left + col_sym_w / 2.0
+        if bname == "LV_MCB_AUX":
+            # Add short horizontal top/bottom aux rail stubs in legend icon
+            y_rt = ym + dy
+            y_rb = y_rt - 8.0 * sc
+            doc.add_line(sym_cx - 2.6, y_rt, sym_cx + 2.6, y_rt, layer="EQUIPMENT")
+            doc.add_line(sym_cx - 2.6, y_rb, sym_cx + 2.6, y_rb, layer="EQUIPMENT")
+        doc.add_insert(bname, sym_cx + dx, ym + dy, sx=sc, sy=sc)
+        doc.add_text(x_left + col_sym_w + 1.6, ym, lbl, height_mm=1.35, halign="left", valign="middle")
         y_cur -= row_h
 
     # --- 2. LOGIC TABLES (TABLE-1 & TABLE-2) ---
-    x_tab = x_left + tw + 11.0
+    x_tab = x_left + tw + 10.0
     doc.add_text(
         x_tab, y_top - 1.5,
         "1. THE DETAILED LOGIC BREAKER OPERATION IS EXPLAINED AS TABLE-1 & TABLE-2",
@@ -656,28 +767,28 @@ def draw_bottom_legends_and_tables(
         col_aligns=["center", "center", "center", "center"],
     )
 
-    # --- 3. SAS STATUS NOTES, SUPPLY VOLTAGE & CABLE COLOR CODE ---
-    x_notes = x_tab + 96.0
+    # --- 3. SAS STATUS NOTES, SUPPLY VOLTAGE & CABLE COLOR CODE (compact vertical spacing!) ---
+    x_notes = x_tab + 92.0
     doc.add_text(
         x_notes, y_top - 1.5,
         "2. THE STATUS OF INCOMER AND BUS COUPLER BREAKER (OPEN, CLOSE AND TRIPPED)",
         height_mm=1.45, halign="left", valign="middle",
     )
     doc.add_text(
-        x_notes + 3.4, y_top - 4.0,
+        x_notes + 3.4, y_top - 3.9,
         "SHALL BE PROVIDED IN SUBSTATION AUTOMATION SYSTEM (SAS).",
         height_mm=1.45, halign="left", valign="middle",
     )
     doc.add_text(
-        x_notes, y_top - 7.5,
+        x_notes, y_top - 6.8,
         "3. BREAKER LOGIC CODE:  1 = CLOSED (ON),  0 = OPEN (OFF).",
         height_mm=1.45, halign="left", valign="middle",
     )
 
-    # SUPPLY VOLTAGE block
-    y_sv = y_top - 15.5
-    doc.add_text(x_notes, y_sv, "SUPPLY VOLTAGE :", height_mm=1.85, halign="left", valign="middle")
-    doc.add_line(x_notes, y_sv - 1.4, x_notes + 33.0, y_sv - 1.4, layer="TABLES")
+    # SUPPLY VOLTAGE block (decreased vertical whitespace!)
+    y_sv = y_top - 11.2
+    doc.add_text(x_notes, y_sv, "SUPPLY VOLTAGE :", height_mm=1.75, halign="left", valign="middle")
+    doc.add_line(x_notes, y_sv - 1.3, x_notes + 31.0, y_sv - 1.3, layer="TABLES")
 
     sv_items = spec.get("supply_voltages", [
         ("PANEL SPACE HEATER", "230V AC"),
@@ -685,23 +796,23 @@ def draw_bottom_legends_and_tables(
         ("CONTROL CIRCUIT", "110V DC"),
     ])
     for idx, (k, v) in enumerate(sv_items):
-        yi = y_sv - 4.6 - idx * 3.4
-        doc.add_text(x_notes + 2.0, yi, f"-  {k}", height_mm=1.50, halign="left", valign="middle")
-        doc.add_text(x_notes + 54.0, yi, f":  {v}", height_mm=1.50, halign="left", valign="middle")
+        yi = y_sv - 3.5 - idx * 2.85
+        doc.add_text(x_notes + 2.0, yi, f"-  {k}", height_mm=1.45, halign="left", valign="middle")
+        doc.add_text(x_notes + 50.0, yi, f":  {v}", height_mm=1.45, halign="left", valign="middle")
 
-    # CABLE COLOR CODE block
-    y_cc = y_sv - 18.5
-    doc.add_text(x_notes, y_cc, "CABLE COLOR CODE :", height_mm=1.70, halign="left", valign="middle")
-    doc.add_line(x_notes, y_cc - 1.3, x_notes + 36.5, y_cc - 1.3, layer="TABLES")
+    # CABLE COLOR CODE block (decreased vertical whitespace!)
+    y_cc = y_sv - 13.0
+    doc.add_text(x_notes, y_cc, "CABLE COLOR CODE :", height_mm=1.65, halign="left", valign="middle")
+    doc.add_line(x_notes, y_cc - 1.25, x_notes + 35.0, y_cc - 1.25, layer="TABLES")
     cc_items = spec.get("cable_colors", [
         ("POWER CIRCUIT (AC)", "L1: BROWN,  L2: BLACK,  L3: GREY,  N: BLUE"),
         ("CONTROL CIRCUIT (AC / DC)", "AC L: BROWN, N: BLUE  /  DC L+: BROWN, L-: GREY"),
         ("PROTECTIVE EARTH (PE)", "GREEN-YELLOW"),
     ])
     for idx, (k, v) in enumerate(cc_items):
-        yi = y_cc - 4.2 - idx * 3.2
+        yi = y_cc - 3.4 - idx * 2.80
         doc.add_text(x_notes + 2.0, yi, f"-  {k}", height_mm=1.35, halign="left", valign="middle")
-        doc.add_text(x_notes + 48.0, yi, f":  {v}", height_mm=1.35, halign="left", valign="middle")
+        doc.add_text(x_notes + 46.0, yi, f":  {v}", height_mm=1.35, halign="left", valign="middle")
 
 
 # ---------------------------------------------------------------------------
@@ -754,8 +865,8 @@ def build_acdb_sld(spec: Dict[str, Any], dxf_path: Path, pdf_path: Path) -> Dict
 
     draw_outgoing_feeders(
         doc,
-        x_start=x_enc0 + 9.0,
-        x_end=x_enc1 - 9.0,
+        x_start=x_enc0 + 8.5,
+        x_end=x_enc1 - 10.5,
         y_bus=y_bus1,
         feeders=spec["board1"]["feeders"],
         max_per_row=18,
@@ -775,8 +886,8 @@ def build_acdb_sld(spec: Dict[str, Any], dxf_path: Path, pdf_path: Path) -> Dict
 
     draw_outgoing_feeders(
         doc,
-        x_start=x_enc0 + 9.0,
-        x_end=x_enc1 - 9.0,
+        x_start=x_enc0 + 8.5,
+        x_end=x_enc1 - 10.5,
         y_bus=y_bus2,
         feeders=spec["board2"]["feeders"],
         max_per_row=18,
@@ -956,9 +1067,9 @@ def build_ups_sld(spec: Dict[str, Any], dxf_path: Path, pdf_path: Path) -> Dict[
             {"tag": f"{tr['q_prefix']}.{fi+1}", "poles": "2P", "rating": "16A" if fi < 6 else "10A", "desc": ld, "symbol": "LV_MCB_AUX"}
             for fi, ld in enumerate(ups_loads)
         ]
-        draw_outgoing_feeders(doc, db_x0 + 10.0, db_x1 - 10.0, y_db_bus, f_list, max_per_row=10)
+        draw_outgoing_feeders(doc, db_x0 + 10.0, db_x1 - 11.0, y_db_bus, f_list, max_per_row=10)
 
-    # Bottom UPS Legends Strip
+    # Bottom UPS Legends Strip (compact column widths, zero wasted whitespace!)
     ups_leg = [
         ("LV_UPS_RECTIFIER", 0.65, "RECTIFIER (AC/DC)"),
         ("LV_UPS_INVERTER", 0.65, "INVERTER (DC/AC)"),
@@ -970,18 +1081,20 @@ def build_ups_sld(spec: Dict[str, Any], dxf_path: Path, pdf_path: Path) -> Dict[
         ("LV_MCCB_MOTORIZED", 0.40, "MOTORIZED MCCB"),
     ]
     x_l, y_l = 18.0, 62.0
-    doc.add_rect(x_l, y_l - 5.2, x_l + 152.0, y_l, layer="TABLES")
-    doc.add_text(x_l + 76.0, y_l - 2.6, "UPS SLD LEGENDS", height_mm=1.95, halign="center", valign="middle")
+    col_w_u = 48.0
+    sym_w_u = 15.0
+    doc.add_rect(x_l, y_l - 5.2, x_l + 2 * col_w_u, y_l, layer="TABLES")
+    doc.add_text(x_l + col_w_u, y_l - 2.6, "UPS SLD LEGENDS", height_mm=1.85, halign="center", valign="middle")
     for idx, (bn, sc, lb) in enumerate(ups_leg):
         col = idx // 4
         row = idx % 4
-        cx = x_l + col * 76.0
+        cx = x_l + col * col_w_u
         cy = y_l - 5.2 - row * 5.6
-        doc.add_rect(cx, cy - 5.6, cx + 76.0, cy, layer="TABLES")
-        doc.add_line(cx + 18.0, cy, cx + 18.0, cy - 5.6, layer="TABLES")
+        doc.add_rect(cx, cy - 5.6, cx + col_w_u, cy, layer="TABLES")
+        doc.add_line(cx + sym_w_u, cy, cx + sym_w_u, cy - 5.6, layer="TABLES")
         dy = 2.0 if bn == "LV_MCCB_MOTORIZED" else 0.0
-        doc.add_insert(bn, cx + 9.0, cy - 2.8 + dy, sx=sc, sy=sc)
-        doc.add_text(cx + 20.0, cy - 2.8, lb, height_mm=1.35, halign="left", valign="middle")
+        doc.add_insert(bn, cx + sym_w_u / 2.0, cy - 2.8 + dy, sx=sc, sy=sc)
+        doc.add_text(cx + sym_w_u + 1.6, cy - 2.8, lb, height_mm=1.28, halign="left", valign="middle")
 
     doc.save_dxf(dxf_path)
     pub_info = publish_dxf_to_pdf(dxf_path, pdf_path, no_bold=True)

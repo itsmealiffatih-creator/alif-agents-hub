@@ -190,7 +190,7 @@
         ]
       },
       "bbox": [
-        -11.0,
+        -6.95,
         -28.0,
         1.35,
         0.0
@@ -292,9 +292,25 @@
         },
         {
           "type": "LINE",
-          "x1": -1.35,
+          "x1": -4.2,
           "y1": -13.35,
-          "x2": -4.2,
+          "x2": -3.5,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -3.1,
+          "y1": -13.35,
+          "x2": -2.4,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -2.0,
+          "y1": -13.35,
+          "x2": -1.35,
           "y2": -13.35,
           "ltype": "CONTINUOUS"
         },
@@ -339,22 +355,38 @@
         },
         {
           "type": "LINE",
-          "x1": -6.5,
-          "y1": -13.35,
-          "x2": -7.8,
-          "y2": -13.35,
+          "x1": -5.35,
+          "y1": -14.5,
+          "x2": -5.35,
+          "y2": -15.05,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -5.35,
+          "y1": -15.38,
+          "x2": -5.35,
+          "y2": -15.92,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -5.35,
+          "y1": -16.25,
+          "x2": -5.35,
+          "y2": -16.8,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "CIRCLE",
-          "cx": -9.4,
-          "cy": -13.35,
+          "cx": -5.35,
+          "cy": -18.4,
           "r": 1.6
         },
         {
           "type": "TEXT",
-          "x": -9.4,
-          "y": -13.35,
+          "x": -5.35,
+          "y": -18.4,
           "text": "M",
           "height": 1.55,
           "halign": "center",
@@ -439,9 +471,9 @@
         ]
       },
       "bbox": [
-        -11.0,
+        -6.95,
         -28.0,
-        3.0,
+        1.35,
         0.0
       ],
       "entities": [
@@ -541,9 +573,25 @@
         },
         {
           "type": "LINE",
-          "x1": -1.35,
+          "x1": -4.2,
           "y1": -13.35,
-          "x2": -4.2,
+          "x2": -3.5,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -3.1,
+          "y1": -13.35,
+          "x2": -2.4,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -2.0,
+          "y1": -13.35,
+          "x2": -1.35,
           "y2": -13.35,
           "ltype": "CONTINUOUS"
         },
@@ -588,22 +636,38 @@
         },
         {
           "type": "LINE",
-          "x1": -6.5,
-          "y1": -13.35,
-          "x2": -7.8,
-          "y2": -13.35,
+          "x1": -5.35,
+          "y1": -14.5,
+          "x2": -5.35,
+          "y2": -15.05,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -5.35,
+          "y1": -15.38,
+          "x2": -5.35,
+          "y2": -15.92,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -5.35,
+          "y1": -16.25,
+          "x2": -5.35,
+          "y2": -16.8,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "CIRCLE",
-          "cx": -9.4,
-          "cy": -13.35,
+          "cx": -5.35,
+          "cy": -18.4,
           "r": 1.6
         },
         {
           "type": "TEXT",
-          "x": -9.4,
-          "y": -13.35,
+          "x": -5.35,
+          "y": -18.4,
           "text": "M",
           "height": 1.55,
           "halign": "center",
@@ -814,7 +878,7 @@
           "y1": 1.35,
           "x2": 13.35,
           "y2": 4.0,
-          "ltype": "CONTINUOUS"
+          "ltype": "DASHED"
         },
         {
           "type": "LWPOLYLINE",
@@ -853,7 +917,7 @@
           "y1": 4.0,
           "x2": 13.35,
           "y2": 6.3,
-          "ltype": "CONTINUOUS"
+          "ltype": "DASHED"
         },
         {
           "type": "LINE",
@@ -861,7 +925,7 @@
           "y1": 6.3,
           "x2": 13.35,
           "y2": 7.5,
-          "ltype": "CONTINUOUS"
+          "ltype": "DASHED"
         },
         {
           "type": "CIRCLE",
@@ -1111,7 +1175,7 @@
       ]
     },
     "MV_CT_2C": {
-      "description": "2-Core MV Current Transformer (-T1 L1,L2,L3) with P1/P2 polarity dots & 3-phase slash",
+      "description": "2-Core MV Current Transformer (-T1 L1,L2,L3) with P1/P2 polarity dots",
       "source_ref": "DCI-SS-E-DR-602_R4 p2 & K006-E08-0031_B p2",
       "anchors": {
         "top": [
@@ -1169,24 +1233,6 @@
           "rotation": 0.0
         },
         {
-          "type": "LINE",
-          "x1": -1.05,
-          "y1": -3.15,
-          "x2": 1.05,
-          "y2": -2.25,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "TEXT",
-          "x": 1.55,
-          "y": -2.85,
-          "text": "3",
-          "height": 1.05,
-          "halign": "left",
-          "valign": "middle",
-          "rotation": 0.0
-        },
-        {
           "type": "CIRCLE",
           "cx": 0.0,
           "cy": -5.4,
@@ -1233,7 +1279,7 @@
       ]
     },
     "MV_CT_3C": {
-      "description": "3-Core MV Current Transformer (-T1 L1,L2,L3) with P1/P2 polarity dots & 3-phase slash",
+      "description": "3-Core MV Current Transformer (-T1 L1,L2,L3) with P1/P2 polarity dots",
       "source_ref": "DCI-SS-E-DR-602_R4 p2 (=J103 Incoming)",
       "anchors": {
         "top": [
@@ -1290,24 +1336,6 @@
           "y": -1.5,
           "text": "P1",
           "height": 1.12,
-          "halign": "left",
-          "valign": "middle",
-          "rotation": 0.0
-        },
-        {
-          "type": "LINE",
-          "x1": -1.05,
-          "y1": -3.15,
-          "x2": 1.05,
-          "y2": -2.25,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "TEXT",
-          "x": 1.55,
-          "y": -2.85,
-          "text": "3",
-          "height": 1.05,
           "halign": "left",
           "valign": "middle",
           "rotation": 0.0
@@ -2024,88 +2052,16 @@
           "r": 2.6
         },
         {
-          "type": "LINE",
-          "x1": 0.0,
-          "y1": -36.8,
-          "x2": 0.0,
-          "y2": -35.1,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 0.0,
-          "y1": -36.8,
-          "x2": -1.35,
-          "y2": -37.6,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 0.0,
-          "y1": -36.8,
-          "x2": 1.35,
-          "y2": -37.6,
-          "ltype": "CONTINUOUS"
-        },
-        {
           "type": "CIRCLE",
           "cx": -2.0,
           "cy": -40.4,
           "r": 1.9
         },
         {
-          "type": "LINE",
-          "x1": -2.0,
-          "y1": -40.4,
-          "x2": -2.0,
-          "y2": -39.2,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": -2.0,
-          "y1": -40.4,
-          "x2": -2.95,
-          "y2": -40.95,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": -2.0,
-          "y1": -40.4,
-          "x2": -1.05,
-          "y2": -40.95,
-          "ltype": "CONTINUOUS"
-        },
-        {
           "type": "CIRCLE",
           "cx": 2.0,
           "cy": -40.4,
           "r": 1.9
-        },
-        {
-          "type": "LINE",
-          "x1": 2.0,
-          "y1": -40.4,
-          "x2": 2.0,
-          "y2": -39.2,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 2.0,
-          "y1": -40.4,
-          "x2": 1.05,
-          "y2": -40.95,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 2.0,
-          "y1": -40.4,
-          "x2": 2.95,
-          "y2": -40.95,
-          "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
@@ -2137,6 +2093,78 @@
           "y1": -39.7,
           "x2": 7.0,
           "y2": -41.1,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -36.8,
+          "x2": 0.0,
+          "y2": -38.45,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -36.8,
+          "x2": -1.35,
+          "y2": -35.65,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -36.8,
+          "x2": 1.35,
+          "y2": -35.65,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -2.0,
+          "y1": -40.4,
+          "x2": -2.0,
+          "y2": -41.55,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -2.0,
+          "y1": -40.4,
+          "x2": -2.95,
+          "y2": -39.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -2.0,
+          "y1": -40.4,
+          "x2": -1.05,
+          "y2": -39.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -40.4,
+          "x2": 2.0,
+          "y2": -41.55,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -40.4,
+          "x2": 1.05,
+          "y2": -39.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -40.4,
+          "x2": 2.95,
+          "y2": -39.6,
           "ltype": "CONTINUOUS"
         }
       ]
@@ -2285,58 +2313,10 @@
           "r": 1.9
         },
         {
-          "type": "LINE",
-          "x1": 11.3,
-          "y1": 0.0,
-          "x2": 11.3,
-          "y2": 1.25,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 11.3,
-          "y1": 0.0,
-          "x2": 10.25,
-          "y2": -0.6,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 11.3,
-          "y1": 0.0,
-          "x2": 12.35,
-          "y2": -0.6,
-          "ltype": "CONTINUOUS"
-        },
-        {
           "type": "CIRCLE",
           "cx": 13.5,
           "cy": 1.35,
           "r": 1.35
-        },
-        {
-          "type": "LINE",
-          "x1": 13.5,
-          "y1": 1.35,
-          "x2": 13.5,
-          "y2": 2.2,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 13.5,
-          "y1": 1.35,
-          "x2": 12.8,
-          "y2": 0.95,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 13.5,
-          "y1": 1.35,
-          "x2": 14.2,
-          "y2": 0.95,
-          "ltype": "CONTINUOUS"
         },
         {
           "type": "CIRCLE",
@@ -2346,26 +2326,74 @@
         },
         {
           "type": "LINE",
+          "x1": 11.3,
+          "y1": 0.0,
+          "x2": 11.3,
+          "y2": -1.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 11.3,
+          "y1": 0.0,
+          "x2": 10.32,
+          "y2": 0.82,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 11.3,
+          "y1": 0.0,
+          "x2": 12.28,
+          "y2": 0.82,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.5,
+          "y1": 1.35,
+          "x2": 13.5,
+          "y2": 0.53,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.5,
+          "y1": 1.35,
+          "x2": 12.82,
+          "y2": 1.91,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.5,
+          "y1": 1.35,
+          "x2": 14.18,
+          "y2": 1.91,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
           "x1": 13.5,
           "y1": -1.35,
           "x2": 13.5,
-          "y2": -0.5,
+          "y2": -2.17,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
           "x1": 13.5,
           "y1": -1.35,
-          "x2": 12.8,
-          "y2": -1.75,
+          "x2": 12.82,
+          "y2": -0.79,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
           "x1": 13.5,
           "y1": -1.35,
-          "x2": 14.2,
-          "y2": -1.75,
+          "x2": 14.18,
+          "y2": -0.79,
           "ltype": "CONTINUOUS"
         }
       ]
@@ -2888,30 +2916,6 @@
           "type": "LINE",
           "x1": 0.0,
           "y1": -9.9,
-          "x2": 0.0,
-          "y2": -8.25,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 0.0,
-          "y1": -9.9,
-          "x2": -1.45,
-          "y2": -10.75,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 0.0,
-          "y1": -9.9,
-          "x2": 1.45,
-          "y2": -10.75,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 0.0,
-          "y1": -9.9,
           "x2": 5.1,
           "y2": -9.9,
           "ltype": "CONTINUOUS"
@@ -2954,6 +2958,30 @@
           "y1": -13.2,
           "x2": 0.0,
           "y2": -15.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -9.9,
+          "x2": 0.0,
+          "y2": -11.55,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -9.9,
+          "x2": -1.45,
+          "y2": -8.7,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -9.9,
+          "x2": 1.45,
+          "y2": -8.7,
           "ltype": "CONTINUOUS"
         }
       ]

@@ -199,8 +199,9 @@ def _render_cubicle_content(
         doc.add_insert("MV_VCB_WITHDRAWABLE", x_c, y_vcb_top, layer="EQUIPMENT")
         doc.add_text(x_c - 2.3, y_vcb_top - 2.2, "-Q1", height_mm=1.22, halign="right", valign="middle")
         doc.add_text(x_c - 2.3, y_vcb_bot + 2.2, "-Q1", height_mm=1.22, halign="right", valign="middle")
-        doc.add_text(x_c + 2.2, y_vcb_top - 12.2, panel.get("cb_tag", "-Q0"), height_mm=1.35, halign="left", valign="middle")
-        doc.add_text(x_c + 2.2, y_vcb_top - 14.4, panel.get("cb_rating", "630A"), height_mm=1.30, halign="left", valign="middle")
+        doc.add_text(x_c + 2.2, y_vcb_top - 11.4, panel.get("cb_tag", "-Q0"), height_mm=1.35, halign="left", valign="middle")
+        doc.add_text(x_c + 2.2, y_vcb_top - 13.5, panel.get("cb_rating", "630A"), height_mm=1.30, halign="left", valign="middle")
+        doc.add_text(x_c + 2.2, y_vcb_top - 15.6, panel.get("cb_sc_rating", "25kA/3s"), height_mm=1.18, halign="left", valign="middle")
 
         # Trunk from VCB bottom to CT top
         doc.add_line(x_c, y_vcb_bot, x_c, y_ct_top, layer="PRIMARY")
@@ -212,18 +213,27 @@ def _render_cubicle_content(
         y_ct_bot = y_ct_top - ct_h
         doc.add_insert(ct_blk, x_c, y_ct_top, layer="EQUIPMENT")
 
-        # CT annotations cleanly on LEFT side of CT stack
-        ct_lines = [panel.get("ct_tag", "-T1 L1,L2,L3")] + list(panel.get("ct_specs", [
+        # CT annotations cleanly center-aligned with each CT core circle on LEFT
+        x_ct_lbl = x_c - 9.6
+        doc.add_text(x_ct_lbl, y_ct_top - 1.5, panel.get("ct_tag", "-T1 L1,L2,L3"), height_mm=1.08, halign="center", valign="middle")
+        ct_specs = list(panel.get("ct_specs", [
             "C1: 400-600/1A",
             "30VA Cl.5P20",
             "C2: 400-600/1A",
             "30VA Cl.0.2",
         ]))
-        _draw_multiline(doc, x_c - 2.7, y_ct_top - 1.8, ct_lines, height_mm=1.12, line_step=1.58, halign="right")
+        core_ys = [y_ct_top - 5.4, y_ct_top - 9.8] if ct_cores < 3 else [y_ct_top - 5.4, y_ct_top - 9.8, y_ct_top - 14.2]
+        if len(ct_specs) == 2 * len(core_ys):
+            for ci, cy in enumerate(core_ys):
+                doc.add_text(x_ct_lbl, cy + 0.78, ct_specs[2 * ci], height_mm=1.05, halign="center", valign="middle")
+                doc.add_text(x_ct_lbl, cy - 0.78, ct_specs[2 * ci + 1], height_mm=1.05, halign="center", valign="middle")
+        else:
+            for ci, cy in enumerate(core_ys):
+                if ci < len(ct_specs):
+                    doc.add_text(x_ct_lbl, cy, ct_specs[ci], height_mm=1.05, halign="center", valign="middle")
 
-        # IED Protection Relay box connected to CT Core 1 tap on RIGHT
-        y_rel = y_ct_top - 7.6
-        doc.add_line(x_c + 4.2, y_ct_top - 5.4, x_c + 4.2, y_rel, layer="PRIMARY")
+        # IED Protection Relay box connected via STRAIGHT horizontal line from CT Core 1 tap on RIGHT
+        y_rel = y_ct_top - 5.4
         _draw_relay_with_text(
             doc, x_c + 4.2, y_rel,
             panel.get("ied_tag", "-F1 (7SJ85)"),
@@ -274,23 +284,37 @@ def _render_cubicle_content(
         doc.add_insert("MV_VCB_WITHDRAWABLE", x_c, y_vcb_top, layer="EQUIPMENT")
         doc.add_text(x_c - 2.3, y_vcb_top - 2.2, "-Q1", height_mm=1.22, halign="right", valign="middle")
         doc.add_text(x_c - 2.3, y_vcb_bot + 2.2, "-Q1", height_mm=1.22, halign="right", valign="middle")
-        doc.add_text(x_c + 2.2, y_vcb_top - 12.2, panel.get("cb_tag", "-Q0"), height_mm=1.35, halign="left", valign="middle")
-        doc.add_text(x_c + 2.2, y_vcb_top - 14.4, panel.get("cb_rating", "2500A"), height_mm=1.30, halign="left", valign="middle")
+        doc.add_text(x_c + 2.2, y_vcb_top - 11.4, panel.get("cb_tag", "-Q0"), height_mm=1.35, halign="left", valign="middle")
+        doc.add_text(x_c + 2.2, y_vcb_top - 13.5, panel.get("cb_rating", "2500A"), height_mm=1.30, halign="left", valign="middle")
+        doc.add_text(x_c + 2.2, y_vcb_top - 15.6, panel.get("cb_sc_rating", "25kA/3s"), height_mm=1.18, halign="left", valign="middle")
 
         # Trunk to 3-Core CT
         doc.add_line(x_c, y_vcb_bot, x_c, y_ct_top, layer="PRIMARY")
         doc.add_insert("MV_CT_3C", x_c, y_ct_top, layer="EQUIPMENT")
         y_ct_bot = y_ct_top - 19.4
 
-        ct_lines = [panel.get("ct_tag", "-T1 L1,L2,L3")] + list(panel.get("ct_specs", [
-            "C1: 2500/1A Cl.PX",
-            "C2: 2500/1A 5P20",
-            "C3: 2500/1A 0.2s",
-            "30VA (C2 & C3)",
+        # CT annotations cleanly center-aligned with each CT core circle on LEFT
+        x_ct_lbl = x_c - 9.6
+        doc.add_text(x_ct_lbl, y_ct_top - 1.5, panel.get("ct_tag", "-T1 L1,L2,L3"), height_mm=1.08, halign="center", valign="middle")
+        ct_specs = list(panel.get("ct_specs", [
+            "C1: 2500/1A",
+            "Cl.PX",
+            "C2: 2500/1A",
+            "30VA Cl.5P20",
+            "C3: 2500/1A",
+            "30VA Cl.0.2s",
         ]))
-        _draw_multiline(doc, x_c - 2.7, y_ct_top - 2.0, ct_lines, height_mm=1.08, line_step=1.60, halign="right")
+        core_ys = [y_ct_top - 5.4, y_ct_top - 9.8, y_ct_top - 14.2]
+        if len(ct_specs) == 6:
+            for ci, cy in enumerate(core_ys):
+                doc.add_text(x_ct_lbl, cy + 0.78, ct_specs[2 * ci], height_mm=1.04, halign="center", valign="middle")
+                doc.add_text(x_ct_lbl, cy - 0.78, ct_specs[2 * ci + 1], height_mm=1.04, halign="center", valign="middle")
+        else:
+            for ci, cy in enumerate(core_ys):
+                if ci < len(ct_specs):
+                    doc.add_text(x_ct_lbl, cy, ct_specs[ci], height_mm=1.02, halign="center", valign="middle")
 
-        # IED Protection Relay box connected to CT on RIGHT
+        # IED Protection Relay box connected via STRAIGHT horizontal line from CT Core 2 tap on RIGHT
         y_rel = y_ct_top - 9.8
         _draw_relay_with_text(
             doc, x_c + 4.2, y_rel,
@@ -384,25 +408,36 @@ def _render_cubicle_content(
         doc.add_insert("MV_BUS_SECTION_CB", x_c, y_vcb_top, layer="EQUIPMENT")
         doc.add_text(x_c - 2.3, y_vcb_top - 2.2, "-Q1", height_mm=1.22, halign="right", valign="middle")
         doc.add_text(x_c - 2.3, y_vcb_bot + 2.2, "-Q1", height_mm=1.22, halign="right", valign="middle")
-        doc.add_text(x_c + 3.8, y_vcb_top - 12.2, panel.get("cb_tag", "-Q0"), height_mm=1.35, halign="left", valign="middle")
-        doc.add_text(x_c + 3.8, y_vcb_top - 14.4, panel.get("cb_rating", "2500A"), height_mm=1.30, halign="left", valign="middle")
+        doc.add_text(x_c + 3.8, y_vcb_top - 11.4, panel.get("cb_tag", "-Q0"), height_mm=1.35, halign="left", valign="middle")
+        doc.add_text(x_c + 3.8, y_vcb_top - 13.5, panel.get("cb_rating", "2500A"), height_mm=1.30, halign="left", valign="middle")
+        doc.add_text(x_c + 3.8, y_vcb_top - 15.6, panel.get("cb_sc_rating", "25kA/3s"), height_mm=1.18, halign="left", valign="middle")
 
         # Trunk to 2-Core CT
         doc.add_line(x_c, y_vcb_bot, x_c, y_ct_top, layer="PRIMARY")
         doc.add_insert("MV_CT_2C", x_c, y_ct_top, layer="EQUIPMENT")
         y_ct_bot = y_ct_top - 15.0
 
-        ct_lines = [panel.get("ct_tag", "-T1 L1,L2,L3")] + list(panel.get("ct_specs", [
+        # CT annotations cleanly center-aligned with each CT core circle on LEFT
+        x_ct_lbl = x_c - 9.6
+        doc.add_text(x_ct_lbl, y_ct_top - 1.5, panel.get("ct_tag", "-T1 L1,L2,L3"), height_mm=1.08, halign="center", valign="middle")
+        ct_specs = list(panel.get("ct_specs", [
             "C1: 2500/1A",
             "30VA Cl.5P20",
             "C2: 2500/1A",
             "30VA Cl.0.2",
         ]))
-        _draw_multiline(doc, x_c - 2.7, y_ct_top - 1.8, ct_lines, height_mm=1.10, line_step=1.58, halign="right")
+        core_ys = [y_ct_top - 5.4, y_ct_top - 9.8]
+        if len(ct_specs) == 4:
+            for ci, cy in enumerate(core_ys):
+                doc.add_text(x_ct_lbl, cy + 0.78, ct_specs[2 * ci], height_mm=1.05, halign="center", valign="middle")
+                doc.add_text(x_ct_lbl, cy - 0.78, ct_specs[2 * ci + 1], height_mm=1.05, halign="center", valign="middle")
+        else:
+            for ci, cy in enumerate(core_ys):
+                if ci < len(ct_specs):
+                    doc.add_text(x_ct_lbl, cy, ct_specs[ci], height_mm=1.05, halign="center", valign="middle")
 
-        # IED Relay for Bus Section (50/51, 50N/51N, 25 Sync-Check, ATS)
-        y_rel = y_ct_top - 7.6
-        doc.add_line(x_c + 4.2, y_ct_top - 5.4, x_c + 4.2, y_rel, layer="PRIMARY")
+        # IED Relay for Bus Section connected via STRAIGHT horizontal line from CT Core 1 tap
+        y_rel = y_ct_top - 5.4
         _draw_relay_with_text(
             doc, x_c + 4.2, y_rel,
             panel.get("ied_tag", "-F1 (7SJ85)"),
@@ -465,8 +500,9 @@ def _render_cubicle_content(
             )
         else:
             doc.add_insert("MV_VCB_WITHDRAWABLE", x_c, y_vcb_top, layer="EQUIPMENT")
-            doc.add_text(x_c + 2.2, y_vcb_top - 12.2, panel.get("cb_tag", "-Q0"), height_mm=1.35, halign="left", valign="middle")
-            doc.add_text(x_c + 2.2, y_vcb_top - 14.4, panel.get("cb_rating", "630A"), height_mm=1.30, halign="left", valign="middle")
+            doc.add_text(x_c + 2.2, y_vcb_top - 11.4, panel.get("cb_tag", "-Q0"), height_mm=1.35, halign="left", valign="middle")
+            doc.add_text(x_c + 2.2, y_vcb_top - 13.5, panel.get("cb_rating", "630A"), height_mm=1.30, halign="left", valign="middle")
+            doc.add_text(x_c + 2.2, y_vcb_top - 15.6, panel.get("cb_sc_rating", "25kA/3s"), height_mm=1.18, halign="left", valign="middle")
             doc.add_line(x_c, y_vcb_bot, x_c, y_cub_bot, layer="PRIMARY")
 
         # CVI / VPIS
@@ -537,9 +573,11 @@ def _draw_bottom_legend_and_data(
       - Right : MV Switchgear Technical Data + ANSI Protection Code Key
     """
     gap = 4.0
-    total_w = x_right - x_left
-    leg_w = 198.0
-    data_w = total_w - leg_w - gap
+    n_cols = 3
+    n_rows = 4
+    col_w = 34.5
+    leg_w = col_w * n_cols          # 103.5 mm (ultra-crisp, zero wasted whitespace!)
+    data_w = 62.0                   # 62.0 mm compact Tech Data & ANSI tables
     x_data = x_left + leg_w + gap
 
     # --- LEFT TABLE: MV SWITCHGEAR SYMBOL LEGEND ---
@@ -549,12 +587,9 @@ def _draw_bottom_legend_and_data(
     doc.add_text(
         x_left + leg_w / 2.0, y_top - title_h / 2.0,
         "MV SWITCHGEAR SYMBOL LEGEND (IEC 60617 / IEC 62271-200)",
-        height_mm=1.55, bold=False, halign="center", valign="middle",
+        height_mm=1.40, bold=False, halign="center", valign="middle",
     )
 
-    n_cols = 3
-    n_rows = 4
-    col_w = leg_w / n_cols
     grid_h = (y_top - title_h) - y_bot
     row_h = grid_h / n_rows
 
@@ -568,18 +603,18 @@ def _draw_bottom_legend_and_data(
 
     # 12 key symbols (3 cols x 4 rows) using real MV DXF BLOCKs at clean miniature scale
     legend_items = [
-        ("MV_VCB_WITHDRAWABLE", 0.30, 0.30, 0.0, 4.2, "Withdrawable VCB (-Q0)", "Draw-out (-Q1) + Spring + (M)"),
+        ("MV_VCB_WITHDRAWABLE", 0.30, 0.30, 0.4, 4.2, "Withdrawable VCB (-Q0)", "Draw-out (-Q1) + Spring + (M)"),
         ("MV_FUSE_SWITCH", 0.34, 0.34, 0.0, 4.0, "Fuse-Switch Disconn.", "Load-Break (-Q0) + HRC (-F1)"),
         ("MV_BUS_RISER_LINK", 0.30, 0.30, 0.0, 4.2, "Bus Riser Isol. Truck", "Withdrawable Link (-Q10)"),
-        ("MV_CT_2C", 0.48, 0.48, -1.0, 3.6, "Current Transformer", "2C/3C (-T1), P1/P2 Polarity"),
-        ("MV_CBCT", 0.82, 0.82, -1.8, 0.0, "Core Balance CT (CBCT)", "Zero-Sequence (-T2 / 50N)"),
-        ("MV_VT_FEEDER", 0.66, 0.66, -4.9, 0.0, "Voltage Transformer", "3-Winding (-T5/-T15) + Fuse"),
+        ("MV_CT_2C", 0.48, 0.48, -0.8, 3.6, "Current Transformer", "2C/3C (-T1), P1/P2 Polarity"),
+        ("MV_CBCT", 0.72, 0.72, -1.6, 0.0, "Core Balance CT (CBCT)", "Zero-Sequence (-T2 / 50N)"),
+        ("MV_VT_FEEDER", 0.56, 0.56, -4.1, 0.0, "Voltage Transformer", "3-Winding (-T5/-T15) + Fuse"),
         ("MV_ARRESTER", 0.62, 0.62, 0.0, 3.7, "Surge Arrester (-F)", "ZnO Gapless + 3-Bar Earth"),
-        ("MV_EARTH_SWITCH", 0.60, 0.60, -0.5, 3.6, "Earthing Switch (-Q8)", "Cable / Busbar ES (-Q15)"),
-        ("MV_CVI_VPIS", 0.90, 0.90, -4.4, 0.0, "Voltage Indicator (-CVI)", "Capacitive VPIS (IEC 61243)"),
-        ("MV_CABLE_TERM", 0.95, 0.95, -0.8, 2.2, "XLPE Cable Termination", "Single/3-Core + Screen Earth"),
-        ("MV_AUX_TRAFO", 0.52, 0.52, -1.2, 4.0, "Auxiliary Transformer", "2-Winding Dyn11 / Dyn5"),
-        ("MV_RELAY_BOX", 0.62, 0.62, -4.2, 0.0, "IED Protection / BCU", "Numerical Relay (ANSI Codes)"),
+        ("MV_EARTH_SWITCH", 0.58, 0.58, -0.5, 3.5, "Earthing Switch (-Q8)", "Cable / Busbar ES (-Q15)"),
+        ("MV_CVI_VPIS", 0.78, 0.78, -3.8, 0.0, "Voltage Indicator (-CVI)", "Capacitive VPIS (IEC 61243)"),
+        ("MV_CABLE_TERM", 0.90, 0.90, -0.6, 2.1, "XLPE Cable Termination", "Single/3-Core + Screen Earth"),
+        ("MV_AUX_TRAFO", 0.50, 0.50, -1.0, 3.9, "Auxiliary Transformer", "2-Winding Dyn11 / Dyn5"),
+        ("MV_RELAY_BOX", 0.52, 0.52, -3.5, 0.0, "IED Protection / BCU", "Numerical Relay (ANSI Codes)"),
     ]
 
     for idx, (bname, sx, sy, dx, dy, t1, t2) in enumerate(legend_items):
@@ -588,11 +623,11 @@ def _draw_bottom_legend_and_data(
         cx0 = x_left + c * col_w
         cy_top = (y_top - title_h) - r * row_h
         cy_mid = cy_top - row_h / 2.0
-        sym_x = cx0 + 9.2
-        lbl_x = cx0 + 18.2
+        sym_x = cx0 + 6.0
+        lbl_x = cx0 + 11.8
         doc.add_insert(bname, sym_x + dx, cy_mid + dy, sx=sx, sy=sy, layer="EQUIPMENT")
-        doc.add_text(lbl_x, cy_mid + 1.45, t1, height_mm=1.22, bold=False, halign="left", valign="middle")
-        doc.add_text(lbl_x, cy_mid - 1.45, t2, height_mm=1.08, bold=False, halign="left", valign="middle")
+        doc.add_text(lbl_x, cy_mid + 1.45, t1, height_mm=1.14, bold=False, halign="left", valign="middle")
+        doc.add_text(lbl_x, cy_mid - 1.45, t2, height_mm=1.00, bold=False, halign="left", valign="middle")
 
     # --- RIGHT TABLE: MV SWITCHGEAR TECHNICAL DATA & ANSI CODES ---
     tech_rows = spec.get("technical_data", [
@@ -613,8 +648,8 @@ def _draw_bottom_legend_and_data(
         ("50BF", "Breaker Failure Prot.", "86 / 49", "Lockout / Thermal"),
     ])
 
-    # Top sub-table: Technical Data (y_top down to y_split)
-    td_col_w = [56.0, data_w - 56.0]
+    # Top sub-table: Technical Data (compact columns, zero wasted whitespace!)
+    td_col_w = [25.5, data_w - 25.5]   # [25.5, 36.5] = 62.0 mm
     y_after_td = doc.draw_flat_table(
         x0=x_data,
         y_top=y_top,
@@ -624,19 +659,19 @@ def _draw_bottom_legend_and_data(
         rows=tech_rows,
         title_h=4.0,
         row_h=3.25,
-        title_sz=1.48,
-        cell_sz=1.18,
+        title_sz=1.38,
+        cell_sz=1.10,
         col_aligns=["left", "left"],
-        pad_x=1.4,
+        pad_x=1.1,
     )
 
-    # Bottom sub-table: ANSI Protection Code Key (fills remaining space neatly to y_bot)
+    # Bottom sub-table: ANSI Protection Code Key (compact 4-col table matching 62.0 mm width!)
     y_ansi_top = y_after_td - 2.0
     ansi_avail = y_ansi_top - y_bot
     ansi_title_h = 3.8
     ansi_row_h = max(2.8, (ansi_avail - ansi_title_h) / max(1, len(ansi_rows)))
-    ac1 = 16.0
-    ac2 = (data_w / 2.0) - ac1
+    ac1 = 10.0
+    ac2 = (data_w / 2.0) - ac1          # 21.0 mm
     doc.draw_flat_table(
         x0=x_data,
         y_top=y_ansi_top,
@@ -646,10 +681,10 @@ def _draw_bottom_legend_and_data(
         rows=ansi_rows,
         title_h=ansi_title_h,
         row_h=ansi_row_h,
-        title_sz=1.38,
-        cell_sz=1.12,
+        title_sz=1.32,
+        cell_sz=1.05,
         col_aligns=["center", "left", "center", "left"],
-        pad_x=1.1,
+        pad_x=0.9,
     )
 
 
@@ -813,6 +848,7 @@ def get_demo_spec() -> Dict[str, Any]:
                 "feeder_id": "FO101",
                 "cb_tag": "-Q0",
                 "cb_rating": "630A",
+                "cb_sc_rating": "25kA/3s",
                 "ct_cores": 2,
                 "ct_tag": "-T1 L1,L2,L3",
                 "ct_specs": ["C1: 400-600/1A", "30VA Cl.5P20", "C2: 400-600/1A", "30VA Cl.0.2"],
@@ -828,6 +864,7 @@ def get_demo_spec() -> Dict[str, Any]:
                 "feeder_id": "FO102",
                 "cb_tag": "-Q0",
                 "cb_rating": "630A",
+                "cb_sc_rating": "25kA/3s",
                 "ct_cores": 2,
                 "ct_tag": "-T1 L1,L2,L3",
                 "ct_specs": ["C1: 400-600/1A", "30VA Cl.5P20", "C2: 400-600/1A", "30VA Cl.0.2"],
@@ -843,9 +880,10 @@ def get_demo_spec() -> Dict[str, Any]:
                 "feeder_id": "FI101",
                 "cb_tag": "-Q0",
                 "cb_rating": "2500A",
+                "cb_sc_rating": "25kA/3s",
                 "ct_cores": 3,
                 "ct_tag": "-T1 L1,L2,L3",
-                "ct_specs": ["C1: 2500/1A Cl.PX", "C2: 2500/1A 5P20", "C3: 2500/1A 0.2s", "30VA (C2 & C3)"],
+                "ct_specs": ["C1: 2500/1A", "Cl.PX", "C2: 2500/1A", "30VA Cl.5P20", "C3: 2500/1A", "30VA Cl.0.2s"],
                 "ied_tag": "-F1 (7SJ85)",
                 "ansi_codes": ["50/51, 50N/51N", "67/67N, 27/59", "25, 50BF"],
                 "vt_specs": ["-T5 L1,L2,L3", "20/rt3 / 0.1/rt3 kV", "30VA Cl.0.2 / 3P"],
@@ -873,6 +911,7 @@ def get_demo_spec() -> Dict[str, Any]:
                 "feeder_id": "FC101",
                 "cb_tag": "-Q0",
                 "cb_rating": "2500A",
+                "cb_sc_rating": "25kA/3s",
                 "ct_tag": "-T1 L1,L2,L3",
                 "ct_specs": ["C1: 2500/1A", "30VA Cl.5P20", "C2: 2500/1A", "30VA Cl.0.2"],
                 "ied_tag": "-F1 (7SJ85)",
@@ -907,9 +946,10 @@ def get_demo_spec() -> Dict[str, Any]:
                 "feeder_id": "FI201",
                 "cb_tag": "-Q0",
                 "cb_rating": "2500A",
+                "cb_sc_rating": "25kA/3s",
                 "ct_cores": 3,
                 "ct_tag": "-T1 L1,L2,L3",
-                "ct_specs": ["C1: 2500/1A Cl.PX", "C2: 2500/1A 5P20", "C3: 2500/1A 0.2s", "30VA (C2 & C3)"],
+                "ct_specs": ["C1: 2500/1A", "Cl.PX", "C2: 2500/1A", "30VA Cl.5P20", "C3: 2500/1A", "30VA Cl.0.2s"],
                 "ied_tag": "-F1 (7SJ85)",
                 "ansi_codes": ["50/51, 50N/51N", "67/67N, 27/59", "25, 50BF"],
                 "vt_specs": ["-T5 L1,L2,L3", "20/rt3 / 0.1/rt3 kV", "30VA Cl.0.2 / 3P"],
@@ -923,6 +963,7 @@ def get_demo_spec() -> Dict[str, Any]:
                 "feeder_id": "FO201",
                 "cb_tag": "-Q0",
                 "cb_rating": "630A",
+                "cb_sc_rating": "25kA/3s",
                 "ct_cores": 2,
                 "ct_tag": "-T1 L1,L2,L3",
                 "ct_specs": ["C1: 400-600/1A", "30VA Cl.5P20", "C2: 400-600/1A", "30VA Cl.0.2"],

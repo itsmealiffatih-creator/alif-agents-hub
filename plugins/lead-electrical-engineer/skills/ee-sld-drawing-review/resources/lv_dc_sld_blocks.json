@@ -871,12 +871,12 @@
       ]
     },
     "DC_MCB_2P": {
-      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126; K006-E08-0067_125VDC.dxf (MCB 2P_1)",
-      "description": "Outgoing 2-Pole DC Miniature Circuit Breaker (MCB 2P) with x-contact and trip/aux linkage",
+      "source_ref": "Siemens Energy LV DCDB Outgoing Feeder Standard (MCB + NC 21/22 Aux Contact)",
+      "description": "Outgoing 2P DC MCB with x-contact, open blade, and mechanically linked NC auxiliary contact (21-22) bridging top/bottom signaling rails.",
       "bbox": [
-        -1.55,
-        -11.5,
-        3.25,
+        -1.25,
+        -8.0,
+        3.6,
         0.0
       ],
       "anchors": {
@@ -886,11 +886,15 @@
         ],
         "bottom": [
           0.0,
-          -11.5
+          -8.0
         ],
-        "tap": [
-          0.0,
+        "aux_top": [
+          1.65,
           0.0
+        ],
+        "aux_bot": [
+          1.65,
+          -8.0
         ]
       },
       "entities": [
@@ -899,150 +903,238 @@
           "x1": 0.0,
           "y1": 0.0,
           "x2": 0.0,
-          "y2": -2.4,
+          "y2": -2.0,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": -0.55,
-          "y1": -2.95,
-          "x2": 0.55,
-          "y2": -1.85,
+          "x1": -0.45,
+          "y1": -2.45,
+          "x2": 0.45,
+          "y2": -1.55,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": -0.55,
-          "y1": -1.85,
-          "x2": 0.55,
-          "y2": -2.95,
+          "x1": -0.45,
+          "y1": -1.55,
+          "x2": 0.45,
+          "y2": -2.45,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": 0.0,
-          "y1": -6.2,
-          "x2": -1.55,
-          "y2": -2.2,
-          "ltype": "CONTINUOUS"
-        },
-        {
-          "type": "LINE",
-          "x1": 0.0,
-          "y1": -6.2,
+          "x1": -1.25,
+          "y1": -2.0,
           "x2": 0.0,
-          "y2": -11.5,
+          "y2": -5.6,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": -0.78,
-          "y1": -4.2,
-          "x2": 2.2,
-          "y2": -4.2,
+          "x1": 0.0,
+          "y1": -5.6,
+          "x2": 0.0,
+          "y2": -8.0,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": 2.2,
-          "y1": -4.2,
-          "x2": 2.2,
-          "y2": -6.7,
+          "x1": -0.625,
+          "y1": -3.8,
+          "x2": 2.25,
+          "y2": -3.8,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 1.65,
+          "cy": 0.0,
+          "r": 0.22
+        },
+        {
+          "type": "LINE",
+          "x1": 1.65,
+          "y1": 0.0,
+          "x2": 1.65,
+          "y2": -2.55,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": 1.25,
-          "y1": -6.2,
-          "x2": 1.95,
-          "y2": -6.2,
+          "x1": 1.65,
+          "y1": -2.55,
+          "x2": 3.1,
+          "y2": -2.55,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "TEXT",
+          "x": 2.45,
+          "y": -1.45,
+          "text": "21",
+          "height": 1.0,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": 2.75,
+          "y1": -2.25,
+          "x2": 1.65,
+          "y2": -5.6,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": 1.25,
-          "y1": -7.6,
-          "x2": 1.95,
-          "y2": -7.6,
+          "x1": 1.65,
+          "y1": -5.6,
+          "x2": 1.65,
+          "y2": -8.0,
           "ltype": "CONTINUOUS"
         },
         {
-          "type": "LINE",
-          "x1": 1.95,
-          "y1": -7.6,
-          "x2": 1.95,
-          "y2": -6.7,
-          "ltype": "CONTINUOUS"
+          "type": "DOT",
+          "cx": 1.65,
+          "cy": -8.0,
+          "r": 0.22
         },
         {
-          "type": "LINE",
-          "x1": 1.95,
-          "y1": -6.7,
-          "x2": 3.25,
-          "y2": -6.1,
-          "ltype": "CONTINUOUS"
+          "type": "TEXT",
+          "x": 2.65,
+          "y": -6.75,
+          "text": "22",
+          "height": 1.0,
+          "halign": "left",
+          "valign": "middle",
+          "rotation": 0.0
         }
       ]
     },
     "DC_MCB_2P_LEGEND": {
-      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126 (Legends)",
-      "description": "Compact 2-Pole DC MCB symbol for Legends table",
+      "source_ref": "Siemens Energy LV DCDB Legends (MCB + NC Aux Contact)",
+      "description": "Compact 2P DC MCB with NC auxiliary contact symbol for Legends table",
       "bbox": [
-        -1.15,
-        -2.4,
-        0.45,
-        2.4
+        -1.4,
+        -2.6,
+        2.8,
+        2.6
       ],
       "anchors": {
-        "top": [
+        "center": [
           0.0,
-          2.4
-        ],
-        "bottom": [
-          0.0,
-          -2.4
+          0.0
         ]
       },
       "entities": [
         {
           "type": "LINE",
-          "x1": 0.0,
-          "y1": 2.4,
-          "x2": 0.0,
-          "y2": 0.9,
+          "x1": -1.4,
+          "y1": 2.2,
+          "x2": 2.8,
+          "y2": 2.2,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": -0.45,
-          "y1": 0.45,
-          "x2": 0.45,
-          "y2": 1.35,
+          "x1": -1.4,
+          "y1": -2.2,
+          "x2": 2.8,
+          "y2": -2.2,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": -0.45,
-          "y1": 1.35,
-          "x2": 0.45,
-          "y2": 0.45,
+          "x1": -0.6,
+          "y1": 2.6,
+          "x2": -0.6,
+          "y2": 1.1,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": 0.0,
-          "y1": -1.2,
-          "x2": -1.15,
-          "y2": 1.05,
+          "x1": -0.9,
+          "y1": 0.8,
+          "x2": -0.3,
+          "y2": 1.4,
           "ltype": "CONTINUOUS"
         },
         {
           "type": "LINE",
-          "x1": 0.0,
-          "y1": -1.2,
-          "x2": 0.0,
-          "y2": -2.4,
+          "x1": -0.9,
+          "y1": 1.4,
+          "x2": -0.3,
+          "y2": 0.8,
           "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.35,
+          "y1": 1.1,
+          "x2": -0.6,
+          "y2": -1.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.6,
+          "y1": -1.0,
+          "x2": -0.6,
+          "y2": -2.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.98,
+          "y1": 0.05,
+          "x2": 0.95,
+          "y2": 0.05,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 0.65,
+          "cy": 2.2,
+          "r": 0.14
+        },
+        {
+          "type": "LINE",
+          "x1": 0.65,
+          "y1": 2.2,
+          "x2": 0.65,
+          "y2": 0.8,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.65,
+          "y1": 0.8,
+          "x2": 1.55,
+          "y2": 0.8,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.35,
+          "y1": 1.0,
+          "x2": 0.65,
+          "y2": -1.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.65,
+          "y1": -1.0,
+          "x2": 0.65,
+          "y2": -2.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 0.65,
+          "cy": -2.2,
+          "r": 0.14
         }
       ]
     },
@@ -1889,25 +1981,6 @@
           ]
         },
         {
-          "type": "LWPOLYLINE",
-          "closed": false,
-          "ltype": "CONTINUOUS",
-          "pts": [
-            [
-              -1.55,
-              -10.1
-            ],
-            [
-              1.55,
-              -7.0
-            ],
-            [
-              1.55,
-              -6.1
-            ]
-          ]
-        },
-        {
           "type": "LINE",
           "x1": 0.0,
           "y1": -10.8,
@@ -1989,25 +2062,6 @@
             [
               -2.4,
               0.75
-            ]
-          ]
-        },
-        {
-          "type": "LWPOLYLINE",
-          "closed": false,
-          "ltype": "CONTINUOUS",
-          "pts": [
-            [
-              -2.0,
-              -1.1
-            ],
-            [
-              0.2,
-              1.1
-            ],
-            [
-              0.8,
-              1.1
             ]
           ]
         },

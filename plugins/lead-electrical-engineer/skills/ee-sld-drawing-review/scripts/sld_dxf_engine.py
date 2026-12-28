@@ -1671,10 +1671,11 @@ def publish_dxf_to_pdf(dxf_path: Path, pdf_path: Path, no_bold: bool = False) ->
         elif t == "LWPOLYLINE":
             pts = [to_pdf(*xform(px, py, tx, ty, sx, sy, rot)) for px, py in ent["pts"]]
             if len(pts) >= 2:
-                if ent.get("closed"):
+                is_closed = bool(ent.get("closed"))
+                if is_closed:
                     pts.append(pts[0])
                 sh.draw_polyline(pts)
-                sh.finish(color=(0, 0, 0), width=lw_pt, dashes=dashes, lineCap=1, lineJoin=1)
+                sh.finish(color=(0, 0, 0), width=lw_pt, dashes=dashes, lineCap=1, lineJoin=1, closePath=is_closed)
         elif t == "CIRCLE":
             c_pt = to_pdf(*xform(ent["cx"], ent["cy"], tx, ty, sx, sy, rot))
             r_pt = ent["r"] * abs(sx) * MM_TO_PT

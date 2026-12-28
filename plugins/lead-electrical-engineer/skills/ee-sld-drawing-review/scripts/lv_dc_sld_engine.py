@@ -470,43 +470,110 @@ def _draw_dc_board_system(
     doc.add_text(x_bus_l + 0.8, y_bus + 2.3, bus_label, height_mm=1.80, halign="left", valign="middle")
 
     # ------------------------------------------------------------------
-    # 9. Outgoing 2-Pole DC MCB Feeders (1-Row or Auto 2-Row)
+    # 9. Outgoing 2-Pole DC MCB Feeders (Siemens Energy Reference Standard)
     # ------------------------------------------------------------------
+    def _default_dc_cable(rating: str) -> Tuple[str, str, str]:
+        try:
+            amps = int("".join(ch for ch in rating if ch.isdigit()) or "20")
+        except ValueError:
+            amps = 20
+        if amps <= 10:
+            sz = "2.5mm2"
+        elif amps <= 20:
+            sz = "4mm2"
+        elif amps <= 32:
+            sz = "6mm2"
+        elif amps <= 63:
+            sz = "16mm2"
+        else:
+            sz = "35mm2"
+        return ("1Rx2(L+,L-)", f"1Cx{sz}", "PVC Insulation")
+
+    def _draw_dc_cable_spec(x: float, y_mid: float, l1: str, l2: str, l3: str, h_mm: float, step_mm: float) -> None:
+        doc.add_line(x - 0.50, y_mid, x + 0.50, y_mid, layer="PRIMARY")
+        doc.add_line(x - 0.28, y_mid - 0.28, x + 0.28, y_mid + 0.28, layer="PRIMARY")
+        tx = x + 0.85
+        doc.add_text(tx, y_mid + step_mm, l1, height_mm=h_mm, halign="left", valign="middle")
+        doc.add_text(tx, y_mid, l2, height_mm=h_mm, halign="left", valign="middle")
+        doc.add_text(tx, y_mid - step_mm, l3, height_mm=h_mm, halign="left", valign="middle")
+
     def _draw_feeder_row(row_feeders: List[Dict], y_row_bus: float, compact: bool = False) -> None:
         n_f = len(row_feeders)
         if n_f == 0:
             return
-        x_start = x_encl_l + 9.0
-        x_end = x_encl_r - 12.0
-        pitch = (x_end - x_start) / max(1, n_f - 1) if n_f > 1 else 0.0
-        mcb_s = 0.78 if compact else 0.96
-        y_mcb_t = y_row_bus - (2.6 if compact else 3.8)
-        y_mcb_b = y_mcb_t - 11.5 * mcb_s
-        y_arr = y_mcb_b - (2.4 if compact else 4.2)
-        lbl_h = 1.05 if compact else 1.32
-        lbl_step = 1.48 if compact else 2.02
-        tag_h = 1.15 if compact else 1.35
-        rat_h = 1.02 if compact else 1.22
+        x_start = x_encl_l + 8.5
+        x_end = x_encl_r - 10.5
+        pitch = (x_end - x_start) / max(1, n_f - 1) if n_f > 1 else 16.0
+
+        y_aux_top = y_row_bus - (5.2 if compact else 7.4)
+        mcb_s = 0.72 if compact else 0.94
+        y_aux_bot = y_aux_top - 8.0 * mcb_s
+        y_term = y_aux_bot - (5.6 if compact else 8.0)
+        term_r = 0.55 if compact else 0.70
+
+        # Continuous top & bottom horizontal auxiliary signaling rails across all feeders
+        rail_l = x_start - 5.0
+        rail_r = (x_start + (n_f - 1) * pitch if n_f > 1 else x_start) + 5.2
+        doc.add_line(rail_l, y_aux_top, rail_r, y_aux_top, layer="PRIMARY")
+        doc.add_line(rail_l, y_aux_bot, rail_r, y_aux_bot, layer="PRIMARY")
+
+        cable_h = 0.62 if compact else (0.70 if pitch < 17.0 else 0.76)
+        cable_step = 0.92 if compact else (1.06 if pitch < 17.0 else 1.14)
+        spec_h = 0.76 if compact else (0.86 if pitch < 17.0 else 0.94)
+        spec_step = 1.08 if compact else 1.34
+        x_spec_off = 4.3 if compact else (4.9 if pitch < 17.0 else 5.3)
+        lbl_h = 0.88 if compact else 1.02
+        lbl_step = 1.25 if compact else 1.55
 
         for i, fdr in enumerate(row_feeders):
             fx = x_start + i * pitch
-            doc.add_dot(fx, y_row_bus, r=0.45)
-            doc.add_line(fx, y_row_bus, fx, y_mcb_t, layer="PRIMARY")
-            doc.add_insert("DC_MCB_2P", fx, y_mcb_t, sx=mcb_s, sy=mcb_s)
-            doc.add_line(fx, y_mcb_b, fx, y_arr, layer="PRIMARY")
-            doc.add_insert("DC_FEEDER_ARROW_DOWN", fx, y_arr)
+            tag = fdr["tag"]
+            poles = fdr.get("poles", "2P")
+            rating = fdr.get("rating", "25A")
+            ka_str = fdr.get("ka", "15kA")
+            at_str = fdr.get("trip_type", f"AT-{poles}")
+            phase_tag = fdr.get("phase_tag", "(L+,L-)")
 
-            # MCB tag + poles + rating neatly to upper-right of MCB
-            tx = fx + 1.45
-            doc.add_text(tx, y_mcb_t + 0.6, fdr["tag"], height_mm=tag_h, halign="left", valign="middle")
-            doc.add_text(tx, y_mcb_t - 1.1, fdr.get("poles", "2P"), height_mm=rat_h, halign="left", valign="middle")
-            doc.add_text(tx, y_mcb_t - 2.7, fdr.get("rating", "25A"), height_mm=rat_h, halign="left", valign="middle")
+            c_l1, c_l2, c_l3 = _default_dc_cable(rating)
+            c_l1 = fdr.get("cable_line1", c_l1)
+            c_l2 = fdr.get("cable_line2", c_l2)
+            c_l3 = fdr.get("cable_line3", c_l3)
 
-            # Load description centered below feeder arrow
+            term_tag = fdr.get("terminal")
+            if not term_tag:
+                suffix = tag.lstrip("-Q").lstrip("Q")
+                term_tag = f"-X{suffix}"
+
+            # 1. Busbar tap dot + upper vertical wire to top aux rail + cable tick & spec
+            doc.add_dot(fx, y_row_bus, r=0.40)
+            doc.add_line(fx, y_row_bus, fx, y_aux_top, layer="PRIMARY")
+            _draw_dc_cable_spec(fx, (y_row_bus + y_aux_top) / 2.0, c_l1, c_l2, c_l3, cable_h, cable_step)
+
+            # 2. MCB + NC Aux Contact (21/22) block between top & bottom aux rails
+            doc.add_insert("DC_MCB_2P", fx, y_aux_top, sx=mcb_s, sy=mcb_s)
+
+            # Left-side 4-line breaker spec (Q1.5 / 20A / AT-2P / 15kA) left-aligned
+            y_sp0 = y_aux_top - (1.35 if compact else 1.72)
+            sx_l = fx - x_spec_off
+            doc.add_text(sx_l, y_sp0, tag, height_mm=spec_h, halign="left", valign="middle")
+            doc.add_text(sx_l, y_sp0 - spec_step, rating, height_mm=spec_h, halign="left", valign="middle")
+            doc.add_text(sx_l, y_sp0 - 2 * spec_step, at_str, height_mm=spec_h, halign="left", valign="middle")
+            doc.add_text(sx_l, y_sp0 - 3 * spec_step, ka_str, height_mm=spec_h, halign="left", valign="middle")
+
+            # 3. Lower vertical wire from bottom aux rail to terminal circle top + cable tick & spec
+            doc.add_line(fx, y_aux_bot, fx, y_term + term_r, layer="PRIMARY")
+            _draw_dc_cable_spec(fx, (y_aux_bot + y_term + term_r) / 2.0, c_l1, c_l2, c_l3, cable_h, cable_step)
+
+            # 4. Outgoing Terminal Circle (-X1.x  O  (L+,L-))
+            doc.add_circle(fx, y_term, term_r, layer="EQUIPMENT")
+            doc.add_text(fx - term_r - 0.45, y_term, term_tag, height_mm=0.78 if not compact else 0.66, halign="right", valign="middle")
+            doc.add_text(fx + term_r + 0.42, y_term, phase_tag, height_mm=0.74 if not compact else 0.62, halign="left", valign="middle")
+
+            # 5. Load description centered below terminal circle
             desc_lines = fdr.get("desc_lines")
             if not desc_lines:
-                desc_lines = _wrap_text(doc, fdr.get("desc", "SPARE"), max_w=max(8.5, pitch - 1.8), height_mm=lbl_h)
-            _draw_multiline(doc, fx, y_arr - 3.6, desc_lines, height_mm=lbl_h, line_step=lbl_step, halign="center")
+                desc_lines = _wrap_text(doc, fdr.get("desc", "SPARE"), max_w=max(8.5, pitch - 1.6), height_mm=lbl_h)
+            _draw_multiline(doc, fx, y_term - (1.8 if compact else 2.4), desc_lines, height_mm=lbl_h, line_step=lbl_step, halign="center")
 
     if not two_row:
         _draw_feeder_row(feeders, y_bus, compact=False)
@@ -516,7 +583,7 @@ def _draw_dc_board_system(
         row2 = feeders[split_idx:]
         _draw_feeder_row(row1, y_bus, compact=True)
         # Sub-busbar row 2 tapped cleanly down left side
-        y_bus_row2 = y_bus - 25.5
+        y_bus_row2 = y_bus - 26.5
         doc.add_line(x_bus_l, y_bus, x_bus_l, y_bus_row2, layer="BUSBAR", lw=LW_BUSBAR)
         doc.add_line(x_bus_l, y_bus_row2, x_encl_r - 6.0, y_bus_row2, layer="BUSBAR", lw=LW_BUSBAR)
         _draw_feeder_row(row2, y_bus_row2, compact=True)

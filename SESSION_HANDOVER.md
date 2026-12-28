@@ -21,18 +21,30 @@
   - **Native Redline Markup PDF (`- MARKUP.pdf`):** Structured PyMuPDF rich-text (`richtext=True`) callout cards matching Alif's exact template: **BOLD** `[CRS-XXX SEVERITY] - TOPIC`, **BOLD** `1. SUBTOPIC`, indented **BOLD** `1a. WHAT:` / `1b. WHY:` / `1c. TO-DO:` + regular text, indented **ITALIC** *`Ref:`*, auto-scaled font (`5.5 -> 3.6 pt`) via `pymupdf.Story` so zero overlap occurs, plus `--crop-dir` auto-cropping of every annotated region.
   - **3-Tab Corporate Excel CRS (`.xlsx`):** 11-column `Comments Review Sheet` (`A..K`) with **`Col C: PDF Markup Screenshot`** immediately right of `Sheet / Ref` embedding real-PDF cropped PNGs, **bolded numbered issue headers** with blank-line separation (`CellRichText`) in `Reviewer Comment` (Col F) & `Recommended Resolution` (Col H), shifted Tab 1 dashboard formulas (Severity Col `E`, Status Col `J`), and leading `=` IEC 81346 tag protection.
 
-### C. MV Switchgear, LV ACDB/UPS & LV DCDB SLD Generator Machines (Rev 20 — Synced to `main`)
+### C. MV Switchgear, LV ACDB/UPS & LV DCDB SLD Generator Machines (Rev 21 — MAF Feedback Applied & Synced to `main`)
 - **Location:** `plugins/lead-electrical-engineer/skills/ee-sld-drawing-review/`:
-  - **MV Switchgear (20/33 kV Metal-Clad):** `scripts/mv_sld_engine.py` + `resources/mv_sld_blocks.json` (**20 DXF blocks** harvested from `DCI-SS-E-DR-602_R4`, `H2-AIS-STS-C.124`, `K006-E08-0031_B`).
-  - **LV AC Distribution Board & UPS (400/230V AC + 230V UPS):** `scripts/lv_ac_sld_engine.py` + `resources/lv_ac_sld_blocks.json` (**34 DXF blocks** harvested from `DCI-SS-DR-E-603_R1`, `H2-AIS-STS-C.125`, `JKT02-SS-E-603-0`, `DCI-SS-DR-E-606_R1`, `H2-AIS-STS-C.128`, and native `K006-E08-0083` `.dwg`).
-  - **LV DC Distribution Board (110/125/48/24V DC + Battery/Charger):** `scripts/lv_dc_sld_engine.py` + `resources/lv_dc_sld_blocks.json` (**30 DXF blocks** harvested from `DCI-SS-DR-E-604/605`, `H2-AIS-STS-C.126/127`, `JKT02-SS-E-604/605`, and native `K006-E08-0067` / `K006-E08-0100` `.dwg`).
-  - **Reference Doc:** `references/mv_lv_sld_machines.md` (**84 new reusable DXF blocks** total; 100% portable cross-platform path resolution; zero hardcoded Windows user paths).
-- **Verified Demo SLDs Generated (awaiting Alif's review/markup):**
-  1. `MV_20kV_Switchgear_SLD_Rev0.dxf/.pdf` (10-cubicle 20 kV 2500A 25kA/3s Sectionalized Switchgear)
-  2. `LV_400V_ACDB_Switchgear_SLD_Rev0.dxf/.pdf` (Dual-Busbar 400/230V ACDB: SST-1 + 315 kW Standby Genset + SST-2 + Bus Coupler `-Q03`, 36 feeders)
-  3. `LV_230V_UPS_Essential_SLD_Rev0.dxf/.pdf` (Redundant Dual 10 kVA 230V AC UPS & Essential DB)
-  4. `LV_110V_DCDB_SLD_Rev0.dxf/.pdf` (Dual-System 110V DCDB: 2×150A Chargers + 2×300Ah Ni-Cd Banks + Bus Coupler `-Q03`, 40 feeders)
-  - All 4 passed programmatic & high-DPI visual QA (`420.0 × 297.0 mm` ISO A3, `['Arial Regular']`, `0.00/0.15/0.25 mm` lineweights, zero overlaps, zero path leaks).
+  - **Core DXF->PDF Renderer (`scripts/sld_dxf_engine.py`):** Fixed PyMuPDF `Shape.finish(..., closePath=is_closed)` so open `LWPOLYLINE` entities (MCCB thermal U-notch, withdrawable draw-out chevrons, battery charger / UPS sine waves) never render erroneously closed.
+  - **MV Switchgear (20/33 kV Metal-Clad):** `scripts/mv_sld_engine.py` + `resources/mv_sld_blocks.json` (**20 DXF blocks**):
+    - Revised `MV_VCB_WITHDRAWABLE` & `MV_BUS_SECTION_CB`: `[##]` mechanism box linked via crisp dashed horizontal line to blade and dashed vertical line down to `(M)` motor drive below `[##]`; added short-circuit rating line (`cb_sc_rating`, e.g., `25kA/3s`) beneath `-Q0` & `In`.
+    - Revised `MV_CT_2C` & `MV_CT_3C`: removed `/ 3` phase-count slash below `P1`; horizontally & vertically center-aligned every CT core spec block with its corresponding CT core circle.
+    - Straightened CT-to-Relay (`-F1`) connection wire to a single horizontal line (zero jog).
+    - Rotated all Wye (`Y`) symbols upright (`MV_VT_BUSBAR`, `MV_VT_FEEDER`, `MV_AUX_TRAFO`).
+    - Compacted bottom `MV SWITCHGEAR SYMBOL LEGEND` (`103.5 mm`), `MV SWITCHGEAR TECHNICAL DATA` (`62.0 mm`), and `ANSI / IEEE C37.2 PROTECTION CODE KEY` (`62.0 mm`) tables to eliminate excess column whitespace.
+  - **LV AC Distribution Board & UPS (400/230V AC + 230V UPS):** `scripts/lv_ac_sld_engine.py` + `resources/lv_ac_sld_blocks.json` (**34 DXF blocks**):
+    - Rotated Wye (`Y`) symbol upright in `LV_AUX_TRAFO`.
+    - Removed diagonal varistor/edge shape from `LV_SPD` & `LV_SPD_LEGEND`.
+    - Rebuilt `LV_MCB_AUX` and `draw_outgoing_feeders()` (applies to both ACDB & UPS) to the exact Siemens Energy outgoing DB feeder standard: upper & lower cable ticks + 3-line cable spec (`1Rx4(L1,L2,L3,N)` / `1Rx2(L1,N)`, `1Cx..mm2`, `PVC Insulation`), continuous top & bottom horizontal auxiliary signaling rails, MCB + mechanically linked NC auxiliary contact (`21`/`22`), left-aligned 4-line breaker spec (`Q1.x` / `In` / `AT-2P|4P` / `15kA`), and outgoing terminal circle (`-X1.x  O  (L1,N)` / `(L1,L2,L3,N)`).
+    - Compacted bottom `LEGENDS` (`42.5 mm`) and `UPS SLD LEGENDS` (`96.0 mm`) column widths and reduced vertical whitespace between Note 3, `SUPPLY VOLTAGE`, and `CABLE COLOR CODE`.
+  - **LV DC Distribution Board (110/125/48/24V DC + Battery/Charger):** `scripts/lv_dc_sld_engine.py` + `resources/lv_dc_sld_blocks.json` (**30 DXF blocks**):
+    - Removed diagonal varistor/edge shape from `DC_SPD` & `DC_SPD_H`; open thermal U-notch fixed on `DC_MCCB_MOTORIZED_2P` / `DC_MCCB_MOTORIZED_2P_R` via core `closePath` fix.
+    - Rebuilt `DC_MCB_2P`, `DC_MCB_2P_LEGEND`, and `_draw_feeder_row()` to the exact Siemens Energy outgoing DB feeder standard (`1Rx2(L+,L-)` / `1Cx..mm2` / `PVC Insulation`, dual aux rails, NC `21`/`22` aux contact, left-aligned `Q1.x / In / AT-2P / 15kA`, and `-X1.x  O  (L+,L-)` terminal circle).
+  - **Reference Doc:** `references/mv_lv_sld_machines.md` (**84 reusable DXF blocks** total; 100% portable cross-platform path resolution; zero hardcoded Windows user paths).
+- **Verified Demo SLDs Regenerated (Rev1):**
+  1. `MV_20kV_Switchgear_SLD_Rev1.dxf/.pdf`
+  2. `LV_400V_ACDB_Switchgear_SLD_Rev1.dxf/.pdf`
+  3. `LV_230V_UPS_Essential_SLD_Rev1.dxf/.pdf`
+  4. `LV_110V_DCDB_SLD_Rev1.dxf/.pdf`
+  - All 4 passed programmatic `test_suite.py` (12/12 suites) and high-DPI visual QA.
 
 ### D. Substation DC Battery Sizing — LinkedIn Promo Video Pack (Uploaded to Google Drive)
 - **Repo / Branch:** `itsmealiffatih-creator/substation-dc-battery-sizing` (`feat/linkedin-promo-videos`).
@@ -45,6 +57,6 @@
 ---
 
 ## 2. Open Items & Immediate Next Actions When Resuming
-1. **MV / LV AC / LV DC SLD Feedback & Refinement:** Alif has not yet sent visual review comments on the 4 new Rev0 demo SLDs (`MV_20kV_Switchgear_SLD_Rev0`, `LV_400V_ACDB_Switchgear_SLD_Rev0`, `LV_230V_UPS_Essential_SLD_Rev0`, `LV_110V_DCDB_SLD_Rev0`). When Alif provides marked-up PDFs or screenshots, apply revisions directly to `mv_sld_engine.py`, `lv_ac_sld_engine.py`, `lv_dc_sld_engine.py`, and their `*_sld_blocks.json` libraries inside `alif-agents-hub`, re-run `plugins/lead-electrical-engineer/scripts/test_suite.py`, and push to `main`.
+1. **MV / LV AC / LV DC SLD Rev1 Sign-Off:** All MAF Rev0 markup comments on MV 20kV, LV 400V ACDB, LV 230V UPS, and LV 110V DCDB have been applied in Rev 21 and pushed to `main`. Awaiting Alif's confirmation on the Rev1 PDFs or any further fine-tuning.
 2. **Optional Git Push for Battery Sizing Promo Branch:** Local uncommitted Remotion/Nano Banana updates on `feat/linkedin-promo-videos` inside `substation-dc-battery-sizing` (on primary Windows workstation) can be committed & pushed to GitHub if Alif wants source-code sync in addition to the Google Drive render pack.
 3. **Rule Reminder:** Never change any SLD equipment symbol geometry (`autocad_sld_blocks.json`, `mv_sld_blocks.json`, `lv_ac_sld_blocks.json`, `lv_dc_sld_blocks.json`) unless Alif explicitly requests it.
