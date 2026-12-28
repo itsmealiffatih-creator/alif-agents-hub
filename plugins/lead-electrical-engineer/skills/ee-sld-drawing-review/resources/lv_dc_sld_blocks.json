@@ -1,0 +1,2741 @@
+{
+  "schema_version": "1.0",
+  "domain": "LV_DC_DISTRIBUTION_BOARD",
+  "description": "Normalized vector DXF BLOCK library for LV DC Distribution Board SLDs (110V / 125V / 48V / 24V DC + Battery Chargers, Battery Banks, Fuse Boxes, Motorized 2P MCCBs, Outgoing 2P MCBs, Shunts, 59/27, EFM/IMD, VT/AT, SPD, Interlocks). All coordinates are in ISO A3 millimeters (scale = 1.0 -> exact A3 mm).",
+  "units": "mm",
+  "default_scale": 1.0,
+  "references": [
+    "DCI-SS-DR-E-604_R1 - 110V DC Single Line Diagram.pdf",
+    "H2-AIS-STS-C.126-DWG-26126_110V DC Single Line Diagram_R2.pdf",
+    "DCI-SS-DR-E-605_R1 - 48V DC Single Line Diagram.pdf",
+    "H2-AIS-STS-C.127-DWG-26127-48V DC Single Line Diagram_R1.pdf",
+    "JKT02-SS-E-604-0 110V DC Single Line Diagram_Rev.B.pdf",
+    "K006-E08-0067_125VDC.dxf",
+    "K006-E08-0100_24VDC.dxf"
+  ],
+  "blocks": {
+    "DC_BATTERY_CHARGER": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "AC/DC Battery Charger / Rectifier unit with diagonal split, AC (~) upper-left, DC (=) lower-right",
+      "bbox": [
+        -5.5,
+        -5.5,
+        5.5,
+        5.5
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          5.5
+        ],
+        "bottom": [
+          0.0,
+          -5.5
+        ],
+        "right": [
+          5.5,
+          0.0
+        ],
+        "left": [
+          -5.5,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -5.5,
+              -5.5
+            ],
+            [
+              5.5,
+              -5.5
+            ],
+            [
+              5.5,
+              5.5
+            ],
+            [
+              -5.5,
+              5.5
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": -5.5,
+          "y1": -5.5,
+          "x2": 5.5,
+          "y2": 5.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": false,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -4.2,
+              2.3
+            ],
+            [
+              -4.0,
+              2.6249
+            ],
+            [
+              -3.8,
+              2.9106
+            ],
+            [
+              -3.6,
+              3.1227
+            ],
+            [
+              -3.4,
+              3.2356
+            ],
+            [
+              -3.2,
+              3.2356
+            ],
+            [
+              -3.0,
+              3.1227
+            ],
+            [
+              -2.8,
+              2.9106
+            ],
+            [
+              -2.6,
+              2.6249
+            ],
+            [
+              -2.4,
+              2.3
+            ],
+            [
+              -2.2,
+              1.9751
+            ],
+            [
+              -2.0,
+              1.6894
+            ],
+            [
+              -1.8,
+              1.4773
+            ],
+            [
+              -1.6,
+              1.3644
+            ],
+            [
+              -1.4,
+              1.3644
+            ],
+            [
+              -1.2,
+              1.4773
+            ],
+            [
+              -1.0,
+              1.6894
+            ],
+            [
+              -0.8,
+              1.9751
+            ],
+            [
+              -0.6,
+              2.3
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": 0.5,
+          "y1": -1.75,
+          "x2": 4.4,
+          "y2": -1.75,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.5,
+          "y1": -3.15,
+          "x2": 4.4,
+          "y2": -3.15,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_BATTERY_BANK": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Multi-cell stationary DC Battery Bank (Ni-Cd / VRLA) with alternating long/short plates and +/- polarity",
+      "bbox": [
+        -0.1,
+        -4.4,
+        8.66,
+        5.4
+      ],
+      "anchors": {
+        "left": [
+          0.0,
+          0.0
+        ],
+        "right": [
+          8.5,
+          0.0
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -4.4,
+          "x2": 0.0,
+          "y2": 4.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              1.54,
+              -2.0
+            ],
+            [
+              1.86,
+              -2.0
+            ],
+            [
+              1.86,
+              2.0
+            ],
+            [
+              1.86,
+              2.0
+            ]
+          ]
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              1.54,
+              -2.0
+            ],
+            [
+              1.86,
+              2.0
+            ],
+            [
+              1.54,
+              2.0
+            ],
+            [
+              1.54,
+              2.0
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": 3.4,
+          "y1": -4.4,
+          "x2": 3.4,
+          "y2": 4.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              4.94,
+              -2.0
+            ],
+            [
+              5.26,
+              -2.0
+            ],
+            [
+              5.26,
+              2.0
+            ],
+            [
+              5.26,
+              2.0
+            ]
+          ]
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              4.94,
+              -2.0
+            ],
+            [
+              5.26,
+              2.0
+            ],
+            [
+              4.94,
+              2.0
+            ],
+            [
+              4.94,
+              2.0
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": 6.8,
+          "y1": -4.4,
+          "x2": 6.8,
+          "y2": 4.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              8.34,
+              -2.0
+            ],
+            [
+              8.66,
+              -2.0
+            ],
+            [
+              8.66,
+              2.0
+            ],
+            [
+              8.66,
+              2.0
+            ]
+          ]
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              8.34,
+              -2.0
+            ],
+            [
+              8.66,
+              2.0
+            ],
+            [
+              8.34,
+              2.0
+            ],
+            [
+              8.34,
+              2.0
+            ]
+          ]
+        },
+        {
+          "type": "TEXT",
+          "x": -0.1,
+          "y": 5.4,
+          "text": "+",
+          "height": 1.35,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "TEXT",
+          "x": 8.5,
+          "y": 5.4,
+          "text": "-",
+          "height": 1.35,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "DC_FUSE_BOX": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Battery NH Fuse / Fuse Box horizontal inline IEC 60617 fuse symbol with pass-through line",
+      "bbox": [
+        -5.0,
+        -0.95,
+        5.0,
+        0.95
+      ],
+      "anchors": {
+        "left": [
+          -5.0,
+          0.0
+        ],
+        "right": [
+          5.0,
+          0.0
+        ],
+        "top": [
+          0.0,
+          0.95
+        ],
+        "bottom": [
+          0.0,
+          -0.95
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": -5.0,
+          "y1": 0.0,
+          "x2": 5.0,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -2.7,
+              -0.95
+            ],
+            [
+              2.7,
+              -0.95
+            ],
+            [
+              2.7,
+              0.95
+            ],
+            [
+              -2.7,
+              0.95
+            ]
+          ]
+        }
+      ]
+    },
+    "DC_FUSE": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126; K006-E08-0100_24VDC.dxf (Fuse)",
+      "description": "Control / metering switch-fuse (-F11 2A) with hinged fuse carrier and fixed contact",
+      "bbox": [
+        -4.0,
+        -0.05,
+        4.0,
+        1.92
+      ],
+      "anchors": {
+        "left": [
+          -4.0,
+          0.0
+        ],
+        "right": [
+          4.0,
+          0.0
+        ],
+        "top": [
+          0.0,
+          1.92
+        ],
+        "bottom": [
+          0.0,
+          -0.05
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": -4.0,
+          "y1": 0.0,
+          "x2": -2.0,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": 0.0,
+          "x2": 4.0,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -2.0,
+          "y1": 0.0,
+          "x2": 1.9,
+          "y2": 1.85,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -1.45,
+              0.65
+            ],
+            [
+              1.25,
+              1.92
+            ],
+            [
+              1.58,
+              1.22
+            ],
+            [
+              -1.12,
+              -0.05
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": 0.0,
+          "x2": 2.0,
+          "y2": 0.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 2.0,
+          "cy": 0.95,
+          "r": 0.22
+        }
+      ]
+    },
+    "DC_MCCB_MOTORIZED_2P": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126; K006-E08-0100_24VDC.dxf (MCCB motorized)",
+      "description": "Motorized 2-Pole DC MCCB (-Q01/-Q02) with (M) on left, x-contact, thermal bump and I> magnetic trip",
+      "bbox": [
+        -6.55,
+        -14.0,
+        2.15,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -14.0
+        ],
+        "motor": [
+          -5.2,
+          -3.9
+        ],
+        "interlock_right": [
+          -0.92,
+          -3.9
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -2.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.62,
+          "y1": -2.82,
+          "x2": 0.62,
+          "y2": -1.58,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.62,
+          "y1": -1.58,
+          "x2": 0.62,
+          "y2": -2.82,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -5.8,
+          "x2": -1.85,
+          "y2": -2.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -5.8,
+          "x2": 0.0,
+          "y2": -6.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -2.15,
+              -11.7
+            ],
+            [
+              2.15,
+              -11.7
+            ],
+            [
+              2.15,
+              -6.5
+            ],
+            [
+              -2.15,
+              -6.5
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": -2.15,
+          "y1": -9.1,
+          "x2": 2.15,
+          "y2": -9.1,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": false,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              0.0,
+              -6.5
+            ],
+            [
+              0.0,
+              -7.2
+            ],
+            [
+              -0.85,
+              -7.2
+            ],
+            [
+              -0.85,
+              -8.4
+            ],
+            [
+              0.0,
+              -8.4
+            ],
+            [
+              0.0,
+              -9.1
+            ]
+          ]
+        },
+        {
+          "type": "TEXT",
+          "x": 0.0,
+          "y": -10.4,
+          "text": "I>",
+          "height": 1.45,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -11.7,
+          "x2": 0.0,
+          "y2": -14.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.92,
+          "y1": -3.9,
+          "x2": -3.85,
+          "y2": -3.9,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": -5.2,
+          "cy": -3.9,
+          "r": 1.35
+        },
+        {
+          "type": "TEXT",
+          "x": -5.2,
+          "y": -3.9,
+          "text": "M",
+          "height": 1.55,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "DC_MCCB_MOTORIZED_2P_R": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Motorized 2-Pole DC MCCB (-Q03 Bus Coupler) with (M) on right, upright M and I> text",
+      "bbox": [
+        -2.15,
+        -14.0,
+        6.55,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -14.0
+        ],
+        "motor": [
+          5.2,
+          -3.9
+        ],
+        "interlock_right": [
+          6.55,
+          -3.9
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -2.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.62,
+          "y1": -2.82,
+          "x2": 0.62,
+          "y2": -1.58,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.62,
+          "y1": -1.58,
+          "x2": 0.62,
+          "y2": -2.82,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -5.8,
+          "x2": -1.85,
+          "y2": -2.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -5.8,
+          "x2": 0.0,
+          "y2": -6.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -2.15,
+              -11.7
+            ],
+            [
+              2.15,
+              -11.7
+            ],
+            [
+              2.15,
+              -6.5
+            ],
+            [
+              -2.15,
+              -6.5
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": -2.15,
+          "y1": -9.1,
+          "x2": 2.15,
+          "y2": -9.1,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": false,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              0.0,
+              -6.5
+            ],
+            [
+              0.0,
+              -7.2
+            ],
+            [
+              -0.85,
+              -7.2
+            ],
+            [
+              -0.85,
+              -8.4
+            ],
+            [
+              0.0,
+              -8.4
+            ],
+            [
+              0.0,
+              -9.1
+            ]
+          ]
+        },
+        {
+          "type": "TEXT",
+          "x": 0.0,
+          "y": -10.4,
+          "text": "I>",
+          "height": 1.45,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -11.7,
+          "x2": 0.0,
+          "y2": -14.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.92,
+          "y1": -3.9,
+          "x2": 3.85,
+          "y2": -3.9,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 5.2,
+          "cy": -3.9,
+          "r": 1.35
+        },
+        {
+          "type": "TEXT",
+          "x": 5.2,
+          "y": -3.9,
+          "text": "M",
+          "height": 1.55,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "DC_MCB_2P": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126; K006-E08-0067_125VDC.dxf (MCB 2P_1)",
+      "description": "Outgoing 2-Pole DC Miniature Circuit Breaker (MCB 2P) with x-contact and trip/aux linkage",
+      "bbox": [
+        -1.55,
+        -11.5,
+        3.25,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -11.5
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -2.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.55,
+          "y1": -2.95,
+          "x2": 0.55,
+          "y2": -1.85,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.55,
+          "y1": -1.85,
+          "x2": 0.55,
+          "y2": -2.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -6.2,
+          "x2": -1.55,
+          "y2": -2.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -6.2,
+          "x2": 0.0,
+          "y2": -11.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.78,
+          "y1": -4.2,
+          "x2": 2.2,
+          "y2": -4.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.2,
+          "y1": -4.2,
+          "x2": 2.2,
+          "y2": -6.7,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.25,
+          "y1": -6.2,
+          "x2": 1.95,
+          "y2": -6.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.25,
+          "y1": -7.6,
+          "x2": 1.95,
+          "y2": -7.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.95,
+          "y1": -7.6,
+          "x2": 1.95,
+          "y2": -6.7,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.95,
+          "y1": -6.7,
+          "x2": 3.25,
+          "y2": -6.1,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_MCB_2P_LEGEND": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126 (Legends)",
+      "description": "Compact 2-Pole DC MCB symbol for Legends table",
+      "bbox": [
+        -1.15,
+        -2.4,
+        0.45,
+        2.4
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          2.4
+        ],
+        "bottom": [
+          0.0,
+          -2.4
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 2.4,
+          "x2": 0.0,
+          "y2": 0.9,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.45,
+          "y1": 0.45,
+          "x2": 0.45,
+          "y2": 1.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.45,
+          "y1": 1.35,
+          "x2": 0.45,
+          "y2": 0.45,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -1.2,
+          "x2": -1.15,
+          "y2": 1.05,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -1.2,
+          "x2": 0.0,
+          "y2": -2.4,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_SHUNT_RESISTOR": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126; K006-E08-0067_125VDC.dxf (Shunt Resistor)",
+      "description": "DC Current Shunt Resistor with solid bar, S1/S2 markings and side voltage-sense leads",
+      "bbox": [
+        -1.25,
+        -7.0,
+        2.6,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -7.0
+        ],
+        "sense_top": [
+          2.6,
+          -1.25
+        ],
+        "sense_bot": [
+          2.6,
+          -5.75
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -1.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -6.0,
+          "x2": 0.0,
+          "y2": -7.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              -0.8,
+              -6.0
+            ],
+            [
+              0.8,
+              -6.0
+            ],
+            [
+              0.8,
+              -1.0
+            ],
+            [
+              0.8,
+              -1.0
+            ]
+          ]
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              -0.8,
+              -6.0
+            ],
+            [
+              0.8,
+              -1.0
+            ],
+            [
+              -0.8,
+              -1.0
+            ],
+            [
+              -0.8,
+              -1.0
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": 0.8,
+          "y1": -1.25,
+          "x2": 2.6,
+          "y2": -1.25,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.8,
+          "y1": -5.75,
+          "x2": 2.6,
+          "y2": -5.75,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "TEXT",
+          "x": -1.25,
+          "y": -1.25,
+          "text": "S1",
+          "height": 1.05,
+          "halign": "right",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "TEXT",
+          "x": -1.25,
+          "y": -5.75,
+          "text": "S2",
+          "height": 1.05,
+          "halign": "right",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "DC_OV_UV_RELAY": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "ANSI 59/27 DC Overvoltage / Undervoltage Monitoring Relay box",
+      "bbox": [
+        -2.8,
+        -1.25,
+        2.8,
+        1.25
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          1.25
+        ],
+        "bottom": [
+          0.0,
+          -1.25
+        ],
+        "left": [
+          -2.8,
+          0.0
+        ],
+        "right": [
+          2.8,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -2.8,
+              -1.25
+            ],
+            [
+              2.8,
+              -1.25
+            ],
+            [
+              2.8,
+              1.25
+            ],
+            [
+              -2.8,
+              1.25
+            ]
+          ]
+        },
+        {
+          "type": "TEXT",
+          "x": 0.0,
+          "y": 0.0,
+          "text": "59/27",
+          "height": 1.35,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "DC_EFM_IMD": {
+      "source_ref": "IEC 60617; JKT02-SS-E-604-0; IEEE C37.2 (64D)",
+      "description": "DC Earth Fault / Insulation Monitoring Device (EFM / IMD / 64D / R<) connected to bus and 3-bar earth",
+      "bbox": [
+        -3.2,
+        -9.9,
+        3.2,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "right": [
+          3.2,
+          -4.6
+        ],
+        "left": [
+          -3.2,
+          -4.6
+        ],
+        "earth": [
+          0.0,
+          -9.9
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -2.8,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -3.2,
+              -6.4
+            ],
+            [
+              3.2,
+              -6.4
+            ],
+            [
+              3.2,
+              -2.8
+            ],
+            [
+              -3.2,
+              -2.8
+            ]
+          ]
+        },
+        {
+          "type": "TEXT",
+          "x": 0.0,
+          "y": -4.6,
+          "text": "64D/R<",
+          "height": 1.25,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -6.4,
+          "x2": 0.0,
+          "y2": -8.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.6,
+          "y1": -8.6,
+          "x2": 1.6,
+          "y2": -8.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.05,
+          "y1": -9.25,
+          "x2": 1.05,
+          "y2": -9.25,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.5,
+          "y1": -9.9,
+          "x2": 0.5,
+          "y2": -9.9,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_EFM_IMD_LEGEND": {
+      "source_ref": "IEC 60617; IEEE C37.2 (64D) (Legends)",
+      "description": "Compact horizontal DC Earth Fault / Insulation Monitor (64D) symbol for Legends table",
+      "bbox": [
+        -3.8,
+        -1.1,
+        4.0,
+        1.1
+      ],
+      "anchors": {
+        "left": [
+          -3.8,
+          0.0
+        ],
+        "earth": [
+          4.0,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": -3.8,
+          "y1": 0.0,
+          "x2": -1.9,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -1.9,
+              -1.1
+            ],
+            [
+              1.9,
+              -1.1
+            ],
+            [
+              1.9,
+              1.1
+            ],
+            [
+              -1.9,
+              1.1
+            ]
+          ]
+        },
+        {
+          "type": "TEXT",
+          "x": 0.0,
+          "y": 0.0,
+          "text": "64D",
+          "height": 1.25,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": 1.9,
+          "y1": 0.0,
+          "x2": 3.0,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 3.0,
+          "y1": -1.1,
+          "x2": 3.0,
+          "y2": 1.1,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 3.5,
+          "y1": -0.72,
+          "x2": 3.5,
+          "y2": 0.72,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 4.0,
+          "y1": -0.35,
+          "x2": 4.0,
+          "y2": 0.35,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_VOLT_TRANSDUCER": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "DC Voltage Transducer (VT, 4-20mA to SAS)",
+      "bbox": [
+        -1.85,
+        -1.25,
+        1.85,
+        1.25
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          1.25
+        ],
+        "bottom": [
+          0.0,
+          -1.25
+        ],
+        "left": [
+          -1.85,
+          0.0
+        ],
+        "right": [
+          1.85,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -1.85,
+              -1.25
+            ],
+            [
+              1.85,
+              -1.25
+            ],
+            [
+              1.85,
+              1.25
+            ],
+            [
+              -1.85,
+              1.25
+            ]
+          ]
+        },
+        {
+          "type": "TEXT",
+          "x": 0.0,
+          "y": 0.0,
+          "text": "VT",
+          "height": 1.35,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "DC_CURR_TRANSDUCER": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "DC Current Transducer (AT, 4-20mA to SAS)",
+      "bbox": [
+        -1.85,
+        -1.25,
+        1.85,
+        1.25
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          1.25
+        ],
+        "bottom": [
+          0.0,
+          -1.25
+        ],
+        "left": [
+          -1.85,
+          0.0
+        ],
+        "right": [
+          1.85,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -1.85,
+              -1.25
+            ],
+            [
+              1.85,
+              -1.25
+            ],
+            [
+              1.85,
+              1.25
+            ],
+            [
+              -1.85,
+              1.25
+            ]
+          ]
+        },
+        {
+          "type": "TEXT",
+          "x": 0.0,
+          "y": 0.0,
+          "text": "AT",
+          "height": 1.35,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "DC_AMMETER": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126; K006-E08-0067_125VDC.dxf",
+      "description": "DC Ammeter (A)",
+      "bbox": [
+        -1.85,
+        -1.85,
+        1.85,
+        1.85
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          1.85
+        ],
+        "bottom": [
+          0.0,
+          -1.85
+        ],
+        "left": [
+          -1.85,
+          0.0
+        ],
+        "right": [
+          1.85,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 1.85
+        },
+        {
+          "type": "TEXT",
+          "x": 0.0,
+          "y": 0.0,
+          "text": "A",
+          "height": 1.8,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "DC_VOLTMETER": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "DC Voltmeter (V)",
+      "bbox": [
+        -1.85,
+        -1.85,
+        1.85,
+        1.85
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          1.85
+        ],
+        "bottom": [
+          0.0,
+          -1.85
+        ],
+        "left": [
+          -1.85,
+          0.0
+        ],
+        "right": [
+          1.85,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 1.85
+        },
+        {
+          "type": "TEXT",
+          "x": 0.0,
+          "y": 0.0,
+          "text": "V",
+          "height": 1.8,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "DC_IND_LAMP": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Panel Indicator Lamp (x) for CLOSE / OPEN / TRIP / Supply Healthy",
+      "bbox": [
+        -1.25,
+        -1.25,
+        1.25,
+        1.25
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          1.25
+        ],
+        "bottom": [
+          0.0,
+          -1.25
+        ],
+        "left": [
+          -1.25,
+          0.0
+        ],
+        "right": [
+          1.25,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 1.25
+        },
+        {
+          "type": "LINE",
+          "x1": -0.8839,
+          "y1": -0.8839,
+          "x2": 0.8839,
+          "y2": 0.8839,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.8839,
+          "y1": 0.8839,
+          "x2": 0.8839,
+          "y2": -0.8839,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_STATUS_LED": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Breaker status indicator pilot lamp (CLOSE / OPEN / TRIP)",
+      "bbox": [
+        -1.1,
+        -1.1,
+        1.1,
+        1.1
+      ],
+      "anchors": {
+        "center": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -1.1
+        ]
+      },
+      "entities": [
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 1.1
+        },
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 0.52
+        }
+      ]
+    },
+    "DC_LOR_SELECTOR": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Local-Off-Remote (L-O-R) control selector switch",
+      "bbox": [
+        -1.15,
+        -1.15,
+        1.15,
+        1.15
+      ],
+      "anchors": {
+        "center": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -1.15
+        ]
+      },
+      "entities": [
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 1.15
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              -0.24,
+              -0.85
+            ],
+            [
+              0.24,
+              -0.85
+            ],
+            [
+              0.24,
+              0.85
+            ],
+            [
+              0.24,
+              0.85
+            ]
+          ]
+        },
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              -0.24,
+              -0.85
+            ],
+            [
+              0.24,
+              0.85
+            ],
+            [
+              -0.24,
+              0.85
+            ],
+            [
+              -0.24,
+              0.85
+            ]
+          ]
+        }
+      ]
+    },
+    "DC_SPD": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "DC Surge Protection Device (-SPD1/-SPD2) with backup isolator, MOV varistor, and 3-bar earth",
+      "bbox": [
+        -1.55,
+        -13.7,
+        1.55,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "earth": [
+          0.0,
+          -13.7
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -1.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.45,
+          "y1": -1.65,
+          "x2": 0.45,
+          "y2": -0.75,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.45,
+          "y1": -0.75,
+          "x2": 0.45,
+          "y2": -1.65,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -4.4,
+          "x2": -1.25,
+          "y2": -1.1,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -4.4,
+          "x2": 0.0,
+          "y2": -6.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -1.05,
+              -10.8
+            ],
+            [
+              1.05,
+              -10.8
+            ],
+            [
+              1.05,
+              -6.2
+            ],
+            [
+              -1.05,
+              -6.2
+            ]
+          ]
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": false,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -1.55,
+              -10.1
+            ],
+            [
+              1.55,
+              -7.0
+            ],
+            [
+              1.55,
+              -6.1
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -10.8,
+          "x2": 0.0,
+          "y2": -12.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.5,
+          "y1": -12.4,
+          "x2": 1.5,
+          "y2": -12.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.98,
+          "y1": -13.05,
+          "x2": 0.98,
+          "y2": -13.05,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.46,
+          "y1": -13.7,
+          "x2": 0.46,
+          "y2": -13.7,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_SPD_H": {
+      "source_ref": "H2-AIS-STS-C.126 (Legends)",
+      "description": "Horizontal DC Surge Protection Device symbol for Legends table",
+      "bbox": [
+        -4.2,
+        -1.1,
+        4.2,
+        1.1
+      ],
+      "anchors": {
+        "left": [
+          -4.2,
+          0.0
+        ],
+        "right": [
+          4.2,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": -4.2,
+          "y1": 0.0,
+          "x2": -2.4,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -2.4,
+              -0.75
+            ],
+            [
+              0.6,
+              -0.75
+            ],
+            [
+              0.6,
+              0.75
+            ],
+            [
+              -2.4,
+              0.75
+            ]
+          ]
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": false,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -2.0,
+              -1.1
+            ],
+            [
+              0.2,
+              1.1
+            ],
+            [
+              0.8,
+              1.1
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": 0.6,
+          "y1": 0.0,
+          "x2": 1.8,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.45,
+          "y1": -0.35,
+          "x2": 2.15,
+          "y2": 0.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.45,
+          "y1": 0.35,
+          "x2": 2.15,
+          "y2": -0.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 4.2,
+          "y1": 0.0,
+          "x2": 3.6,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 3.6,
+          "y1": 0.0,
+          "x2": 1.9,
+          "y2": 0.95,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_ELEC_INTERLOCK": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Electrical Interlocking triangle symbol placed on dashed interlock line between -Q01, -Q02, -Q03",
+      "bbox": [
+        0.0,
+        -1.45,
+        2.5,
+        1.45
+      ],
+      "anchors": {
+        "left": [
+          0.0,
+          0.0
+        ],
+        "right": [
+          2.5,
+          0.0
+        ],
+        "top": [
+          0.0,
+          1.45
+        ],
+        "bottom": [
+          0.0,
+          -1.45
+        ]
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              0.0,
+              -1.45
+            ],
+            [
+              2.5,
+              0.0
+            ],
+            [
+              0.0,
+              1.45
+            ]
+          ]
+        }
+      ]
+    },
+    "DC_BLOCKING_DIODE": {
+      "source_ref": "IEC 60617; JKT02-SS-E-604-0 / DC Redundancy Standard",
+      "description": "DC Blocking / Auctioneering Diode (vertical, cathode down)",
+      "bbox": [
+        -1.4,
+        -6.6,
+        1.4,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -6.6
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -2.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -1.4,
+              -2.0
+            ],
+            [
+              1.4,
+              -2.0
+            ],
+            [
+              0.0,
+              -4.6
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": -1.4,
+          "y1": -4.6,
+          "x2": 1.4,
+          "y2": -4.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -4.6,
+          "x2": 0.0,
+          "y2": -6.6,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_VOLTAGE_DROPPER": {
+      "source_ref": "IEC 60617; 110V/125V DC Boost-Charge Regulation",
+      "description": "Silicon Diode Voltage Dropper Chain with automatic bypass switch",
+      "bbox": [
+        -3.6,
+        -9.2,
+        3.6,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -9.2
+        ]
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "DASHED",
+          "pts": [
+            [
+              -3.6,
+              -9.2
+            ],
+            [
+              3.6,
+              -9.2
+            ],
+            [
+              3.6,
+              0.0
+            ],
+            [
+              -3.6,
+              0.0
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -1.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -1.1,
+              -1.2
+            ],
+            [
+              1.1,
+              -1.2
+            ],
+            [
+              0.0,
+              -3.2
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": -1.1,
+          "y1": -3.2,
+          "x2": 1.1,
+          "y2": -3.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -3.2,
+          "x2": 0.0,
+          "y2": -4.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -1.1,
+              -4.4
+            ],
+            [
+              1.1,
+              -4.4
+            ],
+            [
+              0.0,
+              -6.4
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": -1.1,
+          "y1": -6.4,
+          "x2": 1.1,
+          "y2": -6.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -6.4,
+          "x2": 0.0,
+          "y2": -9.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": -0.6,
+          "r": 0.25
+        },
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": -8.2,
+          "r": 0.25
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -0.6,
+          "x2": 2.3,
+          "y2": -0.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.3,
+          "y1": -0.6,
+          "x2": 2.3,
+          "y2": -3.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.3,
+          "y1": -5.6,
+          "x2": 1.4,
+          "y2": -3.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.3,
+          "y1": -5.6,
+          "x2": 2.3,
+          "y2": -8.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.3,
+          "y1": -8.2,
+          "x2": 0.0,
+          "y2": -8.2,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_TEST_DISCHARGE_LINK": {
+      "source_ref": "IEC 60617; Substation Battery Commissioning Standard",
+      "description": "Battery Discharge Test Link / Removable Bolted Isolation Link",
+      "bbox": [
+        -0.85,
+        -8.0,
+        0.42,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -8.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -1.8,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -2.2,
+          "r": 0.42
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -2.62,
+          "x2": 0.0,
+          "y2": -5.38,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.85,
+          "y1": -2.62,
+          "x2": -0.85,
+          "y2": -5.38,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.85,
+          "y1": -2.62,
+          "x2": 0.0,
+          "y2": -2.62,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.85,
+          "y1": -5.38,
+          "x2": 0.0,
+          "y2": -5.38,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -5.8,
+          "r": 0.42
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -6.22,
+          "x2": 0.0,
+          "y2": -8.0,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "DC_FLOW_ARROW_DOWN": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Solid black downward cable-end arrowhead on vertical power trunk",
+      "bbox": [
+        -1.05,
+        -1.6,
+        1.05,
+        1.6
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          1.6
+        ],
+        "bottom": [
+          0.0,
+          -1.6
+        ]
+      },
+      "entities": [
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              -1.05,
+              1.6
+            ],
+            [
+              1.05,
+              1.6
+            ],
+            [
+              0.0,
+              -1.6
+            ],
+            [
+              0.0,
+              -1.6
+            ]
+          ]
+        }
+      ]
+    },
+    "DC_FLOW_ARROW_UP": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Solid black upward cable-end arrowhead on vertical power trunk",
+      "bbox": [
+        -1.05,
+        -1.6,
+        1.05,
+        1.6
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          1.6
+        ],
+        "bottom": [
+          0.0,
+          -1.6
+        ]
+      },
+      "entities": [
+        {
+          "type": "SOLID",
+          "pts": [
+            [
+              -1.05,
+              -1.6
+            ],
+            [
+              1.05,
+              -1.6
+            ],
+            [
+              0.0,
+              1.6
+            ],
+            [
+              0.0,
+              1.6
+            ]
+          ]
+        }
+      ]
+    },
+    "DC_CABLE_OVAL": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Cable bundle ring straddling a vertical cable run",
+      "bbox": [
+        -1.6,
+        -0.55,
+        1.6,
+        0.55
+      ],
+      "anchors": {
+        "left": [
+          -1.6,
+          0.0
+        ],
+        "right": [
+          1.6,
+          0.0
+        ]
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              1.6,
+              0.0
+            ],
+            [
+              1.4782,
+              0.2105
+            ],
+            [
+              1.1314,
+              0.3889
+            ],
+            [
+              0.6123,
+              0.5081
+            ],
+            [
+              0.0,
+              0.55
+            ],
+            [
+              -0.6123,
+              0.5081
+            ],
+            [
+              -1.1314,
+              0.3889
+            ],
+            [
+              -1.4782,
+              0.2105
+            ],
+            [
+              -1.6,
+              0.0
+            ],
+            [
+              -1.4782,
+              -0.2105
+            ],
+            [
+              -1.1314,
+              -0.3889
+            ],
+            [
+              -0.6123,
+              -0.5081
+            ],
+            [
+              -0.0,
+              -0.55
+            ],
+            [
+              0.6123,
+              -0.5081
+            ],
+            [
+              1.1314,
+              -0.3889
+            ],
+            [
+              1.4782,
+              -0.2105
+            ]
+          ]
+        }
+      ]
+    },
+    "DC_CABLE_OVAL_V": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Cable bundle ring straddling a horizontal cable run",
+      "bbox": [
+        -0.55,
+        -1.6,
+        0.55,
+        1.6
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          1.6
+        ],
+        "bottom": [
+          0.0,
+          -1.6
+        ]
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              0.55,
+              0.0
+            ],
+            [
+              0.5081,
+              0.6123
+            ],
+            [
+              0.3889,
+              1.1314
+            ],
+            [
+              0.2105,
+              1.4782
+            ],
+            [
+              0.0,
+              1.6
+            ],
+            [
+              -0.2105,
+              1.4782
+            ],
+            [
+              -0.3889,
+              1.1314
+            ],
+            [
+              -0.5081,
+              0.6123
+            ],
+            [
+              -0.55,
+              0.0
+            ],
+            [
+              -0.5081,
+              -0.6123
+            ],
+            [
+              -0.3889,
+              -1.1314
+            ],
+            [
+              -0.2105,
+              -1.4782
+            ],
+            [
+              -0.0,
+              -1.6
+            ],
+            [
+              0.2105,
+              -1.4782
+            ],
+            [
+              0.3889,
+              -1.1314
+            ],
+            [
+              0.5081,
+              -0.6123
+            ]
+          ]
+        }
+      ]
+    },
+    "DC_FEEDER_ARROW_DOWN": {
+      "source_ref": "DCI-SS-DR-E-604_R1; H2-AIS-STS-C.126",
+      "description": "Open hollow downward outgoing feeder termination arrow",
+      "bbox": [
+        -0.78,
+        -1.75,
+        0.78,
+        0.0
+      ],
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -1.75
+        ]
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "closed": true,
+          "ltype": "CONTINUOUS",
+          "pts": [
+            [
+              -0.78,
+              0.0
+            ],
+            [
+              0.78,
+              0.0
+            ],
+            [
+              0.0,
+              -1.75
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

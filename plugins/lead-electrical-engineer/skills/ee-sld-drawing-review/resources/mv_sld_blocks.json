@@ -1,0 +1,3228 @@
+{
+  "description": "Normalized MV Metal-Clad Switchgear (20 kV / 33 kV) Vector DXF Block Library derived strictly from Siemens Energy DCI-SS-E-DR-602_R4, H2-AIS-STS-C.124 & K006-E08-0031_B references.",
+  "version": "1.0.0",
+  "units": "mm (1:1 ISO A3 Landscape SLD native scale)",
+  "standards": [
+    "IEC 62271-200",
+    "IEC 60617",
+    "IEEE C37.2"
+  ],
+  "blocks": {
+    "MV_DRAWOUT_CONTACT_TOP": {
+      "description": "Upper withdrawable VCB/VT truck draw-out plug chevron contact (-Q1)",
+      "source_ref": "H2-AIS-STS-C.124 p1 & IEC 60617",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -4.5
+        ],
+        "tap": [
+          0.0,
+          -2.25
+        ]
+      },
+      "bbox": [
+        -1.35,
+        -4.5,
+        1.35,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -1.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -2.05
+            ],
+            [
+              0.0,
+              -1.0
+            ],
+            [
+              1.35,
+              -2.05
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -3.55
+            ],
+            [
+              0.0,
+              -2.5
+            ],
+            [
+              1.35,
+              -3.55
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -2.5,
+          "x2": 0.0,
+          "y2": -4.5,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_DRAWOUT_CONTACT_BOT": {
+      "description": "Lower withdrawable VCB truck draw-out plug chevron contact (-Q1)",
+      "source_ref": "H2-AIS-STS-C.124 p1 & IEC 60617",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -4.5
+        ],
+        "tap": [
+          0.0,
+          -2.25
+        ]
+      },
+      "bbox": [
+        -1.35,
+        -4.5,
+        1.35,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -2.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -0.95
+            ],
+            [
+              0.0,
+              -2.0
+            ],
+            [
+              1.35,
+              -0.95
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -2.45
+            ],
+            [
+              0.0,
+              -3.5
+            ],
+            [
+              1.35,
+              -2.45
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -3.5,
+          "x2": 0.0,
+          "y2": -4.5,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_VCB_WITHDRAWABLE": {
+      "description": "Withdrawable Vacuum Circuit Breaker (-Q0) with upper/lower draw-out chevrons (-Q1), x-contact, spring box & (M) motor drive",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2 & H2-AIS-STS-C.124 p1",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -28.0
+        ],
+        "tap": [
+          0.0,
+          -13.35
+        ],
+        "label_right": [
+          2.2,
+          -13.35
+        ]
+      },
+      "bbox": [
+        -11.0,
+        -28.0,
+        1.35,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -1.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -2.05
+            ],
+            [
+              0.0,
+              -1.0
+            ],
+            [
+              1.35,
+              -2.05
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -3.55
+            ],
+            [
+              0.0,
+              -2.5
+            ],
+            [
+              1.35,
+              -3.55
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -2.5,
+          "x2": 0.0,
+          "y2": -4.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -4.5,
+          "x2": 0.0,
+          "y2": -9.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.95,
+          "y1": -8.55,
+          "x2": 0.95,
+          "y2": -10.45,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.95,
+          "y1": -10.45,
+          "x2": 0.95,
+          "y2": -8.55,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -17.5,
+          "x2": -2.7,
+          "y2": -9.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -17.5,
+          "x2": 0.0,
+          "y2": -23.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.35,
+          "y1": -13.35,
+          "x2": -4.2,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -6.5,
+              -14.5
+            ],
+            [
+              -4.2,
+              -14.5
+            ],
+            [
+              -4.2,
+              -12.2
+            ],
+            [
+              -6.5,
+              -12.2
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -6.5,
+          "y1": -13.35,
+          "x2": -4.2,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -5.35,
+          "y1": -14.5,
+          "x2": -5.35,
+          "y2": -12.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -6.5,
+          "y1": -13.35,
+          "x2": -7.8,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": -9.4,
+          "cy": -13.35,
+          "r": 1.6
+        },
+        {
+          "type": "TEXT",
+          "x": -9.4,
+          "y": -13.35,
+          "text": "M",
+          "height": 1.55,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -23.5,
+          "x2": 0.0,
+          "y2": -25.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -24.45
+            ],
+            [
+              0.0,
+              -25.5
+            ],
+            [
+              1.35,
+              -24.45
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -25.95
+            ],
+            [
+              0.0,
+              -27.0
+            ],
+            [
+              1.35,
+              -25.95
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -27.0,
+          "x2": 0.0,
+          "y2": -28.0,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_BUS_SECTION_CB": {
+      "description": "Vertical withdrawable Bus Section Vacuum Circuit Breaker (-Q0) for sectionalized busbar with Bus Riser",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2, H2-AIS-STS-C.124 p1 & K006-E08-0031_B p2",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -28.0
+        ],
+        "tap": [
+          0.0,
+          -13.35
+        ],
+        "label_right": [
+          4.0,
+          -13.35
+        ]
+      },
+      "bbox": [
+        -11.0,
+        -28.0,
+        3.0,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -1.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -2.05
+            ],
+            [
+              0.0,
+              -1.0
+            ],
+            [
+              1.35,
+              -2.05
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -3.55
+            ],
+            [
+              0.0,
+              -2.5
+            ],
+            [
+              1.35,
+              -3.55
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -2.5,
+          "x2": 0.0,
+          "y2": -4.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -4.5,
+          "x2": 0.0,
+          "y2": -9.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.95,
+          "y1": -8.55,
+          "x2": 0.95,
+          "y2": -10.45,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.95,
+          "y1": -10.45,
+          "x2": 0.95,
+          "y2": -8.55,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -17.5,
+          "x2": -2.7,
+          "y2": -9.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -17.5,
+          "x2": 0.0,
+          "y2": -23.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.35,
+          "y1": -13.35,
+          "x2": -4.2,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -6.5,
+              -14.5
+            ],
+            [
+              -4.2,
+              -14.5
+            ],
+            [
+              -4.2,
+              -12.2
+            ],
+            [
+              -6.5,
+              -12.2
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -6.5,
+          "y1": -13.35,
+          "x2": -4.2,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -5.35,
+          "y1": -14.5,
+          "x2": -5.35,
+          "y2": -12.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -6.5,
+          "y1": -13.35,
+          "x2": -7.8,
+          "y2": -13.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": -9.4,
+          "cy": -13.35,
+          "r": 1.6
+        },
+        {
+          "type": "TEXT",
+          "x": -9.4,
+          "y": -13.35,
+          "text": "M",
+          "height": 1.55,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -23.5,
+          "x2": 0.0,
+          "y2": -25.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -24.45
+            ],
+            [
+              0.0,
+              -25.5
+            ],
+            [
+              1.35,
+              -24.45
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -25.95
+            ],
+            [
+              0.0,
+              -27.0
+            ],
+            [
+              1.35,
+              -25.95
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -27.0,
+          "x2": 0.0,
+          "y2": -28.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.5,
+          "y1": -2.25,
+          "x2": 3.0,
+          "y2": -2.25,
+          "ltype": "DASHED"
+        },
+        {
+          "type": "LINE",
+          "x1": 3.0,
+          "y1": -2.25,
+          "x2": 3.0,
+          "y2": -25.75,
+          "ltype": "DASHED"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.5,
+          "y1": -25.75,
+          "x2": 3.0,
+          "y2": -25.75,
+          "ltype": "DASHED"
+        }
+      ]
+    },
+    "MV_BUS_SECTION_CB_H": {
+      "description": "Horizontal inline withdrawable Bus Section Vacuum Circuit Breaker (-Q0)",
+      "source_ref": "IEC 60617 & Siemens Energy NXAIR MV Switchgear",
+      "anchors": {
+        "top": [
+          14.0,
+          10.7
+        ],
+        "bottom": [
+          14.0,
+          -1.35
+        ],
+        "tap": [
+          14.0,
+          0.0
+        ],
+        "left": [
+          0.0,
+          0.0
+        ],
+        "right": [
+          28.0,
+          0.0
+        ]
+      },
+      "bbox": [
+        0.0,
+        -1.35,
+        28.0,
+        10.7
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 1.0,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              2.05,
+              1.35
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              2.05,
+              -1.35
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              3.55,
+              1.35
+            ],
+            [
+              2.5,
+              0.0
+            ],
+            [
+              3.55,
+              -1.35
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.5,
+          "y1": 0.0,
+          "x2": 9.5,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 8.55,
+          "y1": -0.95,
+          "x2": 10.45,
+          "y2": 0.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 8.55,
+          "y1": 0.95,
+          "x2": 10.45,
+          "y2": -0.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 17.5,
+          "y1": 0.0,
+          "x2": 9.2,
+          "y2": 2.7,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 17.5,
+          "y1": 0.0,
+          "x2": 25.5,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.35,
+          "y1": 1.35,
+          "x2": 13.35,
+          "y2": 4.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              12.2,
+              4.0
+            ],
+            [
+              14.5,
+              4.0
+            ],
+            [
+              14.5,
+              6.3
+            ],
+            [
+              12.2,
+              6.3
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 12.2,
+          "y1": 5.15,
+          "x2": 14.5,
+          "y2": 5.15,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.35,
+          "y1": 4.0,
+          "x2": 13.35,
+          "y2": 6.3,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.35,
+          "y1": 6.3,
+          "x2": 13.35,
+          "y2": 7.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 13.35,
+          "cy": 9.1,
+          "r": 1.6
+        },
+        {
+          "type": "TEXT",
+          "x": 13.35,
+          "y": 9.1,
+          "text": "M",
+          "height": 1.55,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              24.45,
+              1.35
+            ],
+            [
+              25.5,
+              0.0
+            ],
+            [
+              24.45,
+              -1.35
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              25.95,
+              1.35
+            ],
+            [
+              27.0,
+              0.0
+            ],
+            [
+              25.95,
+              -1.35
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 27.0,
+          "y1": 0.0,
+          "x2": 28.0,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_BUS_RISER_LINK": {
+      "description": "Withdrawable Bus Riser Isolating Truck / Link (-Q10) connecting lower bus-tie to Bus Section 2",
+      "source_ref": "K006-E08-0031_B p2 & Siemens NXAIR Metal-Clad",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -28.0
+        ],
+        "tap": [
+          0.0,
+          -14.0
+        ]
+      },
+      "bbox": [
+        -3.4,
+        -28.0,
+        3.4,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -1.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -2.05
+            ],
+            [
+              0.0,
+              -1.0
+            ],
+            [
+              1.35,
+              -2.05
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -3.55
+            ],
+            [
+              0.0,
+              -2.5
+            ],
+            [
+              1.35,
+              -3.55
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -2.5,
+          "x2": 0.0,
+          "y2": -4.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -4.5,
+          "x2": 0.0,
+          "y2": -23.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -3.4,
+              -22.5
+            ],
+            [
+              3.4,
+              -22.5
+            ],
+            [
+              3.4,
+              -5.5
+            ],
+            [
+              -3.4,
+              -5.5
+            ]
+          ],
+          "closed": true,
+          "ltype": "DASHED"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.15,
+          "y1": -14.7,
+          "x2": 1.15,
+          "y2": -13.3,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "TEXT",
+          "x": 1.75,
+          "y": -14.0,
+          "text": "3",
+          "height": 1.15,
+          "halign": "left",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -23.5,
+          "x2": 0.0,
+          "y2": -25.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -24.45
+            ],
+            [
+              0.0,
+              -25.5
+            ],
+            [
+              1.35,
+              -24.45
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -25.95
+            ],
+            [
+              0.0,
+              -27.0
+            ],
+            [
+              1.35,
+              -25.95
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -27.0,
+          "x2": 0.0,
+          "y2": -28.0,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_CT_2C": {
+      "description": "2-Core MV Current Transformer (-T1 L1,L2,L3) with P1/P2 polarity dots & 3-phase slash",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2 & K006-E08-0031_B p2",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -15.0
+        ],
+        "tap": [
+          4.2,
+          -5.4
+        ],
+        "core_taps": [
+          [
+            4.2,
+            -5.4
+          ],
+          [
+            4.2,
+            -9.8
+          ]
+        ]
+      },
+      "bbox": [
+        -2.0,
+        -15.0,
+        4.2,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -15.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": -1.5,
+          "r": 0.4
+        },
+        {
+          "type": "TEXT",
+          "x": 1.3,
+          "y": -1.5,
+          "text": "P1",
+          "height": 1.12,
+          "halign": "left",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": -1.05,
+          "y1": -3.15,
+          "x2": 1.05,
+          "y2": -2.25,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "TEXT",
+          "x": 1.55,
+          "y": -2.85,
+          "text": "3",
+          "height": 1.05,
+          "halign": "left",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -5.4,
+          "r": 2.0
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -5.4,
+          "x2": 4.2,
+          "y2": -5.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -9.8,
+          "r": 2.0
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -9.8,
+          "x2": 4.2,
+          "y2": -9.8,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": -13.5,
+          "r": 0.4
+        },
+        {
+          "type": "TEXT",
+          "x": 1.3,
+          "y": -13.5,
+          "text": "P2",
+          "height": 1.12,
+          "halign": "left",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "MV_CT_3C": {
+      "description": "3-Core MV Current Transformer (-T1 L1,L2,L3) with P1/P2 polarity dots & 3-phase slash",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2 (=J103 Incoming)",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -19.4
+        ],
+        "tap": [
+          4.2,
+          -9.8
+        ],
+        "core_taps": [
+          [
+            4.2,
+            -5.4
+          ],
+          [
+            4.2,
+            -9.8
+          ],
+          [
+            4.2,
+            -14.2
+          ]
+        ]
+      },
+      "bbox": [
+        -2.0,
+        -19.4,
+        4.2,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -19.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": -1.5,
+          "r": 0.4
+        },
+        {
+          "type": "TEXT",
+          "x": 1.3,
+          "y": -1.5,
+          "text": "P1",
+          "height": 1.12,
+          "halign": "left",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "LINE",
+          "x1": -1.05,
+          "y1": -3.15,
+          "x2": 1.05,
+          "y2": -2.25,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "TEXT",
+          "x": 1.55,
+          "y": -2.85,
+          "text": "3",
+          "height": 1.05,
+          "halign": "left",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -5.4,
+          "r": 2.0
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -5.4,
+          "x2": 4.2,
+          "y2": -5.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -9.8,
+          "r": 2.0
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -9.8,
+          "x2": 4.2,
+          "y2": -9.8,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -14.2,
+          "r": 2.0
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -14.2,
+          "x2": 4.2,
+          "y2": -14.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": -17.9,
+          "r": 0.4
+        },
+        {
+          "type": "TEXT",
+          "x": 1.3,
+          "y": -17.9,
+          "text": "P2",
+          "height": 1.12,
+          "halign": "left",
+          "valign": "middle",
+          "rotation": 0.0
+        }
+      ]
+    },
+    "MV_CBCT": {
+      "description": "Zero-Sequence Core Balance Current Transformer (CBCT) encircling 3-phase MV XLPE cable",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2 & H2-AIS-STS-C.124 p1",
+      "anchors": {
+        "top": [
+          0.0,
+          1.25
+        ],
+        "bottom": [
+          0.0,
+          -1.25
+        ],
+        "tap": [
+          6.4,
+          0.0
+        ]
+      },
+      "bbox": [
+        -3.4,
+        -1.25,
+        6.4,
+        1.25
+      ],
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              3.4,
+              0.0
+            ],
+            [
+              3.2841,
+              0.3235
+            ],
+            [
+              2.9445,
+              0.625
+            ],
+            [
+              2.4042,
+              0.8839
+            ],
+            [
+              1.7,
+              1.0825
+            ],
+            [
+              0.88,
+              1.2074
+            ],
+            [
+              0.0,
+              1.25
+            ],
+            [
+              -0.88,
+              1.2074
+            ],
+            [
+              -1.7,
+              1.0825
+            ],
+            [
+              -2.4042,
+              0.8839
+            ],
+            [
+              -2.9445,
+              0.625
+            ],
+            [
+              -3.2841,
+              0.3235
+            ],
+            [
+              -3.4,
+              0.0
+            ],
+            [
+              -3.2841,
+              -0.3235
+            ],
+            [
+              -2.9445,
+              -0.625
+            ],
+            [
+              -2.4042,
+              -0.8839
+            ],
+            [
+              -1.7,
+              -1.0825
+            ],
+            [
+              -0.88,
+              -1.2074
+            ],
+            [
+              -0.0,
+              -1.25
+            ],
+            [
+              0.88,
+              -1.2074
+            ],
+            [
+              1.7,
+              -1.0825
+            ],
+            [
+              2.4042,
+              -0.8839
+            ],
+            [
+              2.9445,
+              -0.625
+            ],
+            [
+              3.2841,
+              -0.3235
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 3.4,
+          "y1": 0.0,
+          "x2": 6.4,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_BUS_EARTH_SWITCH": {
+      "description": "Busbar Earthing Switch (-Q15) mounted above Main MV Busbar with manual operating mechanism",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2 (=J104 Bus VT) & K006-E08-0031_B p2",
+      "anchors": {
+        "top": [
+          0.0,
+          12.5
+        ],
+        "bottom": [
+          0.0,
+          0.0
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ]
+      },
+      "bbox": [
+        -5.2,
+        -0.5,
+        1.805,
+        12.425
+      ],
+      "entities": [
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 0.5
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": 3.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 3.0,
+          "x2": -2.1,
+          "y2": 8.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.25,
+          "y1": 8.2,
+          "x2": 1.25,
+          "y2": 8.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 8.2,
+          "x2": 0.0,
+          "y2": 11.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.805,
+          "y1": 11.0,
+          "x2": 1.805,
+          "y2": 11.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.1875,
+          "y1": 11.7125,
+          "x2": 1.1875,
+          "y2": 11.7125,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.57,
+          "y1": 12.425,
+          "x2": 0.57,
+          "y2": 12.425,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.05,
+          "y1": 5.5,
+          "x2": -3.2,
+          "y2": 5.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -5.2,
+              4.5
+            ],
+            [
+              -3.2,
+              4.5
+            ],
+            [
+              -3.2,
+              6.5
+            ],
+            [
+              -5.2,
+              6.5
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -5.2,
+          "y1": 5.5,
+          "x2": -3.2,
+          "y2": 5.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -4.2,
+          "y1": 4.5,
+          "x2": -4.2,
+          "y2": 6.5,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_VT_BUSBAR": {
+      "description": "Busbar VT Cubicle Assembly: Busbar Earthing Switch (-Q15), Arrester (-F), Withdrawable Plug (-Q1), HRC Fuse, VT MCB (-F9) & 3-Winding VT Clover (-T15)",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2 (=J104 Bus VT 1)",
+      "anchors": {
+        "top": [
+          0.0,
+          12.5
+        ],
+        "bottom": [
+          0.0,
+          -46.5
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ],
+        "sec_tap": [
+          8.8,
+          -40.4
+        ]
+      },
+      "bbox": [
+        -8.8,
+        -46.5,
+        8.8,
+        12.425
+      ],
+      "entities": [
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 0.5
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": 3.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 3.0,
+          "x2": -2.1,
+          "y2": 8.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.25,
+          "y1": 8.2,
+          "x2": 1.25,
+          "y2": 8.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 8.2,
+          "x2": 0.0,
+          "y2": 11.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.805,
+          "y1": 11.0,
+          "x2": 1.805,
+          "y2": 11.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.1875,
+          "y1": 11.7125,
+          "x2": 1.1875,
+          "y2": 11.7125,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.57,
+          "y1": 12.425,
+          "x2": 0.57,
+          "y2": 12.425,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.05,
+          "y1": 5.5,
+          "x2": -3.2,
+          "y2": 5.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -5.2,
+              4.5
+            ],
+            [
+              -3.2,
+              4.5
+            ],
+            [
+              -3.2,
+              6.5
+            ],
+            [
+              -5.2,
+              6.5
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -5.2,
+          "y1": 5.5,
+          "x2": -3.2,
+          "y2": 5.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -4.2,
+          "y1": 4.5,
+          "x2": -4.2,
+          "y2": 6.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -19.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": -4.5,
+          "r": 0.42
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -4.5,
+          "x2": -6.2,
+          "y2": -4.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -6.2,
+          "y1": -4.5,
+          "x2": -6.2,
+          "y2": -6.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -7.35,
+              -11.6
+            ],
+            [
+              -5.05,
+              -11.6
+            ],
+            [
+              -5.05,
+              -6.2
+            ],
+            [
+              -7.35,
+              -6.2
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -6.2,
+          "y1": -6.9,
+          "x2": -6.2,
+          "y2": -9.8,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "SOLID_TRI",
+          "pts": [
+            [
+              -6.2,
+              -11.0
+            ],
+            [
+              -6.9,
+              -9.6
+            ],
+            [
+              -5.5,
+              -9.6
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": -6.2,
+          "y1": -11.6,
+          "x2": -6.2,
+          "y2": -13.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -7.91,
+          "y1": -13.6,
+          "x2": -4.49,
+          "y2": -13.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -7.325,
+          "y1": -14.275,
+          "x2": -5.075,
+          "y2": -14.275,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -6.74,
+          "y1": -14.95,
+          "x2": -5.66,
+          "y2": -14.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -19.0,
+          "x2": 0.0,
+          "y2": -20.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -21.05
+            ],
+            [
+              0.0,
+              -20.0
+            ],
+            [
+              1.35,
+              -21.05
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.35,
+              -22.55
+            ],
+            [
+              0.0,
+              -21.5
+            ],
+            [
+              1.35,
+              -22.55
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -21.5,
+          "x2": 0.0,
+          "y2": -23.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -8.8,
+              -46.5
+            ],
+            [
+              8.8,
+              -46.5
+            ],
+            [
+              8.8,
+              -22.2
+            ],
+            [
+              -8.8,
+              -22.2
+            ]
+          ],
+          "closed": true,
+          "ltype": "DASHED"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -23.5,
+          "x2": 0.0,
+          "y2": -34.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.15,
+              -30.8
+            ],
+            [
+              1.15,
+              -30.8
+            ],
+            [
+              1.15,
+              -25.2
+            ],
+            [
+              -1.15,
+              -25.2
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.05,
+          "y1": -33.2,
+          "x2": 1.05,
+          "y2": -32.1,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "TEXT",
+          "x": 1.55,
+          "y": -32.7,
+          "text": "3",
+          "height": 1.08,
+          "halign": "left",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -36.8,
+          "r": 2.6
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -36.8,
+          "x2": 0.0,
+          "y2": -35.1,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -36.8,
+          "x2": -1.35,
+          "y2": -37.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -36.8,
+          "x2": 1.35,
+          "y2": -37.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": -2.0,
+          "cy": -40.4,
+          "r": 1.9
+        },
+        {
+          "type": "LINE",
+          "x1": -2.0,
+          "y1": -40.4,
+          "x2": -2.0,
+          "y2": -39.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -2.0,
+          "y1": -40.4,
+          "x2": -2.95,
+          "y2": -40.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -2.0,
+          "y1": -40.4,
+          "x2": -1.05,
+          "y2": -40.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 2.0,
+          "cy": -40.4,
+          "r": 1.9
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -40.4,
+          "x2": 2.0,
+          "y2": -39.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -40.4,
+          "x2": 1.05,
+          "y2": -40.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.0,
+          "y1": -40.4,
+          "x2": 2.95,
+          "y2": -40.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 3.9,
+          "y1": -40.4,
+          "x2": 5.2,
+          "y2": -40.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 5.2,
+          "y1": -40.4,
+          "x2": 6.9,
+          "y2": -39.1,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 7.0,
+          "y1": -40.4,
+          "x2": 8.8,
+          "y2": -40.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 7.0,
+          "y1": -39.7,
+          "x2": 7.0,
+          "y2": -41.1,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_VT_FEEDER": {
+      "description": "Feeder / Incoming Voltage Transformer (-T5 L1,L2,L3) tapped off vertical trunk with draw-out plug, HRC fuse (-F9) & 3-phase slash",
+      "source_ref": "H2-AIS-STS-C.124 p1 (=J03 Incoming) & DCI-SS-E-DR-602_R4 p2",
+      "anchors": {
+        "top": [
+          11.3,
+          2.7
+        ],
+        "bottom": [
+          11.3,
+          -2.7
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ],
+        "right": [
+          14.85,
+          0.0
+        ]
+      },
+      "bbox": [
+        -0.42,
+        -2.7,
+        14.85,
+        2.7
+      ],
+      "entities": [
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 0.42
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 1.6,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              2.5,
+              1.1
+            ],
+            [
+              1.6,
+              0.0
+            ],
+            [
+              2.5,
+              -1.1
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              3.7,
+              1.1
+            ],
+            [
+              2.8,
+              0.0
+            ],
+            [
+              3.7,
+              -1.1
+            ]
+          ],
+          "closed": false,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.8,
+          "y1": 0.0,
+          "x2": 4.4,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              4.4,
+              -0.95
+            ],
+            [
+              7.8,
+              -0.95
+            ],
+            [
+              7.8,
+              0.95
+            ],
+            [
+              4.4,
+              0.95
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 4.4,
+          "y1": 0.0,
+          "x2": 9.4,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 8.2,
+          "y1": -0.95,
+          "x2": 9.1,
+          "y2": 0.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "TEXT",
+          "x": 8.65,
+          "y": 1.85,
+          "text": "3",
+          "height": 1.05,
+          "halign": "center",
+          "valign": "middle",
+          "rotation": 0.0
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 11.3,
+          "cy": 0.0,
+          "r": 1.9
+        },
+        {
+          "type": "LINE",
+          "x1": 11.3,
+          "y1": 0.0,
+          "x2": 11.3,
+          "y2": 1.25,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 11.3,
+          "y1": 0.0,
+          "x2": 10.25,
+          "y2": -0.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 11.3,
+          "y1": 0.0,
+          "x2": 12.35,
+          "y2": -0.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 13.5,
+          "cy": 1.35,
+          "r": 1.35
+        },
+        {
+          "type": "LINE",
+          "x1": 13.5,
+          "y1": 1.35,
+          "x2": 13.5,
+          "y2": 2.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.5,
+          "y1": 1.35,
+          "x2": 12.8,
+          "y2": 0.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.5,
+          "y1": 1.35,
+          "x2": 14.2,
+          "y2": 0.95,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 13.5,
+          "cy": -1.35,
+          "r": 1.35
+        },
+        {
+          "type": "LINE",
+          "x1": 13.5,
+          "y1": -1.35,
+          "x2": 13.5,
+          "y2": -0.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.5,
+          "y1": -1.35,
+          "x2": 12.8,
+          "y2": -1.75,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 13.5,
+          "y1": -1.35,
+          "x2": 14.2,
+          "y2": -1.75,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_ARRESTER": {
+      "description": "MV Surge Arrester (-F) rectangle with internal arrow and 3-bar IEC earth",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -11.9
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ]
+      },
+      "bbox": [
+        -1.805,
+        -11.825,
+        1.805,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -2.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.25,
+              -8.0
+            ],
+            [
+              1.25,
+              -8.0
+            ],
+            [
+              1.25,
+              -2.2
+            ],
+            [
+              -1.25,
+              -2.2
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -2.9,
+          "x2": 0.0,
+          "y2": -6.1,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "SOLID_TRI",
+          "pts": [
+            [
+              0.0,
+              -7.4
+            ],
+            [
+              -0.72,
+              -5.9
+            ],
+            [
+              0.72,
+              -5.9
+            ]
+          ]
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -8.0,
+          "x2": 0.0,
+          "y2": -10.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.805,
+          "y1": -10.4,
+          "x2": 1.805,
+          "y2": -10.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.1875,
+          "y1": -11.1125,
+          "x2": 1.1875,
+          "y2": -11.1125,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.57,
+          "y1": -11.825,
+          "x2": 0.57,
+          "y2": -11.825,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_EARTH_SWITCH": {
+      "description": "MV Cable Earthing Switch (-Q8) with T-bar contact, open blade, manual drive box & 3-bar IEC earth",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -12.1
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ]
+      },
+      "bbox": [
+        -2.2,
+        -12.025,
+        3.5,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -2.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.25,
+          "y1": -2.2,
+          "x2": 1.25,
+          "y2": -2.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -8.4,
+          "x2": -2.2,
+          "y2": -2.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.1,
+          "y1": -5.4,
+          "x2": 1.6,
+          "y2": -5.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              1.6,
+              -6.35
+            ],
+            [
+              3.5,
+              -6.35
+            ],
+            [
+              3.5,
+              -4.45
+            ],
+            [
+              1.6,
+              -4.45
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.6,
+          "y1": -5.4,
+          "x2": 3.5,
+          "y2": -5.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.55,
+          "y1": -6.35,
+          "x2": 2.55,
+          "y2": -4.45,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -8.4,
+          "x2": 0.0,
+          "y2": -10.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.805,
+          "y1": -10.6,
+          "x2": 1.805,
+          "y2": -10.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.1875,
+          "y1": -11.3125,
+          "x2": 1.1875,
+          "y2": -11.3125,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -0.57,
+          "y1": -12.025,
+          "x2": 0.57,
+          "y2": -12.025,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_CVI_VPIS": {
+      "description": "Capacitive Voltage Indicator (-CVI / VPIS) with parallel capacitor plates, neon lamp & indicator arrow",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2, H2-AIS-STS-C.124 p1 & K006-E08-0031_B p2",
+      "anchors": {
+        "top": [
+          5.8,
+          1.25
+        ],
+        "bottom": [
+          5.8,
+          -1.25
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ],
+        "right": [
+          9.8,
+          0.0
+        ]
+      },
+      "bbox": [
+        -0.4,
+        -1.25,
+        9.8,
+        1.25
+      ],
+      "entities": [
+        {
+          "type": "DOT",
+          "cx": 0.0,
+          "cy": 0.0,
+          "r": 0.4
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 2.2,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.2,
+          "y1": -1.25,
+          "x2": 2.2,
+          "y2": 1.25,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 3.15,
+          "y1": -1.25,
+          "x2": 3.15,
+          "y2": 1.25,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 3.15,
+          "y1": 0.0,
+          "x2": 4.7,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 5.8,
+          "cy": 0.0,
+          "r": 1.1
+        },
+        {
+          "type": "LINE",
+          "x1": 5.05,
+          "y1": -0.75,
+          "x2": 6.55,
+          "y2": 0.75,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 5.05,
+          "y1": 0.75,
+          "x2": 6.55,
+          "y2": -0.75,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 6.9,
+          "y1": 0.0,
+          "x2": 8.8,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "SOLID_TRI",
+          "pts": [
+            [
+              9.8,
+              0.0
+            ],
+            [
+              8.55,
+              0.6
+            ],
+            [
+              8.55,
+              -0.6
+            ]
+          ]
+        }
+      ]
+    },
+    "MV_CABLE_TERM": {
+      "description": "MV XLPE Cable Termination chevron pothead with cable screen earth",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2 & H2-AIS-STS-C.124 p1",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -5.0
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ]
+      },
+      "bbox": [
+        -1.55,
+        -5.0,
+        3.845,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.55,
+              0.0
+            ],
+            [
+              1.55,
+              0.0
+            ],
+            [
+              0.0,
+              -2.7
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -2.7,
+          "x2": 0.0,
+          "y2": -5.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.85,
+          "y1": -1.25,
+          "x2": 2.8,
+          "y2": -1.25,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.8,
+          "y1": -1.25,
+          "x2": 2.8,
+          "y2": -2.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.755,
+          "y1": -2.35,
+          "x2": 3.845,
+          "y2": -2.35,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.1125,
+          "y1": -2.7625,
+          "x2": 3.4875,
+          "y2": -2.7625,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 2.47,
+          "y1": -3.175,
+          "x2": 3.13,
+          "y2": -3.175,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_AUX_TRAFO": {
+      "description": "2-Winding Auxiliary Transformer (Dyn11 / Dyn5) with LV star neutral earthed",
+      "source_ref": "H2-AIS-STS-C.124 p1 (=J08 Aux Trafo 2)",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -15.2
+        ],
+        "tap": [
+          0.0,
+          -7.3
+        ]
+      },
+      "bbox": [
+        -3.3,
+        -15.2,
+        6.525,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -1.4,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -4.7,
+          "r": 3.3
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              0.0,
+              -3.05
+            ],
+            [
+              -1.5,
+              -5.65
+            ],
+            [
+              1.5,
+              -5.65
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -9.9,
+          "r": 3.3
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -9.9,
+          "x2": 0.0,
+          "y2": -8.25,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -9.9,
+          "x2": -1.45,
+          "y2": -10.75,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -9.9,
+          "x2": 1.45,
+          "y2": -10.75,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -9.9,
+          "x2": 5.1,
+          "y2": -9.9,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 5.1,
+          "y1": -9.9,
+          "x2": 5.1,
+          "y2": -12.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 3.675,
+          "y1": -12.0,
+          "x2": 6.525,
+          "y2": -12.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 4.1625,
+          "y1": -12.5625,
+          "x2": 6.0375,
+          "y2": -12.5625,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 4.65,
+          "y1": -13.125,
+          "x2": 5.55,
+          "y2": -13.125,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -13.2,
+          "x2": 0.0,
+          "y2": -15.2,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_FUSE_SWITCH": {
+      "description": "MV Load-Break / Fuse-Switch Disconnector (-Q0 / -F1) with striker-pin trip linkage for Aux Trafo / RMU",
+      "source_ref": "H2-AIS-STS-C.124 p1 (=J08 Aux Trafo 2) & IEC 60617",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -23.5
+        ],
+        "tap": [
+          0.0,
+          -11.75
+        ]
+      },
+      "bbox": [
+        -5.05,
+        -23.5,
+        1.25,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -3.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "CIRCLE",
+          "cx": 0.0,
+          "cy": -3.2,
+          "r": 0.55
+        },
+        {
+          "type": "LINE",
+          "x1": -1.15,
+          "y1": -3.2,
+          "x2": 1.15,
+          "y2": -3.2,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -9.4,
+          "x2": -2.3,
+          "y2": -3.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -9.4,
+          "x2": 0.0,
+          "y2": -13.6,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.25,
+              -20.2
+            ],
+            [
+              1.25,
+              -20.2
+            ],
+            [
+              1.25,
+              -13.6
+            ],
+            [
+              -1.25,
+              -13.6
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": -13.6,
+          "x2": 0.0,
+          "y2": -23.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": -1.25,
+          "y1": -16.9,
+          "x2": -4.4,
+          "y2": -16.9,
+          "ltype": "DASHED"
+        },
+        {
+          "type": "LINE",
+          "x1": -4.4,
+          "y1": -16.9,
+          "x2": -4.4,
+          "y2": -6.4,
+          "ltype": "DASHED"
+        },
+        {
+          "type": "LINE",
+          "x1": -4.4,
+          "y1": -6.4,
+          "x2": -1.15,
+          "y2": -6.4,
+          "ltype": "DASHED"
+        },
+        {
+          "type": "SOLID_TRI",
+          "pts": [
+            [
+              -4.4,
+              -10.5
+            ],
+            [
+              -5.05,
+              -11.7
+            ],
+            [
+              -3.75,
+              -11.7
+            ]
+          ]
+        }
+      ]
+    },
+    "MV_RELAY_BOX": {
+      "description": "IED Protection Relay / Bay Control Unit (BCU) box for ANSI protection codes (50/51, 50N/51N, 67/67N, 87L, 27/59, 25)",
+      "source_ref": "IEC 60617 / IEEE C37.2 & Siemens SIPROTEC 5 SLD Standard",
+      "anchors": {
+        "top": [
+          6.6,
+          4.4
+        ],
+        "bottom": [
+          6.6,
+          -4.4
+        ],
+        "tap": [
+          0.0,
+          0.0
+        ],
+        "header_center": [
+          6.6,
+          3.2
+        ],
+        "body_center": [
+          6.6,
+          -1.2
+        ]
+      },
+      "bbox": [
+        0.0,
+        -4.4,
+        11.4,
+        4.4
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 1.8,
+          "y2": 0.0,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              1.8,
+              -4.4
+            ],
+            [
+              11.4,
+              -4.4
+            ],
+            [
+              11.4,
+              4.4
+            ],
+            [
+              1.8,
+              4.4
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LINE",
+          "x1": 1.8,
+          "y1": 2.0,
+          "x2": 11.4,
+          "y2": 2.0,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    },
+    "MV_HRC_FUSE": {
+      "description": "MV HRC Current-Limiting Fuse (-F)",
+      "source_ref": "DCI-SS-E-DR-602_R4 p2 & IEC 60617",
+      "anchors": {
+        "top": [
+          0.0,
+          0.0
+        ],
+        "bottom": [
+          0.0,
+          -8.5
+        ],
+        "tap": [
+          0.0,
+          -4.25
+        ]
+      },
+      "bbox": [
+        -1.1,
+        -8.5,
+        1.1,
+        0.0
+      ],
+      "entities": [
+        {
+          "type": "LINE",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": -8.5,
+          "ltype": "CONTINUOUS"
+        },
+        {
+          "type": "LWPOLYLINE",
+          "pts": [
+            [
+              -1.1,
+              -7.0
+            ],
+            [
+              1.1,
+              -7.0
+            ],
+            [
+              1.1,
+              -1.5
+            ],
+            [
+              -1.1,
+              -1.5
+            ]
+          ],
+          "closed": true,
+          "ltype": "CONTINUOUS"
+        }
+      ]
+    }
+  }
+}

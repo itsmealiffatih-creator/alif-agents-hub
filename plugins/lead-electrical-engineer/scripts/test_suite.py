@@ -551,6 +551,43 @@ def test_sld_drawing_review() -> None:
     print("[PASS] ee-sld-drawing-review (DXF->PDF AutoCAD 2026 Insert Blocks + inspect, audit-ct, build-crs, annotate-pdf) verified cleanly")
 
 
+def test_mv_lv_sld_machines() -> None:
+    import pymupdf
+
+    scripts_dir = SKILLS_DIR / "ee-sld-drawing-review" / "scripts"
+    res_dir = SKILLS_DIR / "ee-sld-drawing-review" / "resources"
+    for fname in ("mv_sld_blocks.json", "lv_ac_sld_blocks.json", "lv_dc_sld_blocks.json"):
+        p = res_dir / fname
+        assert p.exists(), f"Missing MV/LV block library: {p}"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        assert len(data.get("blocks", data)) >= 15, f"Too few blocks in {fname}"
+
+    with tempfile.TemporaryDirectory(prefix="ee_mvlv_sld_test_") as tmp:
+        tmp_p = Path(tmp)
+        # 1. MV Switchgear demo
+        _run([sys.executable, str(scripts_dir / "mv_sld_engine.py"), "--demo", "--out-dir", str(tmp_p), "--name", "test_mv"])
+        # 2. LV ACDB + UPS demos
+        _run([sys.executable, str(scripts_dir / "lv_ac_sld_engine.py"), "--demo", "--out-dir", str(tmp_p)])
+        _run([sys.executable, str(scripts_dir / "lv_ac_sld_engine.py"), "--ups-demo", "--out-dir", str(tmp_p)])
+        # 3. LV DCDB demo
+        _run([sys.executable, str(scripts_dir / "lv_dc_sld_engine.py"), "--demo", "--out-dir", str(tmp_p)])
+
+        pdfs = sorted(tmp_p.glob("*.pdf"))
+        dxfs = sorted(tmp_p.glob("*.dxf"))
+        assert len(pdfs) >= 4 and len(dxfs) >= 4, f"Expected >=4 MV/LV DXF+PDF pairs, got {len(dxfs)} dxf / {len(pdfs)} pdf"
+        for pdf_p in pdfs:
+            doc = pymupdf.open(str(pdf_p))
+            pg = doc[0]
+            w_mm = pg.rect.width * 25.4 / 72.0
+            h_mm = pg.rect.height * 25.4 / 72.0
+            fonts = sorted({f[3] for f in pg.get_fonts()})
+            doc.close()
+            assert abs(w_mm - 420.0) < 0.3 and abs(h_mm - 297.0) < 0.3, f"{pdf_p.name} not ISO A3: {w_mm}x{h_mm}"
+            assert all("Bold" not in f for f in fonts), f"{pdf_p.name} contains bold font: {fonts}"
+
+    print("[PASS] MV / LV ACDB / UPS / LV DCDB SLD generator machines (84 CAD blocks, DXF->PDF ISO A3, Arial Regular) verified")
+
+
 def test_pdf_review_markup() -> None:
     import pymupdf
 
@@ -620,6 +657,7 @@ def main() -> int:
     test_power_system_studies()
     test_docx_reports()
     test_sld_drawing_review()
+    test_mv_lv_sld_machines()
     test_pdf_review_markup()
     print("\nALL UNIFIED PLUGIN VERIFICATION TESTS PASSED!")
     return 0

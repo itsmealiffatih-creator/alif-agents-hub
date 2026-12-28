@@ -7,7 +7,8 @@ Unified, cross-platform repository for Alif's custom AI agents, plugins, rules, 
 | Folder / File | Contents |
 | :--- | :--- |
 | `agents/` | `excel-analyst.md`, `fullstack-web-design-engineer.md`, `power-systems-academic.md` |
-| `plugins/` | `lead-electrical-engineer` (v2.1.0 — auto-router + 10 EE skills incl. Singapore 8DQ1/Senoko 230 kV GIS, SLD/CRS & native PDF redline/crop engines + Python calcs), `epc-document-controller` (Tier-1 EPC Document Controller + 9 reference manuals), `talent-recruiter` (auto-router + `recruiter-playbook`) |
+| `plugins/` | `lead-electrical-engineer` (v2.2.0 — auto-router + 10 EE skills incl. Singapore 8DQ1/Senoko 230 kV GIS, full **EHV/HV + MV + LV ACDB/UPS + LV DCDB DXF→PDF SLD generator suite** with 101 CAD blocks, Rev 19 rich-text PDF markup + Col C screenshot Excel CRS, & Python calcs), `epc-document-controller` (Tier-1 EPC Document Controller + 9 reference manuals), `talent-recruiter` (auto-router + `recruiter-playbook`) |
+| `SESSION_HANDOVER.md` | Cross-platform session continuity & handover log (latest completed work, Google Drive asset links, and open review items for seamless resume on any platform) |
 | `skills/` | Core paired skills: `excel-workbooks`, `fullstack-web-design-engineer`, `career-ops` |
 | `plugins-manifest.json` | List of official/partner Antigravity marketplace plugins (`gdrive`, `gsheets`, `gdocs`, `gcalendar`, `firebase`, `linear`, `vercel-plugin`, `context7`) to reinstall cleanly per machine |
 | `skills-manifest.txt` | Full catalog of all 494 skills installed on the primary machine |
