@@ -37,6 +37,20 @@ import pymupdf
 AUTOCAD_BLOCKS_JSON = Path(__file__).resolve().parent.parent / "resources" / "autocad_sld_blocks.json"
 DEFAULT_CAD_BLOCK_SCALE = 0.0052  # Converts native AutoCAD block units (~1641 CB, 500/CT core) to ISO A3 mm
 
+# Exact native AutoCAD 2026 primary-terminal & visual-envelope constants (Rev 17)
+# IMPORTANT: '1. Circuit Breaker' motor (M) extends to -1641.25, while its bottom primary
+# conductor terminal ends at -1350.00! Always connect primary trunks to BLOCK_CB_PRIMARY_SPAN.
+BLOCK_CB_PRIMARY_SPAN = 1350.0
+BLOCK_CB_VISUAL_SPAN = 1641.25
+BLOCK_DS_PRIMARY_SPAN = 1417.504
+BLOCK_CT_CORE_STEP = 500.0
+BLOCK_ES_MOTOR_TOP = 1146.25      # Top of (M) motor circle above tap (0,0) on -Q1.1/-Q61.1/-Q15/-Q81
+BLOCK_ES_BOTTOM_MARGIN = 200.0    # Earth bar bottom extent below tap (0,0)
+
+# Compact Rev 17 ANSI SYMBOL 4-column table widths (eliminating dead whitespace, total = 62.0 mm)
+ANSI_TABLE_COL_WIDTHS_COMPACT = [9.5, 21.5, 9.5, 21.5]
+DEFAULT_GAS_BARRIER_GAP_MM = 2.0  # Uniform symmetric clearance between gas barrier and nearest symbol edge
+
 # ISO A3 Landscape in millimeters (AutoCAD native WCS)
 A3_W_MM = 420.0
 A3_H_MM = 297.0
@@ -105,6 +119,26 @@ class DXFDocument:
         # In PDF/TrueType, em-size font size ~= cap-height / 0.72; CAD text height = cap-height
         # Use direct pt-equivalent scaling so DXF & published PDF metrics stay tightly locked
         return f.text_length(s, fontsize=height_mm * MM_TO_PT) / MM_TO_PT
+
+    @staticmethod
+    def cb_primary_bottom(y_top: float, scale: float) -> float:
+        """Exact Y of bottom primary conductor terminal of '1. Circuit Breaker' (-1350.0 native units)."""
+        return y_top - BLOCK_CB_PRIMARY_SPAN * scale
+
+    @staticmethod
+    def ds_primary_bottom(y_top: float, scale: float) -> float:
+        """Exact Y of bottom primary conductor terminal of '2. Disconnecting Switch' (-1417.504 native units)."""
+        return y_top - BLOCK_DS_PRIMARY_SPAN * scale
+
+    @staticmethod
+    def ct_primary_bottom(y_top: float, n_cores: int, scale: float) -> float:
+        """Exact Y of bottom primary conductor terminal of '8. CT / R-CT (nC)' (-(n+1)*500 native units)."""
+        return y_top - (n_cores + 1) * BLOCK_CT_CORE_STEP * scale
+
+    @staticmethod
+    def es_motor_top_y(y_tap: float, scale: float) -> float:
+        """Exact Y of the top edge of the (M) motor circle above tap (0,0) on ES/HSES blocks."""
+        return y_tap + BLOCK_ES_MOTOR_TOP * scale
 
     # ------------------------------------------------------------------
     # Entity builders (target either model space or a named DXF BLOCK)
@@ -338,6 +372,9 @@ class DXFDocument:
         if "2. Disconnecting Switch" in data["blocks"]:
             _emit_json_block("2. Disconnecting Switch (R)", data["blocks"]["2. Disconnecting Switch"]["entities"], -scale, scale)
             registered.append("2. Disconnecting Switch (R)")
+        if "3. ISOLATED EARTHING SWITCH" in data["blocks"]:
+            _emit_json_block("3. ISOLATED EARTHING SWITCH (R)", data["blocks"]["3. ISOLATED EARTHING SWITCH"]["entities"], -scale, scale)
+            registered.append("3. ISOLATED EARTHING SWITCH (R)")
         if "6. CVT" in data["blocks"]:
             _emit_json_block("6. CVT (L)", data["blocks"]["6. CVT"]["entities"], -scale, scale)
             registered.append("6. CVT (L)")
@@ -428,6 +465,14 @@ class DXFDocument:
         self.add_line(0.95, 0.0, 2.35, 0.0, layer="EQUIPMENT", block=b)
         self.add_dot(2.50, 0.0, r=0.45, layer="EQUIPMENT", block=b)
         self.add_text(1.65, 1.75, "PD", height_mm=0.95, halign="center", valign="middle", layer="TEXT", block=b)
+
+        # Branching LEFT from vertical bay conductor (with 'PD' on top of symbol):
+        b = "SYM_PD_L"
+        self.add_dot(0.0, 0.0, r=0.45, layer="EQUIPMENT", block=b)
+        self.add_line(-0.95, -0.90, -0.95, 0.90, layer="EQUIPMENT", block=b)
+        self.add_line(-0.95, 0.0, -2.35, 0.0, layer="EQUIPMENT", block=b)
+        self.add_dot(-2.50, 0.0, r=0.45, layer="EQUIPMENT", block=b)
+        self.add_text(-1.65, 1.75, "PD", height_mm=0.95, halign="center", valign="middle", layer="TEXT", block=b)
 
         # IEC 60617 Neutral Grounding Resistor (NGR) block — top terminal (0,0), bottom terminal (0,-4.0)
         b = "SYM_NGR"
@@ -685,6 +730,14 @@ class DXFDocument:
         self.add_line(0.95, 0.0, 2.35, 0.0, layer="EQUIPMENT", block=b)
         self.add_dot(2.50, 0.0, r=0.45, layer="EQUIPMENT", block=b)
         self.add_text(1.65, 1.75, "PD", height_mm=0.95, halign="center", valign="middle", layer="TEXT", block=b)
+
+        # Branching LEFT from vertical bay conductor (with 'PD' on top of symbol):
+        b = "SYM_PD_L"
+        self.add_dot(0.0, 0.0, r=0.45, layer="EQUIPMENT", block=b)
+        self.add_line(-0.95, -0.90, -0.95, 0.90, layer="EQUIPMENT", block=b)
+        self.add_line(-0.95, 0.0, -2.35, 0.0, layer="EQUIPMENT", block=b)
+        self.add_dot(-2.50, 0.0, r=0.45, layer="EQUIPMENT", block=b)
+        self.add_text(-1.65, 1.75, "PD", height_mm=0.95, halign="center", valign="middle", layer="TEXT", block=b)
 
         # IEC 60617 Neutral Grounding Resistor (NGR) block — top terminal (0,0), bottom terminal (0,-4.0)
         b = "SYM_NGR"

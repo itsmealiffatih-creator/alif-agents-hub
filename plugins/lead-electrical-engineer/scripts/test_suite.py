@@ -468,11 +468,22 @@ def test_sld_drawing_review() -> None:
         mdoc.close()
         assert (prev_dir / "markup_page_01.png").exists()
 
-        # 6. Verify pure-Python DXF-first -> Publish-PDF SLD Engine with Official AutoCAD 2026 Insert Ribbon Blocks + Rev 16 Standards
+        # 6. Verify pure-Python DXF-first -> Publish-PDF SLD Engine with Official AutoCAD 2026 Insert Ribbon Blocks + Rev 17 Standards
         sys.path.insert(0, str(SKILLS_DIR / "ee-sld-drawing-review" / "scripts"))
-        from sld_dxf_engine import AUTOCAD_BLOCKS_JSON, DXFDocument, LW_BUSBAR, publish_dxf_to_pdf
+        from sld_dxf_engine import (
+            ANSI_TABLE_COL_WIDTHS_COMPACT,
+            AUTOCAD_BLOCKS_JSON,
+            BLOCK_CB_PRIMARY_SPAN,
+            DEFAULT_GAS_BARRIER_GAP_MM,
+            DXFDocument,
+            LW_BUSBAR,
+            publish_dxf_to_pdf,
+        )
 
         assert AUTOCAD_BLOCKS_JSON.exists(), "Missing official AutoCAD 2026 block library JSON"
+        assert math.isclose(BLOCK_CB_PRIMARY_SPAN, 1350.0, abs_tol=1e-6), "CB primary terminal span must be exact 1350.0"
+        assert math.isclose(DXFDocument.cb_primary_bottom(220.0, 0.0056), 220.0 - 1350.0 * 0.0056, abs_tol=1e-6)
+        assert sum(ANSI_TABLE_COL_WIDTHS_COMPACT) == 62.0 and DEFAULT_GAS_BARRIER_GAP_MM == 2.0
         dxf_path = tmp_p / "senoko_test.dxf"
         pdf_path = tmp_p / "senoko_test.pdf"
         dxf = DXFDocument(no_bold=True)
