@@ -63,6 +63,7 @@ def register_lv_dc_blocks(doc: DXFDocument, blocks_path: Path = BLOCKS_JSON_PATH
         for e in bdef["entities"]:
             t = e["type"]
             ltype = str(e.get("ltype", "CONTINUOUS")).upper()
+            ent_lw = int(e.get("lw", LW_HAIRLINE))
             if t == "LINE":
                 doc.add_line(
                     e["x1"] * scale,
@@ -70,6 +71,7 @@ def register_lv_dc_blocks(doc: DXFDocument, blocks_path: Path = BLOCKS_JSON_PATH
                     e["x2"] * scale,
                     e["y2"] * scale,
                     layer="EQUIPMENT",
+                    lw=ent_lw,
                     ltype=ltype,
                     block=bname,
                 )
@@ -79,6 +81,7 @@ def register_lv_dc_blocks(doc: DXFDocument, blocks_path: Path = BLOCKS_JSON_PATH
                     pts,
                     closed=bool(e.get("closed", False)),
                     layer="EQUIPMENT",
+                    lw=ent_lw,
                     ltype=ltype,
                     block=bname,
                 )
@@ -88,6 +91,7 @@ def register_lv_dc_blocks(doc: DXFDocument, blocks_path: Path = BLOCKS_JSON_PATH
                     e["cy"] * scale,
                     e["r"] * scale,
                     layer="EQUIPMENT",
+                    lw=ent_lw,
                     block=bname,
                 )
             elif t == "DOT":

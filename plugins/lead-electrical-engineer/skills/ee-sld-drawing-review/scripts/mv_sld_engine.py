@@ -770,7 +770,7 @@ def generate_mv_sld(spec: Dict[str, Any], out_dxf: Path, out_pdf: Path) -> Dict[
         bx0 = x_swg_left + 1.5
         bx1 = x_swg_right - 1.5
         doc.add_line(bx0, y_bus, bx1, y_bus, layer="BUSBAR", lw=LW_BUSBAR)
-        bus_lbl = spec.get("busbar_label", "MAIN BUSBAR: 20 kV, 2500A, 25 kA/3s")
+        bus_lbl = spec.get("busbar_label", "MAIN BUSBAR - 20kV, 2500A, 25kA/3s, 50Hz")
         doc.add_text(x_swg_left + 2.5, y_bus + 3.2, bus_lbl, height_mm=1.60, bold=False, halign="left", valign="middle")
 
     # 4. Render Each Cubicle & Connect Bus-Section -> Bus-Riser Lower Tie Bar
@@ -832,12 +832,12 @@ def get_demo_spec() -> Dict[str, Any]:
             {
                 "start_index": 0,
                 "end_index": 4,
-                "label": "BUS SECTION 1 : 20 kV, 2500A, 25 kA/3s",
+                "label": "BUS SECTION 1 - 20kV, 2500A, 25kA/3s, 50Hz",
             },
             {
                 "start_index": 5,
                 "end_index": 9,
-                "label": "BUS SECTION 2 : 20 kV, 2500A, 25 kA/3s",
+                "label": "BUS SECTION 2 - 20kV, 2500A, 25kA/3s, 50Hz",
             },
         ],
         "panels": [

@@ -68,15 +68,16 @@ def register_lv_ac_blocks(doc: DXFDocument, blocks_path: Path = BLOCKS_JSON_PATH
             t = e["type"]
             lt = str(e.get("ltype", "CONTINUOUS")).upper()
             ltype = "DASHED" if "DASH" in lt else "CONTINUOUS"
+            ent_lw = int(e.get("lw", LW_HAIRLINE))
             if t == "LINE":
                 doc.add_line(
                     e["x1"], e["y1"], e["x2"], e["y2"],
-                    layer="EQUIPMENT", lw=LW_HAIRLINE, ltype=ltype, block=bname,
+                    layer="EQUIPMENT", lw=ent_lw, ltype=ltype, block=bname,
                 )
             elif t == "CIRCLE":
                 doc.add_circle(
                     e["cx"], e["cy"], e["r"],
-                    layer="EQUIPMENT", lw=LW_HAIRLINE, block=bname,
+                    layer="EQUIPMENT", lw=ent_lw, block=bname,
                 )
             elif t == "DOT":
                 doc.add_dot(e["cx"], e["cy"], r=e["r"], layer="EQUIPMENT", block=bname)
@@ -84,7 +85,7 @@ def register_lv_ac_blocks(doc: DXFDocument, blocks_path: Path = BLOCKS_JSON_PATH
                 pts = [(p[0], p[1]) for p in e["pts"]]
                 doc.add_polyline(
                     pts, closed=bool(e.get("closed", False)),
-                    layer="EQUIPMENT", lw=LW_HAIRLINE, ltype=ltype, block=bname,
+                    layer="EQUIPMENT", lw=ent_lw, ltype=ltype, block=bname,
                 )
             elif t == "SOLID":
                 pts = [(p[0], p[1]) for p in e["pts"]]

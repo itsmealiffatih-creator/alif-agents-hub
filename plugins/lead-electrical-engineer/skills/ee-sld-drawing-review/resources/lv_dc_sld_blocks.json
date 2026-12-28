@@ -904,7 +904,8 @@
           "y1": 0.0,
           "x2": 0.0,
           "y2": -2.0,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",
@@ -912,7 +913,8 @@
           "y1": -2.45,
           "x2": 0.45,
           "y2": -1.55,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",
@@ -920,7 +922,8 @@
           "y1": -1.55,
           "x2": 0.45,
           "y2": -2.45,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",
@@ -928,7 +931,8 @@
           "y1": -2.0,
           "x2": 0.0,
           "y2": -5.6,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",
@@ -936,7 +940,8 @@
           "y1": -5.6,
           "x2": 0.0,
           "y2": -8.0,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",
@@ -1050,7 +1055,8 @@
           "y1": 2.6,
           "x2": -0.6,
           "y2": 1.1,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",
@@ -1058,7 +1064,8 @@
           "y1": 0.8,
           "x2": -0.3,
           "y2": 1.4,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",
@@ -1066,7 +1073,8 @@
           "y1": 1.4,
           "x2": -0.3,
           "y2": 0.8,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",
@@ -1074,7 +1082,8 @@
           "y1": 1.1,
           "x2": -0.6,
           "y2": -1.0,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",
@@ -1082,7 +1091,8 @@
           "y1": -1.0,
           "x2": -0.6,
           "y2": -2.6,
-          "ltype": "CONTINUOUS"
+          "ltype": "CONTINUOUS",
+          "lw": 18
         },
         {
           "type": "LINE",

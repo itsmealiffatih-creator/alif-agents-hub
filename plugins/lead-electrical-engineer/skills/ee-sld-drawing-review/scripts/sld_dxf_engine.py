@@ -58,13 +58,15 @@ MM_TO_PT = 72.0 / 25.4
 
 # Strict AutoCAD lineweights (DXF code 370, in 1/100 mm)
 LW_HAIRLINE = 0     # 0.00 mm -> All lines, symbols, inner title block & table grids
-LW_BUSBAR = 15      # 0.15 mm -> Main HV Busbars (BUSBAR-1, BUSBAR-2)
+LW_BUSBAR = 15      # 0.15 mm -> Main HV/MV/LV Busbars (BUSBAR-1, BUSBAR-2)
+LW_CB_MAIN = 18     # 0.18 mm -> Exact 0.50 pt LV main CB symbol power-path strokes
 LW_OUTER_TB = 25    # 0.25 mm -> Outer drawing border & outer title block frame
 
-# PDF plot widths corresponding to AutoCAD 0.00 mm / 0.15 mm / 0.25 mm
+# PDF plot widths corresponding to AutoCAD 0.00 mm / 0.15 mm / 0.18 mm / 0.25 mm
 PDF_LW_MAP = {
     0: 0.15,                    # AutoCAD 0.00 mm hairline plot width
     15: 0.15 * MM_TO_PT,        # Exact 0.15 mm = 0.4252 pt
+    18: 0.50,                   # Exact 0.50 pt (LV main CB symbol)
     25: 0.25 * MM_TO_PT,        # Exact 0.25 mm = 0.7087 pt
 }
 
